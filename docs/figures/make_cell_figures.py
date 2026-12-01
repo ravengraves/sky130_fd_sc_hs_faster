@@ -838,7 +838,7 @@ def readme_specs(c, r, access):
     pin = max(caps, key=lambda p: (caps[p], p))
     d = r['delay_pct']
     return (' (vs %s)' % r['reference'] if r['reference'] != c else '',
-            '%s / %s %%' % (m(d['tt']['mean']), m(d['ss_n40']['mean'])),
+            '%s / %s %%' % (m(d['tt']['slowest']), m(d['ss_n40']['slowest'])),
             '%s %% (%s)' % (m(caps[pin]), pin),
             access_summary(access[c]['stock'], access[c]['ours']) if c in access else 'not measured',
             '%d&rarr;%d' % (r['sites'][0], r['sites'][1]))
@@ -846,7 +846,7 @@ def readme_specs(c, r, access):
 
 def readme_table(rows, access):
     """The README's cell table (rows = cells.json, access = pin_access.json)."""
-    out = ['| Cell | &Delta; delay TT / SS &minus;40 &deg;C | &Delta; input cap | Pin access | Sites |',
+    out = ['| Cell | &Delta; delay, slowest arc (TT / SS &minus;40 &deg;C) | &Delta; input cap | Pin access | Sites |',
            '|---|---:|---:|---|---:|']
     for c in CELLS:
         if c in rows:
@@ -873,7 +873,7 @@ def readme_layouts(rows, access, prefix='docs/figures/'):
                 % (prefix, c, c, prefix, c),
                 'Full size: [stock](%slayout/full/%s_stock.svg), [new](%slayout/full/%s_ours.svg)' % (prefix, c, prefix, c),
                 '',
-                '- &Delta; delay (TT / SS &minus;40 &deg;C): %s' % delay,
+                '- &Delta; delay, slowest arc (TT / SS &minus;40 &deg;C): %s' % delay,
                 '- &Delta; input cap: %s' % cap,
                 '- Pin access: %s (weakest pin)' % acc,
                 '- Sites: %s' % sites]
