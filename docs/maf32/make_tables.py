@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Tables and the summary figure of the maf32 comparison (README.md, "Results") from runs.json.
 
-  python3 docs/maf32/make_tables.py            Markdown tables on stdout, docs/maf32/maf32_summary.png
+  python3 docs/maf32/make_tables.py            Markdown tables on stdout (stock against B2.4), docs/maf32/maf32_summary.png
+  python3 docs/maf32/make_tables.py --history  the same tables for the B2.3 runs (stock against B2.3; no figure)
 
 runs.json holds one record per place-and-route trial (written from the flow's reports): the library, the target
 period, the floorplan utilization, setup WNS / TNS per view, hold WNS, the achieved period (target - worst setup
@@ -15,7 +16,9 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 VIEWS = [('fdsc_cold_view', 'SS 1.60 V -40 C'), ('fdsc_slow_view', 'SS 1.60 V 150 C'), ('fdsc_typ_view', 'TT 1.80 V 25 C')]
-LIBS = [('stock', 'Stock (SkyWater)'), ('B2', 'sky130_faster B2.3')]
+NAMES = {'stock': 'Stock (SkyWater)', 'B2': 'sky130_faster B2.3', 'B24': 'sky130_faster B2.4'}
+LIBS = [('stock', NAMES['stock']), ('B24', NAMES['B24'])]
+HISTORY = [('stock', NAMES['stock']), ('B2', NAMES['B2'])]
 
 
 def f(x, fmt):
@@ -91,7 +94,7 @@ def per_run(runs):
     for r in runs:
         ph = r['power']['physical'].get('fdsc_typ_view')
         rows.append('| %s | `%s` | %.3f | %.3f | %s | %s | %+.3f | %s | %s | %s | %s (%s) | %s (%s) | %s | %s / %s |' % (
-            dict(LIBS)[r['library']], r['run'], r['util'], r['achieved_ns'], 'yes' if r['clean'] else 'no',
+            NAMES[r['library']], r['run'], r['util'], r['achieved_ns'], 'yes' if r['clean'] else 'no',
             ' / '.join('%+.3f' % r['setup'][v]['wns_ns'] for v, _ in VIEWS), r['hold_wns_ns'],
             f(r['cell_area_um2'], '{:,.0f}'), f(r['core_area_um2'], '{:,.0f}'), f(r['instances'], '{:,}'),
             f(total(r, 'physical'), '{:.1f}'), f(total(r, 'own'), '{:.1f}'),
@@ -125,7 +128,7 @@ def figure(runs, out):
     import matplotlib.pyplot as plt
     ink, muted, axis, blue = '#0b0b0b', '#52514e', '#c3c2b7', '#2a78d6'
     plt.rcParams.update({'font.size': 9, 'axes.spines.top': False, 'axes.spines.right': False})
-    names = ['Stock\n(SkyWater)', 'sky130_faster\nB2.3']
+    names = [name.replace(' (', '\n(').replace('faster ', 'faster\n') for _, name in LIBS]
     by = [[r for r in runs if r['library'] == k] for k, _ in LIBS]
     best = lambda rs: min(r['achieved_ns'] for r in rs)
     measures = [
@@ -169,7 +172,12 @@ def figure(runs, out):
 
 
 def main():
+    global LIBS
     runs = json.loads((HERE / 'runs.json').read_text())['runs']
+    if '--history' in sys.argv:
+        LIBS = HISTORY
+        sys.argv.append('--no-figure')
+    runs = [r for r in runs if r['library'] in dict(LIBS)]
     print('### Summary\n')
     print(summary(runs))
     print('\n### Per trial\n')

@@ -198,10 +198,11 @@ Quantus field-solver extraction at that temperature (the extractions the timing 
 percentile]: TT 6.8 [2.4, 15]; SS 150 C 0.0030 [0.0021, 0.0046]; FF -40 C 0.00076 [0.00045, 0.0018]; SS -40 C
 1.5e-6 [8e-7, 2.3e-6]. Against B2.2: nand2_1 at TT 0.031 -> 0.049 nW, dfxtp_2 at TT 0.25 -> 1.04 nW.
 
-**Effect in maf32** (README.md, "Results"; the same routed designs re-powered): with the physical Liberty, total power at TT is 6 % lower
-for stock (77.5 -> 72.9 mW) and 14 % lower for this library (136.3 -> 116.9 mW) than with each run's own Liberty,
-almost all of it internal power. At SS 150 C the own Liberty's leakage alone was 36 mW (stock) and 51 mW (this
-library), against 0.08 and 0.12 mW measured. The runs used the B2.2 and2_2 layout.
+**Effect in maf32** (B2.3's trials, [details.md](details.md#b23s-maf32-trials-history); the same routed designs
+re-powered): with the physical Liberty, total power at TT is 6 % lower for stock (77.5 -> 72.9 mW) and 14 % lower for
+this library (136.3 -> 116.9 mW) than with each run's own Liberty, almost all of it internal power. At SS 150 C the
+own Liberty's leakage alone was 36 mW (stock) and 51 mW (this library), against 0.08 and 0.12 mW measured. The runs
+used the B2.2 and2_2 layout.
 
 ### diode_2 added to the Liberty files
 
@@ -483,8 +484,8 @@ for stock and replaced cells alike.
 
 B2 had no power data for the 34 cells. B2.1 added it as SkyWater's shipped value x (our cell / our measurement of the
 stock cell), the calibration rule of the timing; B2.2 re-measured the flip-flop leakage with a longer settling time.
-B2.3 replaces both with absolute measurements (above). The maf32 "own Liberty" power of this library in `README.md` is
-B2.2's.
+B2.3 replaces both with absolute measurements (above). The "own Liberty" power of this library in B2.3's maf32 trials
+([details.md](details.md#b23s-maf32-trials-history)) is B2.2's.
 
 ## 2026.11.27: process file corrected to the foundry's typical corner (base kit)
 

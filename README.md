@@ -33,34 +33,33 @@ and routed with Innovus at each library's own best-effort maximum speed, six tri
 DRC and full-chip LVS. "Clean" means setup and hold slack >= 0 in every view, DRC 0 and LVS MATCH. Values are the
 mean of the six trials with the range in brackets.
 
-| | Stock (SkyWater) | sky130_faster B2.3 |
+| | Stock (SkyWater) | sky130_faster B2.4 |
 |---|---:|---:|
 | Target clock period (synthesis and place and route) | 5.3 ns | 4.9 ns |
 | Trials / clean | 6 / 0 | 6 / 2 |
-| **Achieved period**, best clean trial | - | **4.871 ns** |
-| **Achieved period**, best trial | **5.361 ns** | **4.871 ns** |
-| Achieved period, mean (min to max) | 5.476 (5.361 to 5.546) ns | 4.924 (4.871 to 4.963) ns |
-| Worst setup slack, SS 1.60 V -40 C | -0.175 (-0.246 to -0.061) ns | -0.018 (-0.063 to +0.057) ns |
-| Worst setup slack, SS 1.60 V 150 C | -0.079 (-0.189 to +0.004) ns | +0.005 (-0.058 to +0.034) ns |
-| Worst setup slack, TT 1.80 V 25 C | +1.279 (+1.216 to +1.341) ns | +1.182 (+1.132 to +1.211) ns |
-| Worst hold slack, FF 1.95 V -40 C (the hold view) | +0.038 (+0.019 to +0.051) ns | +0.040 (+0.014 to +0.050) ns |
-| Cell area (standard cells without fill and taps) | 171,218 (165,514 to 176,713) um2 | 236,189 (233,921 to 239,234) um2 |
-| Core area | 292,603 (291,308 to 293,898) um2 | 369,551 (368,000 to 371,200) um2 |
-| Cell instances (without fill and taps) | 15,756 (15,183 to 16,276) | 16,729 (16,628 to 16,862) |
-| **Total power, TT, physical Liberty** | **72.9** (69.1 to 76.1) mW | **116.9** (115.7 to 118.9) mW |
-| **Energy per cycle, TT, physical Liberty** | **387** (366 to 404) pJ | **573** (567 to 583) pJ |
-| Total power, TT, each run's own Liberty | 77.5 (73.3 to 81.2) mW | 136.3 (134.9 to 138.6) mW |
-| Energy per cycle, TT, own Liberty | 411 (389 to 430) pJ | 668 (661 to 679) pJ |
+| **Achieved period**, best clean trial | - | **4.837 ns** |
+| **Achieved period**, best trial | **5.361 ns** | **4.837 ns** |
+| Achieved period, mean (min to max) | 5.476 (5.361 to 5.546) ns | 4.902 (4.837 to 4.943) ns |
+| Worst setup slack, SS 1.60 V -40 C | -0.175 (-0.246 to -0.061) ns | -0.001 (-0.043 to +0.063) ns |
+| Worst setup slack, SS 1.60 V 150 C | -0.079 (-0.189 to +0.004) ns | +0.027 (-0.037 to +0.097) ns |
+| Worst setup slack, TT 1.80 V 25 C | +1.279 (+1.216 to +1.341) ns | +1.206 (+1.176 to +1.239) ns |
+| Worst hold slack, FF 1.95 V -40 C (the hold view) | +0.038 (+0.019 to +0.051) ns | +0.034 (-0.009 to +0.050) ns |
+| Cell area (standard cells without fill and taps) | 171,218 (165,514 to 176,713) um2 | 250,134 (243,502 to 256,617) um2 |
+| Core area | 292,603 (291,308 to 293,898) um2 | 371,782 (370,036 to 373,532) um2 |
+| Cell instances (without fill and taps) | 15,756 (15,183 to 16,276) | 17,942 (17,524 to 18,350) |
+| **Total power, TT, physical Liberty** | **72.9** (69.1 to 76.1) mW | **122.2** (120.0 to 124.7) mW |
+| **Energy per cycle, TT, physical Liberty** | **387** (366 to 404) pJ | **599** (588 to 611) pJ |
+| Total power, TT, each run's own Liberty | 77.5 (73.3 to 81.2) mW | 122.2 (120.0 to 124.7) mW |
+| Energy per cycle, TT, own Liberty | 411 (389 to 430) pJ | 599 (588 to 611) pJ |
 | Pegasus DRC / full-chip LVS | all 0 / all MATCH | all 0 / all MATCH |
-| Innovus verify_drc / process antenna | 2, 1, 2, 2, 2, 2 / 0, 0, 1, 0, 1, 0 | 1, 2, 1, 2, 2, 2 / 0, 0, 0, 0, 0, 0 |
+| Innovus verify_drc / process antenna | 2, 1, 2, 2, 2, 2 / 0, 0, 1, 0, 1, 0 | 2, 2, 3, 3, 2, 2 / 0, 0, 0, 0, 0, 0 |
 
 [![maf32: best achieved period, cell area, power and energy per cycle](docs/maf32/maf32_summary.png)](docs/maf32/maf32_summary_full.png)
 
-This library closes timing at 4.871 ns, 9.1 % below the best stock trial (5.361 ns, which did not close its 5.3 ns
-target). At the tighter target the tools size the logic up (cell area +38 %, power +60 %); most of that is the price
-of the 4.9 ns target, not of the cells. Per-trial data, power by component and the flow:
-[docs/details.md](docs/details.md#maf32-results-in-full). These trials used the B2.3 layouts of the seven cells
-re-drawn in B2.4 (and B2.2's of and2_2); the re-drawn cells are within 1 % of those in delay, and nand4_2 is faster.
+This library closes timing at 4.837 ns, 9.8 % below the best stock trial (5.361 ns, which did not close its 5.3 ns
+target), and 10.5 % below on the mean of the six trials. At the tighter target the tools size the logic up (cell
+area +46 %, power +67 %); most of that is the price of the 4.9 ns target, not of the cells. Per-trial data, power
+by component, the flow and the earlier B2.3 trials: [docs/details.md](docs/details.md#maf32-results-in-full).
 
 ## The 34 cells
 

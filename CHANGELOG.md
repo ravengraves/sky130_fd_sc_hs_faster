@@ -30,6 +30,10 @@ Full notes, with every measured value: [docs/release_notes.md](docs/release_note
   the GDS. OpenROAD maf32 at 6.0 ns with B2's Genus netlist: detailed routing 0 violations with the B2.3 and with the
   B2.4 cells; with B2.4 the violations at these cells are gone by iteration 5 (B2.3: until iteration 15) and the first
   routing pass ends at iteration 12 (B2.3: 16). A route test with 24 instances of each re-drawn cell routes clean.
+- **maf32 re-run with B2.4** (README "Results"; B2.3's trials move to `docs/details.md` as history): a new Genus
+  synthesis at 4.9 ns and six Innovus trials, 2 of 6 clean, best 4.837 ns (B2.3: 4.871 ns), mean 4.902 ns (B2.3:
+  4.924 ns); cell area +5.9 % and physical energy per cycle +4.5 % against B2.3's trials, the spread of a new
+  synthesis (the cells differ from B2.3's by less than 0.3 % in delay). Against stock: best -9.8 %, mean -10.5 %.
 - Every other cell is unchanged from B2.3 (`tests/check_release.py digest`).
 
 ## 2026.11.30-B2.3 (first public release)
