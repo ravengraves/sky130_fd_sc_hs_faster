@@ -441,6 +441,12 @@ Full size: [stock](docs/figures/layout/full/dfxtp_4_stock.svg), [new](docs/figur
 
 ### nand2_12 (vs nand2_8):
 
+[<img src="docs/figures/layout/nand2_12_new.png" width="100%" alt="nand2_12: layout">](docs/figures/layout/full/nand2_12_ours.svg)
+
+[<img src="docs/figures/schematic/nand2_12_new.png" width="100%" alt="nand2_12: schematic">](docs/figures/schematic/full/nand2_12_new.png)
+
+Compared with stock nand2_8, the nearest stock cell:
+
 [<img src="docs/figures/layout/nand2_12_pair.png" width="100%" alt="nand2_12: stock and new layout">](docs/figures/layout/full/nand2_12_ours.svg)
 Full size: [stock](docs/figures/layout/full/nand2_12_stock.svg), [new](docs/figures/layout/full/nand2_12_ours.svg)
 
@@ -450,6 +456,12 @@ Full size: [stock](docs/figures/layout/full/nand2_12_stock.svg), [new](docs/figu
 - Sites: 17&rarr;21
 
 ### nand2_16 (vs nand2_8):
+
+[<img src="docs/figures/layout/nand2_16_new.png" width="100%" alt="nand2_16: layout">](docs/figures/layout/full/nand2_16_ours.svg)
+
+[<img src="docs/figures/schematic/nand2_16_new.png" width="100%" alt="nand2_16: schematic">](docs/figures/schematic/full/nand2_16_new.png)
+
+Compared with stock nand2_8, the nearest stock cell:
 
 [<img src="docs/figures/layout/nand2_16_pair.png" width="100%" alt="nand2_16: stock and new layout">](docs/figures/layout/full/nand2_16_ours.svg)
 Full size: [stock](docs/figures/layout/full/nand2_16_stock.svg), [new](docs/figures/layout/full/nand2_16_ours.svg)

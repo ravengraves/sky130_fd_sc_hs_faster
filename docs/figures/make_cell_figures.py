@@ -11,6 +11,8 @@ the nearest stock cell) it writes into DIR (default: this script's folder):
 
   schematic/<cell>.png                                transistor schematics from the CDL, stock above, ours below,
                                                       at most 640 px wide; schematic/full/<cell>.png full size
+  schematic/<cell>_new.png                            for the new cells (nand2_12, nand2_16): their schematic alone,
+                                                      at most 1600 px (also `--new-schematics`, which needs no stock)
   cells.json                                          per cell: sites, area, devices, delay and input-capacitance
                                                       changes (below)
 
@@ -670,6 +672,26 @@ def schematic_pair(name, stock, ours, ref, out_full, out_small):
     small_png(out_full, out_small, 640)
 
 
+def schematic_single(name, cell, out_full, out_small):
+    """The schematic of a new cell alone (no stock counterpart), for its README subsection."""
+    a = render_cell(cell, '%s, this library (new cell)' % name)
+    note = 'W in um (L = 0.15 um unless W/L); 2x0.74 = two parallel fingers; xN = N identical parallel branches.'
+    w = max(a.xmax - a.xmin + 1.6, tlen(note) * 1.05 + 0.6, (len(a.title) + 40) * CW * (FS + 2) / FS)
+    h = a.ymax - a.ymin + 0.8
+    tot = h + 1.4
+    fig = plt.figure(figsize=(w * U, tot * U))
+    ax = fig.add_axes([0, 0.9 / tot, 1, h / tot])
+    xm = (a.xmin + a.xmax) / 2
+    paint(ax, a, (xm - w / 2, xm + w / 2), (a.ymin - 0.4, a.ymax + 0.4))
+    nd, wt = sum(d.nf for d in cell['devs']), sum(d.w for d in cell['devs'])
+    ax.text(0.01, 1.0, '%s: %d transistors, total W %.2f um' % (a.title, nd, wt), transform=ax.transAxes,
+            fontsize=FS + 2, fontweight='bold', va='bottom', color=INK)
+    fig.text(0.01, 0.35 / tot, note, fontsize=FS, color=MUTED)
+    fig.savefig(out_full, dpi=150, facecolor='white')
+    plt.close(fig)
+    small_png(out_full, out_small, 1600)
+
+
 def small_png(src, dst, max_side):
     """Longest side at most max_side, 256 colours (as the assignment report's compact figures)."""
     from PIL import Image
@@ -868,8 +890,14 @@ def readme_layouts(rows, access, prefix='docs/figures/'):
         if c not in rows:
             continue
         suffix, delay, cap, acc, sites = readme_specs(c, rows[c], access)
-        out += ['', '### %s%s:' % (c, suffix), '',
-                '[<img src="%slayout/%s_pair.png" width="100%%" alt="%s: stock and new layout">](%slayout/full/%s_ours.svg)'
+        out += ['', '### %s%s:' % (c, suffix), '']
+        if c in NEW:                 # a new cell: its own layout and schematic first, then the comparison
+            out += ['[<img src="%slayout/%s_new.png" width="100%%" alt="%s: layout">](%slayout/full/%s_ours.svg)'
+                    % (prefix, c, c, prefix, c), '',
+                    '[<img src="%sschematic/%s_new.png" width="100%%" alt="%s: schematic">](%sschematic/full/%s_new.png)'
+                    % (prefix, c, c, prefix, c), '',
+                    'Compared with stock %s, the nearest stock cell:' % NEW[c], '']
+        out += ['[<img src="%slayout/%s_pair.png" width="100%%" alt="%s: stock and new layout">](%slayout/full/%s_ours.svg)'
                 % (prefix, c, c, prefix, c),
                 'Full size: [stock](%slayout/full/%s_stock.svg), [new](%slayout/full/%s_ours.svg)' % (prefix, c, prefix, c),
                 '',
@@ -917,6 +945,18 @@ def specs_page(rows, access, prefix='figures/'):
 
 
 # ------------------------------------------------------------------------------------------ main
+def new_schematics(R, O, cells):
+    """schematic/<cell>_new.png (at most 1600 px) and schematic/full/<cell>_new.png of each new cell, alone."""
+    for d in ('schematic', 'schematic/full'):
+        (O / d).mkdir(parents=True, exist_ok=True)
+    cdl = read_cdl(R / 'cdl/sky130_fd_sc_hs.cdl', cells)
+    for c in cells:
+        oc = cdl[PREFIX + c]
+        schematic_single(c, {'ports': oc['ports'], 'devs': merge_fingers(oc['devs'])},
+                         O / 'schematic/full' / (c + '_new.png'), O / 'schematic' / (c + '_new.png'))
+        print('schematic of new cell', c, flush=True)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('--stock', help='release folder of the unmodified kit (required unless --readme-table)')
@@ -924,6 +964,8 @@ def main():
     ap.add_argument('--out', default=str(HERE))
     ap.add_argument('--cells', default=','.join(CELLS))
     ap.add_argument('--skip-schematic', action='store_true')
+    ap.add_argument('--new-schematics', action='store_true',
+                    help='only draw schematic/<cell>_new.png of the new cells from this library\'s CDL (no --stock needed)')
     ap.add_argument('--readme-table', action='store_true',
                     help='print the README table and Cell layouts section and write ../cell_specs.md from cells.json and pin_access.json')
     a = ap.parse_args()
@@ -935,6 +977,9 @@ def main():
         print(readme_table(rows, access))
         print()
         print(readme_layouts(rows, access))
+        return
+    if a.new_schematics:
+        new_schematics(Path(a.release), O, [c for c in a.cells.split(',') if c in NEW])
         return
     S, R = Path(a.stock), Path(a.release)
     cells = a.cells.split(',')
@@ -978,6 +1023,8 @@ def main():
             sc_m = {'ports': sc['ports'], 'devs': merge_fingers(sc['devs'])}
             oc_m = {'ports': oc['ports'], 'devs': merge_fingers(oc['devs'])}
             schematic_pair(c, sc_m, oc_m, r, O / 'schematic/full' / (c + '.png'), O / 'schematic' / (c + '.png'))
+            if c in NEW:
+                new_schematics(R, O, [c])
         print('%-9s sites %2d -> %2d  delay TT %+.1f / %+.1f %%, SS-40 %+.1f / %+.1f %%  cap %s' % (
             c, *row['sites'], change['tt']['mean'], change['tt']['slowest'], change['ss_n40']['mean'],
             change['ss_n40']['slowest'], row['input_cap_pct']), flush=True)

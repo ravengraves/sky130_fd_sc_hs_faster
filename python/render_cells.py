@@ -15,6 +15,8 @@ into DIR (default: docs/figures):
                                                         captioned, cropped to the cells, no axes or legend; side by
                                                         side, or stacked (stock above) where side by side would be
                                                         wider than MAX_ASPECT:1; PAIR_W px wide
+  layout/<cell>_new.png                                  for a new cell (no stock cell of its name: nand2_12,
+                                                        nand2_16), the cell alone at PAIR_W px, captioned "New cell"
   layout/legend.png                                      the layer colours, shown once above the README pictures
   layout/full/<cell>_stock.svg, layout/full/<cell>_ours.svg   the same pictures in full, as SVG, with axes and legend
   pin_access.json                                        access points per signal pin, stock and ours
@@ -200,6 +202,17 @@ def pair_picture(stock_im, ours_im, path, stacked, captions=("Original (stock)",
     save_png(image, path)
 
 
+def single_picture(im, path, caption="New cell"):
+    """One cell picture under its caption, centred, PAIR_W px wide."""
+    from PIL import Image, ImageDraw
+
+    cap = round(1.5 * CAPTION_PX)
+    image = Image.new("RGB", (PAIR_W, cap + im.height), (255, 255, 255))
+    ImageDraw.Draw(image).text((PAIR_W // 2, cap // 2), caption, fill=(0, 0, 0), font=_font(CAPTION_PX), anchor="mm")
+    image.paste(im, ((PAIR_W - im.width) // 2, cap))
+    save_png(image, path)
+
+
 def legend(cell, path):
     """layout/legend.png: one swatch per layer of LAYERS, in the pictures' colours, plus the pin-access marker."""
     from PIL import Image, ImageDraw
@@ -265,6 +278,11 @@ def main():
             c.render(out / "layout/full" / ("%s_%s.svg" % (cell, side)), scale=FULL_SCALE, layers=LAYERS,
                      annotate=True, markers=mk, grid_nm=500)
         pair_picture(ims["stock"], ims["ours"], out / "layout" / ("%s_pair.png" % cell), stacked)
+        if cell in NEW:              # the new cell alone, as wide as the picture allows
+            c = pair["ours"]
+            alone = min(PAIR_W / (c.boundary.x1 - c.boundary.x0 + 2 * CROP_NM),
+                        HALF_H / (c.boundary.y1 - c.boundary.y0 + 2 * CROP_NM))
+            single_picture(thumbnail(c, alone, markers(acc["ours"])), out / "layout" / ("%s_new.png" % cell))
         record[cell] = {"reference": ref, **{side: {p: {"layer": layer, "points": n,
                                                        "solfeda_points": solfeda_counts[side].get(p)}
                                                    for p, (layer, n, _) in v.items()} for side, v in acc.items()}}
