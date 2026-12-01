@@ -1,0 +1,38 @@
+* sky130_fd_sc_hs__xor2_4: transistor netlist of the replacement layout (sky130_faster), sizes in um
+* (the release models use .option scale=1.0u)
+.subckt sky130_fd_sc_hs__xor2_4 A B VGND VNB VPB VPWR X
+XMP0 G B m1 VPB sky130_fd_pr__pfet_01v8 w=1.255 l=0.15
+XMP1 m1 A VPWR VPB sky130_fd_pr__pfet_01v8 w=1.255 l=0.15
+XMP2 VPWR A m2 VPB sky130_fd_pr__pfet_01v8 w=1.255 l=0.15
+XMP3 m2 B G VPB sky130_fd_pr__pfet_01v8 w=1.255 l=0.15
+XMP4 G B m3 VPB sky130_fd_pr__pfet_01v8 w=1.255 l=0.15
+XMP5 m3 A VPWR VPB sky130_fd_pr__pfet_01v8 w=1.255 l=0.15
+XMP6 VPWR B t1 VPB sky130_fd_pr__pfet_01v8 w=1.255 l=0.15
+XMP7 t1 B VPWR VPB sky130_fd_pr__pfet_01v8 w=1.255 l=0.15
+XMP8 VPWR A t1 VPB sky130_fd_pr__pfet_01v8 w=1.255 l=0.15
+XMP9 t1 G X VPB sky130_fd_pr__pfet_01v8 w=1.255 l=0.15
+XMP10 X G t1 VPB sky130_fd_pr__pfet_01v8 w=1.255 l=0.15
+XMP11 t1 A VPWR VPB sky130_fd_pr__pfet_01v8 w=1.255 l=0.15
+XMP12 VPWR B t2 VPB sky130_fd_pr__pfet_01v8 w=1.255 l=0.15
+XMP13 t2 B VPWR VPB sky130_fd_pr__pfet_01v8 w=1.255 l=0.15
+XMP14 VPWR A t2 VPB sky130_fd_pr__pfet_01v8 w=1.255 l=0.15
+XMP15 t2 G X VPB sky130_fd_pr__pfet_01v8 w=1.255 l=0.15
+XMP16 X G t2 VPB sky130_fd_pr__pfet_01v8 w=1.255 l=0.15
+XMP17 t2 A VPWR VPB sky130_fd_pr__pfet_01v8 w=1.255 l=0.15
+XMN0 VGND B G VNB sky130_fd_pr__nfet_01v8_lvt w=0.64 l=0.15
+XMN1 G A VGND VNB sky130_fd_pr__nfet_01v8_lvt w=0.64 l=0.15
+XMN2 VGND A G VNB sky130_fd_pr__nfet_01v8_lvt w=0.64 l=0.15
+XMN3 G B VGND VNB sky130_fd_pr__nfet_01v8_lvt w=0.64 l=0.15
+XMN5 VGND A s1a VNB sky130_fd_pr__nfet_01v8_lvt w=0.74 l=0.15
+XMN6 s1a B X VNB sky130_fd_pr__nfet_01v8_lvt w=0.74 l=0.15
+XMN7 X B s1b VNB sky130_fd_pr__nfet_01v8_lvt w=0.74 l=0.15
+XMN8 s1b A VGND VNB sky130_fd_pr__nfet_01v8_lvt w=0.74 l=0.15
+XMN9 VGND G X VNB sky130_fd_pr__nfet_01v8_lvt w=0.74 l=0.15
+XMN10 X G VGND VNB sky130_fd_pr__nfet_01v8_lvt w=0.74 l=0.15
+XMN11 VGND A s2a VNB sky130_fd_pr__nfet_01v8_lvt w=0.74 l=0.15
+XMN12 s2a B X VNB sky130_fd_pr__nfet_01v8_lvt w=0.74 l=0.15
+XMN13 X B s2b VNB sky130_fd_pr__nfet_01v8_lvt w=0.74 l=0.15
+XMN14 s2b A VGND VNB sky130_fd_pr__nfet_01v8_lvt w=0.74 l=0.15
+XMN15 VGND G X VNB sky130_fd_pr__nfet_01v8_lvt w=0.74 l=0.15
+XMN16 X G VGND VNB sky130_fd_pr__nfet_01v8_lvt w=0.74 l=0.15
+.ends

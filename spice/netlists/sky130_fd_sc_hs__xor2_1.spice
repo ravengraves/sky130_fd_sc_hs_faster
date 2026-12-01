@@ -1,0 +1,14 @@
+* sky130_fd_sc_hs__xor2_1: transistor netlist of the replacement layout (sky130_faster), sizes in um
+* (the release models use .option scale=1.0u)
+.subckt sky130_fd_sc_hs__xor2_1 A B VGND VNB VPB VPWR X
+XM0 a_355_368# a_194_125# X VPB sky130_fd_pr__pfet_01v8 w=1.255 l=0.15
+XM1 X a_194_125# VGND VNB sky130_fd_pr__nfet_01v8_lvt w=0.42 l=0.15
+XM2 VPWR A a_158_392# VPB sky130_fd_pr__pfet_01v8 w=1.135 l=0.15
+XM3 VGND A a_194_125# VNB sky130_fd_pr__nfet_01v8_lvt w=0.55 l=0.15
+XM4 a_194_125# B VGND VNB sky130_fd_pr__nfet_01v8_lvt w=0.55 l=0.15
+XM5 a_355_368# A VPWR VPB sky130_fd_pr__pfet_01v8 w=1.255 l=0.15
+XM6 a_455_87# B X VNB sky130_fd_pr__nfet_01v8_lvt w=0.42 l=0.15
+XM7 VPWR B a_355_368# VPB sky130_fd_pr__pfet_01v8 w=1.255 l=0.15
+XM8 VGND A a_455_87# VNB sky130_fd_pr__nfet_01v8_lvt w=0.42 l=0.15
+XM9 a_158_392# B a_194_125# VPB sky130_fd_pr__pfet_01v8 w=1.135 l=0.15
+.ends

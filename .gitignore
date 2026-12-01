@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+/out/
+/work/
+/dist/
+# unpacked Liberty, Cadence and Pegasus run products
+*.lib
+!cadence/oa/**/*.lib
+*.log
+.cadence/
+libManager.log*

@@ -1,0 +1,209 @@
+# sky130_faster: a faster sky130_fd_sc_hs standard-cell library for Cadence
+
+**Release B2.3 (2026.11.30).** SkyWater's open 130 nm high-speed standard-cell library `sky130_fd_sc_hs` (1.8 V,
+392 cells) set up for Cadence (Genus, Innovus, Pegasus, Quantus, Spectre, Virtuoso), with **32 cells replaced by
+faster designs** and **two new cells** (nand2_12, nand2_16). It is a drop-in replacement: the replaced cells keep
+SkyWater's names, pins, functions and footprints, so RTL and flow scripts need no change.
+
+- **32 replaced cells:** hand-drawn layouts (inv, nand2/3/4, and2, xor2, dfxtp; nand2_8 and nand4_2 one to two sites
+  narrower than stock), SkyWater's circuits with resized transistors (xor2_1, xnor2, mux2, mux2i_1, a21oi, a22oi,
+  a222oi, o21ai, o22ai), and transmission-gate multiplexers with buffered inputs (mux2i_2, mux2i_4, mux4_2).
+- **Timing** of the 34 cells: Spectre on Quantus field-solver extractions, referenced to SkyWater's shipped tables.
+- **Power:** absolute Spectre measurements for the 34 cells and 253 of SkyWater's own cells.
+- **diode_2**, SkyWater's antenna diode, has a Liberty entry.
+
+Validated with Genus 25.15, Innovus 20.16, Pegasus 25.10, Quantus 25.1, Spectre 25.1 and Virtuoso / Abstract IC25.1.
+All paths inside are relative. Changes: [CHANGELOG.md](CHANGELOG.md); background, method and known limits:
+[docs/details.md](docs/details.md).
+
+## Built on
+
+SkyWater's [`sky130_fd_sc_hs`](https://github.com/google/skywater-pdk-libs-sky130_fd_sc_hs) (Apache-2.0) and the
+`sky130_fd_sc_hs` Cadence kit, release 2026.11.27 (generator `sky130cad`, MIT), which supplies the Cadence views,
+decks and setup scripts of the other cells; the 34 cells were built on that base. The cells are regenerated with the
+scripts in [`python/`](python/README.md) and [SolfEDA](python/README.md#install-solfeda) (pinned commit in
+`python/README.md`).
+
+## Results: a 32-bit floating-point multiply-add, stock cells against this library
+
+`maf32`, a two-stage binary32 fused multiply-add (about 16,000 cell instances), synthesized with Genus and placed
+and routed with Innovus at each library's own best-effort maximum speed, six trials each, signed off with Pegasus
+DRC and full-chip LVS. "Clean" means setup and hold slack >= 0 in every view, DRC 0 and LVS MATCH. Values are the
+mean of the six trials with the range in brackets.
+
+| | Stock (SkyWater) | sky130_faster B2.3 |
+|---|---:|---:|
+| Target clock period (synthesis and place and route) | 5.3 ns | 4.9 ns |
+| Trials / clean | 6 / 0 | 6 / 2 |
+| **Achieved period**, best clean trial | - | **4.871 ns** |
+| **Achieved period**, best trial | **5.361 ns** | **4.871 ns** |
+| Achieved period, mean (min to max) | 5.476 (5.361 to 5.546) ns | 4.924 (4.871 to 4.963) ns |
+| Worst setup slack, SS 1.60 V -40 C | -0.175 (-0.246 to -0.061) ns | -0.018 (-0.063 to +0.057) ns |
+| Worst setup slack, SS 1.60 V 150 C | -0.079 (-0.189 to +0.004) ns | +0.005 (-0.058 to +0.034) ns |
+| Worst setup slack, TT 1.80 V 25 C | +1.279 (+1.216 to +1.341) ns | +1.182 (+1.132 to +1.211) ns |
+| Worst hold slack, FF 1.95 V -40 C (the hold view) | +0.038 (+0.019 to +0.051) ns | +0.040 (+0.014 to +0.050) ns |
+| Cell area (standard cells without fill and taps) | 171,218 (165,514 to 176,713) um2 | 236,189 (233,921 to 239,234) um2 |
+| Core area | 292,603 (291,308 to 293,898) um2 | 369,551 (368,000 to 371,200) um2 |
+| Cell instances (without fill and taps) | 15,756 (15,183 to 16,276) | 16,729 (16,628 to 16,862) |
+| **Total power, TT, physical Liberty** | **72.9** (69.1 to 76.1) mW | **116.9** (115.7 to 118.9) mW |
+| **Energy per cycle, TT, physical Liberty** | **387** (366 to 404) pJ | **573** (567 to 583) pJ |
+| Total power, TT, each run's own Liberty | 77.5 (73.3 to 81.2) mW | 136.3 (134.9 to 138.6) mW |
+| Energy per cycle, TT, own Liberty | 411 (389 to 430) pJ | 668 (661 to 679) pJ |
+| Pegasus DRC / full-chip LVS | all 0 / all MATCH | all 0 / all MATCH |
+| Innovus verify_drc / process antenna | 2, 1, 2, 2, 2, 2 / 0, 0, 1, 0, 1, 0 | 1, 2, 1, 2, 2, 2 / 0, 0, 0, 0, 0, 0 |
+
+[![maf32: best achieved period, cell area, power and energy per cycle](docs/maf32/maf32_summary.png)](docs/maf32/maf32_summary_full.png)
+
+This library closes timing at 4.871 ns, 9.1 % below the best stock trial (5.361 ns, which did not close its 5.3 ns
+target). At the tighter target the tools size the logic up (cell area +38 %, power +60 %); most of that is the price
+of the 4.9 ns target, not of the cells. Per-trial data, power by component and the flow:
+[docs/details.md](docs/details.md#maf32-results-in-full).
+
+## The 34 cells
+
+SkyWater's cell (Original) and ours (New), drawn by SolfEDA; click for the full-size SVG. Delay: mean change over all
+arcs at 60 ps / 10 fF (negative is faster). Input cap: largest per-pin change. Pin access: contact positions on the
+weakest signal pin (higher is better; "met1": reached directly on met1). Details: [docs/cell_specs.md](docs/cell_specs.md).
+
+| Cell | Original | New | &Delta; delay TT / SS &minus;40 &deg;C | &Delta; input cap | Pin access | Sites |
+|---|---|---|---:|---:|---|---:|
+| **inv_2** | <a href="docs/figures/layout/full/inv_2_stock.svg"><img src="docs/figures/layout/inv_2_stock.png" height="56"></a> | <a href="docs/figures/layout/full/inv_2_ours.svg"><img src="docs/figures/layout/inv_2_ours.png" height="56"></a> | &minus;4.8 / &minus;4.5 % | &minus;3.3 % (A) | A 544&rarr;544 | 3&rarr;3 |
+| **inv_4** | <a href="docs/figures/layout/full/inv_4_stock.svg"><img src="docs/figures/layout/inv_4_stock.png" height="56"></a> | <a href="docs/figures/layout/full/inv_4_ours.svg"><img src="docs/figures/layout/inv_4_ours.png" height="56"></a> | &minus;0.7 / &minus;2.4 % | &minus;7.1 % (A) | Y 4016&rarr;A 731 | 5&rarr;5 |
+| **nand2_1** | <a href="docs/figures/layout/full/nand2_1_stock.svg"><img src="docs/figures/layout/nand2_1_stock.png" height="56"></a> | <a href="docs/figures/layout/full/nand2_1_ours.svg"><img src="docs/figures/layout/nand2_1_ours.png" height="56"></a> | &minus;3.8 / &minus;3.9 % | &minus;3.2 % (B) | A 357&rarr;Y 259 | 3&rarr;3 |
+| **nand2_2** | <a href="docs/figures/layout/full/nand2_2_stock.svg"><img src="docs/figures/layout/nand2_2_stock.png" height="56"></a> | <a href="docs/figures/layout/full/nand2_2_ours.svg"><img src="docs/figures/layout/nand2_2_ours.png" height="56"></a> | &minus;8.8 / &minus;8.2 % | &minus;2.8 % (A) | A 459&rarr;B 59 | 5&rarr;5 |
+| **nand2_8** | <a href="docs/figures/layout/full/nand2_8_stock.svg"><img src="docs/figures/layout/nand2_8_stock.png" height="56"></a> | <a href="docs/figures/layout/full/nand2_8_ours.svg"><img src="docs/figures/layout/nand2_8_ours.png" height="56"></a> | &minus;8.4 / &minus;10.3 % | &minus;1.3 % (A) | B 5373&rarr;350 | 17&rarr;15 |
+| **nand3_2** | <a href="docs/figures/layout/full/nand3_2_stock.svg"><img src="docs/figures/layout/nand3_2_stock.png" height="56"></a> | <a href="docs/figures/layout/full/nand3_2_ours.svg"><img src="docs/figures/layout/nand3_2_ours.png" height="56"></a> | &minus;7.4 / &minus;4.9 % | +22.8 % (A) | A 323&rarr;met1 | 7&rarr;7 |
+| **nand4_2** | <a href="docs/figures/layout/full/nand4_2_stock.svg"><img src="docs/figures/layout/nand4_2_stock.png" height="56"></a> | <a href="docs/figures/layout/full/nand4_2_ours.svg"><img src="docs/figures/layout/nand4_2_ours.png" height="56"></a> | &minus;13.4 / &minus;12.2 % | +31.7 % (A) | A 459&rarr;D 1 &#9873; | 10&rarr;9 |
+| **and2_2** | <a href="docs/figures/layout/full/and2_2_stock.svg"><img src="docs/figures/layout/and2_2_stock.png" height="56"></a> | <a href="docs/figures/layout/full/and2_2_ours.svg"><img src="docs/figures/layout/and2_2_ours.png" height="56"></a> | &minus;4.1 / &minus;2.0 % | +18.6 % (A) | A 544&rarr;774 | 5&rarr;5 |
+| **and2_4** | <a href="docs/figures/layout/full/and2_4_stock.svg"><img src="docs/figures/layout/and2_4_stock.png" height="56"></a> | <a href="docs/figures/layout/full/and2_4_ours.svg"><img src="docs/figures/layout/and2_4_ours.png" height="56"></a> | &minus;5.7 / &minus;4.7 % | +13.0 % (A) | A 289&rarr;17 &#9873; | 9&rarr;9 |
+| **xor2_1** | <a href="docs/figures/layout/full/xor2_1_stock.svg"><img src="docs/figures/layout/xor2_1_stock.png" height="56"></a> | <a href="docs/figures/layout/full/xor2_1_ours.svg"><img src="docs/figures/layout/xor2_1_ours.png" height="56"></a> | +12.2 / +9.5 % | +2.8 % (B) | A 1377&rarr;1377 | 8&rarr;8 |
+| **xor2_2** | <a href="docs/figures/layout/full/xor2_2_stock.svg"><img src="docs/figures/layout/xor2_2_stock.png" height="56"></a> | <a href="docs/figures/layout/full/xor2_2_ours.svg"><img src="docs/figures/layout/xor2_2_ours.png" height="56"></a> | &minus;14.0 / &minus;14.2 % | +43.4 % (A) | A 2159&rarr;177 | 10&rarr;10 |
+| **xor2_4** | <a href="docs/figures/layout/full/xor2_4_stock.svg"><img src="docs/figures/layout/xor2_4_stock.png" height="56"></a> | <a href="docs/figures/layout/full/xor2_4_ours.svg"><img src="docs/figures/layout/xor2_4_ours.png" height="56"></a> | &minus;10.9 / &minus;9.6 % | +19.0 % (A) | X 3088&rarr;A 88 | 18&rarr;18 |
+| **xnor2_1** | <a href="docs/figures/layout/full/xnor2_1_stock.svg"><img src="docs/figures/layout/xnor2_1_stock.png" height="56"></a> | <a href="docs/figures/layout/full/xnor2_1_ours.svg"><img src="docs/figures/layout/xnor2_1_ours.png" height="56"></a> | &minus;1.3 / &minus;0.7 % | +3.2 % (B) | A 459&rarr;459 | 7&rarr;7 |
+| **xnor2_2** | <a href="docs/figures/layout/full/xnor2_2_stock.svg"><img src="docs/figures/layout/xnor2_2_stock.png" height="56"></a> | <a href="docs/figures/layout/full/xnor2_2_ours.svg"><img src="docs/figures/layout/xnor2_2_ours.png" height="56"></a> | &minus;0.4 / +0.1 % | +3.4 % (A) | A 952&rarr;952 | 11&rarr;11 |
+| **mux2_1** | <a href="docs/figures/layout/full/mux2_1_stock.svg"><img src="docs/figures/layout/mux2_1_stock.png" height="56"></a> | <a href="docs/figures/layout/full/mux2_1_ours.svg"><img src="docs/figures/layout/mux2_1_ours.png" height="56"></a> | &minus;3.0 / &minus;2.7 % | +15.0 % (S) | S 459&rarr;459 | 9&rarr;9 |
+| **mux2_2** | <a href="docs/figures/layout/full/mux2_2_stock.svg"><img src="docs/figures/layout/mux2_2_stock.png" height="56"></a> | <a href="docs/figures/layout/full/mux2_2_ours.svg"><img src="docs/figures/layout/mux2_2_ours.png" height="56"></a> | &minus;1.6 / &minus;1.4 % | +11.4 % (S) | A0 357&rarr;357 | 11&rarr;11 |
+| **mux2i_1** | <a href="docs/figures/layout/full/mux2i_1_stock.svg"><img src="docs/figures/layout/mux2i_1_stock.png" height="56"></a> | <a href="docs/figures/layout/full/mux2i_1_ours.svg"><img src="docs/figures/layout/mux2i_1_ours.png" height="56"></a> | +1.0 / +1.3 % | +2.9 % (S) | A1 357&rarr;357 | 8&rarr;8 |
+| **mux2i_2** | <a href="docs/figures/layout/full/mux2i_2_stock.svg"><img src="docs/figures/layout/mux2i_2_stock.png" height="56"></a> | <a href="docs/figures/layout/full/mux2i_2_ours.svg"><img src="docs/figures/layout/mux2i_2_ours.png" height="56"></a> | &minus;7.3 / +1.2 % | +16.3 % (S) | A0 1533&rarr;Y 126 | 13&rarr;13 |
+| **mux2i_4** | <a href="docs/figures/layout/full/mux2i_4_stock.svg"><img src="docs/figures/layout/mux2i_4_stock.png" height="56"></a> | <a href="docs/figures/layout/full/mux2i_4_ours.svg"><img src="docs/figures/layout/mux2i_4_ours.png" height="56"></a> | &minus;10.9 / &minus;1.5 % | +24.2 % (S) | A0 1995&rarr;Y 178 | 21&rarr;21 |
+| **mux4_2** | <a href="docs/figures/layout/full/mux4_2_stock.svg"><img src="docs/figures/layout/mux4_2_stock.png" height="56"></a> | <a href="docs/figures/layout/full/mux4_2_ours.svg"><img src="docs/figures/layout/mux4_2_ours.png" height="56"></a> | &minus;4.6 / &minus;8.4 % | +6.6 % (A3) | A1 306&rarr;S0 20 &#9873; | 22&rarr;22 |
+| **a21oi_1** | <a href="docs/figures/layout/full/a21oi_1_stock.svg"><img src="docs/figures/layout/a21oi_1_stock.png" height="56"></a> | <a href="docs/figures/layout/full/a21oi_1_ours.svg"><img src="docs/figures/layout/a21oi_1_ours.png" height="56"></a> | &minus;2.4 / &minus;1.9 % | +4.7 % (A2) | B1 180&rarr;180 | 4&rarr;4 |
+| **a21oi_2** | <a href="docs/figures/layout/full/a21oi_2_stock.svg"><img src="docs/figures/layout/a21oi_2_stock.png" height="56"></a> | <a href="docs/figures/layout/full/a21oi_2_ours.svg"><img src="docs/figures/layout/a21oi_2_ours.png" height="56"></a> | &minus;1.2 / &minus;0.9 % | +5.8 % (B1) | B1 306&rarr;306 | 8&rarr;8 |
+| **a22oi_1** | <a href="docs/figures/layout/full/a22oi_1_stock.svg"><img src="docs/figures/layout/a22oi_1_stock.png" height="56"></a> | <a href="docs/figures/layout/full/a22oi_1_ours.svg"><img src="docs/figures/layout/a22oi_1_ours.png" height="56"></a> | &minus;1.9 / &minus;1.4 % | +5.0 % (B2) | A1 459&rarr;459 | 6&rarr;6 |
+| **a22oi_2** | <a href="docs/figures/layout/full/a22oi_2_stock.svg"><img src="docs/figures/layout/a22oi_2_stock.png" height="56"></a> | <a href="docs/figures/layout/full/a22oi_2_ours.svg"><img src="docs/figures/layout/a22oi_2_ours.png" height="56"></a> | &minus;1.0 / &minus;0.6 % | +4.9 % (A2) | B2 323&rarr;323 | 10&rarr;10 |
+| **a222oi_1** | <a href="docs/figures/layout/full/a222oi_1_stock.svg"><img src="docs/figures/layout/a222oi_1_stock.png" height="56"></a> | <a href="docs/figures/layout/full/a222oi_1_ours.svg"><img src="docs/figures/layout/a222oi_1_ours.png" height="56"></a> | &minus;2.8 / &minus;2.0 % | +5.4 % (C2) | A2 748&rarr;748 | 9&rarr;9 |
+| **a222oi_2** | <a href="docs/figures/layout/full/a222oi_2_stock.svg"><img src="docs/figures/layout/a222oi_2_stock.png" height="56"></a> | <a href="docs/figures/layout/full/a222oi_2_ours.svg"><img src="docs/figures/layout/a222oi_2_ours.png" height="56"></a> | &minus;1.6 / &minus;1.0 % | +5.9 % (B2) | A2 289&rarr;289 | 14&rarr;14 |
+| **o21ai_1** | <a href="docs/figures/layout/full/o21ai_1_stock.svg"><img src="docs/figures/layout/o21ai_1_stock.png" height="56"></a> | <a href="docs/figures/layout/full/o21ai_1_ours.svg"><img src="docs/figures/layout/o21ai_1_ours.png" height="56"></a> | &minus;1.7 / &minus;1.0 % | +5.0 % (A2) | A2 459&rarr;459 | 5&rarr;5 |
+| **o21ai_2** | <a href="docs/figures/layout/full/o21ai_2_stock.svg"><img src="docs/figures/layout/o21ai_2_stock.png" height="56"></a> | <a href="docs/figures/layout/full/o21ai_2_ours.svg"><img src="docs/figures/layout/o21ai_2_ours.png" height="56"></a> | &minus;0.9 / &minus;0.4 % | +5.2 % (A2) | B1 357&rarr;357 | 7&rarr;7 |
+| **o22ai_1** | <a href="docs/figures/layout/full/o22ai_1_stock.svg"><img src="docs/figures/layout/o22ai_1_stock.png" height="56"></a> | <a href="docs/figures/layout/full/o22ai_1_ours.svg"><img src="docs/figures/layout/o22ai_1_ours.png" height="56"></a> | &minus;2.2 / &minus;1.6 % | +5.2 % (B1) | B1 357&rarr;357 | 6&rarr;6 |
+| **o22ai_2** | <a href="docs/figures/layout/full/o22ai_2_stock.svg"><img src="docs/figures/layout/o22ai_2_stock.png" height="56"></a> | <a href="docs/figures/layout/full/o22ai_2_ours.svg"><img src="docs/figures/layout/o22ai_2_ours.png" height="56"></a> | &minus;1.2 / &minus;0.8 % | +4.8 % (B2) | B2 459&rarr;459 | 10&rarr;10 |
+| **dfxtp_2** | <a href="docs/figures/layout/full/dfxtp_2_stock.svg"><img src="docs/figures/layout/dfxtp_2_stock.png" height="56"></a> | <a href="docs/figures/layout/full/dfxtp_2_ours.svg"><img src="docs/figures/layout/dfxtp_2_ours.png" height="56"></a> | &minus;9.5 / &minus;11.4 % | +56.3 % (D) | CLK 704&rarr;17 &#9873; | 18&rarr;18 |
+| **dfxtp_4** | <a href="docs/figures/layout/full/dfxtp_4_stock.svg"><img src="docs/figures/layout/dfxtp_4_stock.png" height="56"></a> | <a href="docs/figures/layout/full/dfxtp_4_ours.svg"><img src="docs/figures/layout/dfxtp_4_ours.png" height="56"></a> | &minus;10.2 / &minus;11.2 % | +48.6 % (D) | CLK 704&rarr;17 &#9873; | 20&rarr;20 |
+| **nand2_12** (vs nand2_8) | <a href="docs/figures/layout/full/nand2_12_stock.svg"><img src="docs/figures/layout/nand2_12_stock.png" height="56"></a> | <a href="docs/figures/layout/full/nand2_12_ours.svg"><img src="docs/figures/layout/nand2_12_ours.png" height="56"></a> | &minus;14.0 / &minus;15.4 % | +48.2 % (A) | B 5373&rarr;met1 | 17&rarr;21 |
+| **nand2_16** (vs nand2_8) | <a href="docs/figures/layout/full/nand2_16_stock.svg"><img src="docs/figures/layout/nand2_16_stock.png" height="56"></a> | <a href="docs/figures/layout/full/nand2_16_ours.svg"><img src="docs/figures/layout/nand2_16_ours.png" height="56"></a> | &minus;18.4 / &minus;19.4 % | +107.4 % (A) | B 5373&rarr;met1 | 17&rarr;29 |
+
+&#9873; Fewer than 32 access points (SolfEDA's advisory floor): and2_4 A, dfxtp_2 and dfxtp_4 CLK and D, mux4_2 S0
+and nand4_2 D. Innovus routed all of them cleanly (routing test blocks and the six maf32 runs of this library:
+Pegasus DRC 0, LVS MATCH); low counts matter more for other routers.
+
+Some arcs of the replaced cells are slower than stock even where the slowest arc is faster, for example the
+data-to-output fall arcs of mux2i_2 and mux2i_4 and the fall arcs of nand2_8 and inv_4 ([docs/release_notes.md](docs/release_notes.md)).
+The Liberty files carry every arc.
+
+## Using the library in Genus and Innovus
+
+```tcl
+# Genus
+source cadence/genus_fdsc.tcl
+fdsc_read_libs ss_n40C_1v60_ccsnoise   ;# slowest corner; or ss_150C_1v60, tt_025C_1v80_ccsnoise, ...
+read_hdl my.v; elaborate my_top
+fdsc_dont_use
+read_sdc my.sdc
+syn_generic; syn_map; syn_opt
+write_hdl > my_netlist.v
+```
+
+Innovus: [`cadence/examples/smoke/innovus.tcl`](cadence/examples/smoke/innovus.tcl) is a complete, tested flow
+(floorplan, power, well taps, placement, CTS, routing, Quantus RC, fillers, GDS stream-out with the cell layouts
+merged) using `cadence/innovus_fdsc.tcl` and `cadence/mmmc_fdsc.tcl`. Innovus 20 needs an OpenAccess older than
+Virtuoso 25's: set `OA_HOME` for Innovus only. The scripts find the views through `fdsc_lib_dir` (`lib/`),
+`fdsc_lef_dir` (`lef/`), `fdsc_qrc_dir` (`cadence/qrc/`) and `fdsc_gds_dir` (`gds/cells/`), all relative to the
+repository.
+
+Pegasus: `pegasus -drc -gds my_top.gds -top_cell my_top cadence/pegasus/sky130_full.pvl`, and
+`pegasus -lvs ... cadence/pegasus/sky130_lvs.pvl` with a CDL netlist that includes `cdl/sky130_fd_sc_hs.cdl` (leave
+out the device-free fill and tap cells and make the supply nets ports). Virtuoso: start in `cadence/oa/` (or
+`INCLUDE cadence/oa/cds.lib`). Spectre: `cd spice && spectre inverter_ss.scs`.
+
+**Tap interval.** `cadence/innovus_fdsc.tcl`, proc `fdsc_welltaps`:
+
+```tcl
+addWellTap -cell sky130_fd_sc_hs__tapvpwrvgnd_1 -cellInterval 13 -prefix WELLTAP
+```
+
+The widest cell Innovus can place is the interval minus the tap width (0.48 um): 12.52 um now. To raise it, change
+`-cellInterval 13` to, for example, `-cellInterval 15` (14.52 um free). Before doing so, check SKY130's latch-up
+tap-distance rule for the interval you choose, and rerun Pegasus DRC on the routed design. At 15 um these become
+placeable: nand2_16 (13.92 um) and 20 stock cells: sdfsbp_1, sdfrtp_2, fah_2, edfxbp_1, dfbbn_2 (14.40 um);
+sdfstp_1, sdfrtn_1, sdfrbp_1, fah_1, dfrbp_2 (13.92); sdfxbp_2, sdfrtp_1, dfrtp_4, dfbbn_1 (13.44); fahcin_1,
+edfxtp_1, dfstp_4, dfsbp_2, dfbbp_1, bufbuf_16 (12.96). Still too wide at 15 um (14.88 to 18.24 um): sdfbbn_1/2,
+sdfsbp_2, sedfxbp_1/2, sedfxtp_1/2/4, mux4_4, sdfstp_2/4, sdfbbp_1, fah_4, sdfrtp_4, sdfrbp_2.
+
+**All 36 cells wider than the 12.52 um gap are don't-use in the shipped scripts**, so the default flow never picks a
+cell it cannot place: the 35 stock cells above and nand2_16. 31 of them are matched by patterns the kit already had
+(`*__sdf*`, `*__sed*`, `*__fah*`, `*__dfr*`, `*__dfs*`, `*__dfbb*`, `*__nand2_16`); `*__mux4_4 *__edfxbp_1
+*__edfxtp_1 *__bufbuf_16` were added. To re-enable any of them, raise the tap interval (after the latch-up check) and
+remove its pattern from both lists. A pattern such as `*__dfr*` also covers narrower cells of the same family;
+remove only what you need.
+
+**Don't-use list.** Proc `fdsc_dont_use` in both `cadence/genus_fdsc.tcl` and `cadence/innovus_fdsc.tcl` holds a Tcl
+list of base-name patterns, for example `... *__macro* *__fah* *__nand2_16 *__mux4_4 ... *__bufbuf_16}`. Genus applies
+`set_db <lib_cell> .dont_use true` to each match, Innovus `setDontUse <pattern> true`; Genus's list also has
+`*__tap* *__fill* *__decap* *__diode*`. Keep the two lists in step.
+
+- Exclude a cell for one run, after `fdsc_dont_use`: Genus `set_db [get_db lib_cells */sky130_fd_sc_hs__<cell>] .dont_use true`;
+  Innovus `setDontUse sky130_fd_sc_hs__<cell> true`. Or add `*__<cell>` to both lists.
+- Allow a cell: remove its pattern from both lists, or after `fdsc_dont_use` set it back (Genus `.dont_use false`,
+  Innovus `setDontUse sky130_fd_sc_hs__<cell> false`). Example: to use nand2_16, raise the tap interval (above) and
+  delete `*__nand2_16` from both lists.
+- The stock versions of the 32 replaced cells are not in this library, so dont_use on a replaced cell removes that
+  cell type entirely. For SkyWater's own cells use the base kit.
+
+The Liberty files carry no dont_use attributes, so other flows see every cell, nand2_16 included.
+
+**Antenna diode.** `sky130_fd_sc_hs__diode_2` is SkyWater's antenna diode cell. The kit's Liberty files had no entry
+for it (SkyWater's timing views have none), so tools that pick antenna diodes from the Liberty, such as OpenROAD's
+antenna repair, could not use it. B2.3 adds a Liberty group for it to every Liberty file: pin capacitance and leakage
+measured with Spectre, no timing arcs. In the shipped Innovus script it is NanoRoute's antenna cell (proc
+`fdsc_antenna`: `-routeAntennaCellName sky130_fd_sc_hs__diode_2`), and Genus's don't-use list (`*__diode*`) keeps it
+out of synthesis.
+
+## Regenerating the cells
+
+[`python/`](python/README.md) has one script per cell, 34 in all, written with SolfEDA's cell IR at a pinned
+commit: `python python/<cell>.py --out DIR` writes the cell's GDS and CDL, and `--compare .` checks it against
+`gds/cells/`. Every script reproduces the shipped cell (an empty XOR on every layer, the same labels, bounding box
+and top-cell name, and the same transistors as `cdl/sky130_fd_sc_hs.cdl`); `tests/check_generators.py` runs all 34.
+Installing SolfEDA: [python/README.md](python/README.md).
+
+## Repository layout
+
+| Path | What |
+|---|---|
+| `lib/` | Liberty `sky130_fd_sc_hs__<corner>.lib.gz`: SS 150 C, SS 100 C, SS -40 C, TT 25 C, FF -40 C; `ccs/` with CCS noise |
+| `lef/` | tech LEF (`sky130_fd_sc_hs.tlef`, Innovus variant `sky130_fd_sc_hs_innovus.tlef`), cell LEF `sky130_fd_sc_hs_cells.lef`; `abstract/` Abstract Generator LEF |
+| `gds/` | merged library GDS `sky130_fd_sc_hs.gds`; `cells/` one GDS per cell |
+| `cdl/` | library CDL (LVS netlist) |
+| `spice/` | `netlists/` schematic and `extracted/` Quantus-extracted netlists of every cell, `models/` Spectre transistor models, an example deck |
+| `verilog/` | functional models |
+| `cadence/` | Genus and Innovus setup and MMMC; `qrc/` (`qrcTechFile`, `sky130.ict`, Quantus layer setup and layer map); `pegasus/` DRC, LVS and antenna decks with test cases; `oa/` Virtuoso technology library, MOS PCells, `cds.lib` and the OA cell library; `abstract/` Abstract Generator replay; `examples/smoke/` Genus and Innovus example with results; `streamOut.map` |
+| `python/` | the 34 SolfEDA cell generators, their helpers, `render_cells.py` and `pinaccess.py` (README pictures and pin access) |
+| `docs/` | details, release notes, cell specifications, figures, maf32 data and the scripts that make them; `patches/` diffs against upstream files |
+| `tests/`, `.github/workflows/` | tool-free CI checks (`bash tests/run_ci_checks.sh`) |
+| `licenses/`, `LICENSE`, `NOTICE.md`, `VERSION`, `MANIFEST.sha256`, `CHANGELOG.md` | licenses, provenance, pinned sources, checksums (`sha256sum -c MANIFEST.sha256`), changes |
+
+## License
+
+This project's files and the base kit's files are MIT ([LICENSE](LICENSE)). Files derived from SkyWater's
+`sky130_fd_sc_hs` and `sky130_fd_pr` and from Oklahoma State University's `sky130_cds` keep their Apache-2.0 license
+([licenses/](licenses/)); [NOTICE.md](NOTICE.md) lists the sources, their pinned commits and every changed file.

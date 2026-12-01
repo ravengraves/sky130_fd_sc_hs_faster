@@ -1,0 +1,211 @@
+# sky130_faster B2.3: details
+
+Background to the [README](../README.md): the maf32 results in full, how the 34 cells were made and characterized,
+the and2_2 re-draw and the known limits. Release history: [CHANGELOG.md](../CHANGELOG.md) and
+[release_notes.md](release_notes.md).
+
+## maf32 results in full
+
+`maf32` is a two-stage binary32 fused multiply-add (about 16,000 cell instances). Each library was synthesized with
+Genus and placed and routed with Innovus at its own best-effort maximum speed, in six place-and-route trials, and
+signed off with Pegasus DRC and full-chip LVS:
+
+- **Stock** (SkyWater's cells and Liberty, kit 2026.11.27): synthesized and placed and routed at 5.3 ns. None of the
+  six trials closed 5.3 ns. A step down to 5.2 ns was planned if at least five of six closed with more than 50 ps to
+  spare; it did not apply.
+- **This library:** synthesized and placed and routed at 4.9 ns; two of the six trials closed.
+
+The achieved period is the target minus the worst setup slack over the three setup views. "Clean" means setup and
+hold slack >= 0 in every view, Pegasus DRC 0 and LVS MATCH. Values are the mean of the six trials with the range in
+brackets.
+
+| | Stock (SkyWater) | sky130_faster B2.3 |
+|---|---:|---:|
+| Target clock period (synthesis and place and route) | 5.3 ns | 4.9 ns |
+| Trials / clean | 6 / 0 | 6 / 2 |
+| **Achieved period**, best clean trial | - | **4.871 ns** |
+| **Achieved period**, best trial | **5.361 ns** | **4.871 ns** |
+| Achieved period, mean (min to max) | 5.476 (5.361 to 5.546) ns | 4.924 (4.871 to 4.963) ns |
+| Worst setup slack, SS 1.60 V -40 C | -0.175 (-0.246 to -0.061) ns | -0.018 (-0.063 to +0.057) ns |
+| Worst setup slack, SS 1.60 V 150 C | -0.079 (-0.189 to +0.004) ns | +0.005 (-0.058 to +0.034) ns |
+| Worst setup slack, TT 1.80 V 25 C | +1.279 (+1.216 to +1.341) ns | +1.182 (+1.132 to +1.211) ns |
+| Worst hold slack, FF 1.95 V -40 C (the hold view) | +0.038 (+0.019 to +0.051) ns | +0.040 (+0.014 to +0.050) ns |
+| Cell area (standard cells without fill and taps) | 171,218 (165,514 to 176,713) um2 | 236,189 (233,921 to 239,234) um2 |
+| Core area | 292,603 (291,308 to 293,898) um2 | 369,551 (368,000 to 371,200) um2 |
+| Cell instances (without fill and taps) | 15,756 (15,183 to 16,276) | 16,729 (16,628 to 16,862) |
+| **Total power, TT, physical Liberty** | **72.9** (69.1 to 76.1) mW | **116.9** (115.7 to 118.9) mW |
+| **Energy per cycle, TT, physical Liberty** | **387** (366 to 404) pJ | **573** (567 to 583) pJ |
+| Total power, TT, each run's own Liberty | 77.5 (73.3 to 81.2) mW | 136.3 (134.9 to 138.6) mW |
+| Energy per cycle, TT, own Liberty | 411 (389 to 430) pJ | 668 (661 to 679) pJ |
+| Pegasus DRC / full-chip LVS | all 0 / all MATCH | all 0 / all MATCH |
+| Innovus verify_drc / process antenna | 2, 1, 2, 2, 2, 2 / 0, 0, 1, 0, 1, 0 | 1, 2, 1, 2, 2, 2 / 0, 0, 0, 0, 0, 0 |
+
+[![maf32: best achieved period, cell area, power and energy per cycle](maf32/maf32_summary.png)](maf32/maf32_summary_full.png)
+
+**What the numbers say.**
+- **Speed:** this library closes timing at 4.871 ns, 9.1 % below the best stock trial (5.361 ns, which did not close
+  its 5.3 ns target); on average over the six trials the achieved period is 10.1 % shorter (4.924 against 5.476 ns).
+- **Size and power:** it gets there with a larger design. At the tighter target Genus and Innovus size the logic up:
+  cell area +38 %, core +26 % at the same utilization, instances +6 %. Physical power at TT is +60 % (116.9 against
+  72.9 mW) and energy per cycle +48 % (573 against 387 pJ). Switching power alone, which depends only on the
+  capacitance switched and the clock, is +68 % (56.2 against 33.5 mW).
+- **Most of that is the price of the 4.9 ns target, not of the cells.** A single extra trial of the stock library
+  synthesized at 4.9 ns needed 213,569 um2 of cells (+25 % over stock at 5.3 ns) and still reached only 5.825 ns;
+  against it this library uses 11 % more cell area and meets the clock. These are results at each library's own
+  maximum speed, not at equal frequency.
+- **Physical against own Liberty:** re-powering with the physical Liberty lowers total power at TT by 6 % for stock
+  and by 14 % for this library, all of it internal power (-10 % and -24 %); this library's energy per cycle is 1.48
+  times stock's with physical power, against 1.63 times with each run's own Liberty. The shipped input-pin (hidden)
+  power of the NAND family is inflated, and under vectorless activity it is a large share of internal power (per
+  cell type: stock nand2_2 -25 %, nand3_2 -31 %, o21ai_4 -44 %; this library's nand2_8 -47 %, nand2_12 -44 %); this
+  library uses many more large NANDs (about 2,800 nand2_8 and 850 nand2_12 instances), so it drops more. In the other
+  direction, the measured output-pin energy of flip-flops and buffers is about 1.3 times SkyWater's (dfxtp_2 +36 %,
+  buf_4 / buf_8 +47 to 49 %, clkbuf_16 +72 %). Leakage is negligible at TT either way (about 0.01 mW); at SS 150 C the
+  own Liberty's leakage alone is 36 mW (stock) and 51 mW (this library), against 0.08 and 0.12 mW measured.
+- **Checks:** every run has Pegasus DRC 0 and full-chip LVS MATCH. Innovus's own `verify_drc` reports 1 or 2 met1
+  spacing markers on the power-grid special wires in every run (Pegasus finds none there), and two stock runs have
+  one Innovus process-antenna violation each (met2 on a clock net).
+
+**Two power numbers.** Power is Innovus `report_power` after post-route extraction, vectorless (primary inputs 0.2,
+sequential elements 0.1), at each run's own clock; energy per cycle = total power x clock period.
+- **Physical (the headline):** both sides re-powered with Liberty whose power comes from one method, absolute
+  Spectre measurements on Quantus field-solver extractions of each cell. For this library that is B2.3 itself; for
+  stock it is SkyWater's Liberty with its timing unchanged and its power replaced by the same measurement of
+  SkyWater's own cells. The comparison is like for like.
+- **Own Liberty:** each run's Liberty as used in the run: SkyWater's shipped power for stock, and B2.2's power for
+  this library (SkyWater's shipped value x our cell / SkyWater's cell). SkyWater's shipped power is not a physical
+  measurement in two respects ([release_notes.md](release_notes.md)): its leakage at SS -40 C is a median 3,400 times
+  its TT value, where sub-threshold leakage at -40 C should be far below TT; and its input-pin (hidden) energy is
+  about twenty times what we measure, apparently including the charging of the input pin itself, which Innovus
+  already counts as switching power.
+- Switching power (net and pin capacitance x VDD^2 x activity) is the same under both Liberty files. Only internal
+  and leakage power differ.
+
+**Caveat.** The maf32 runs and their physical re-powering used the and2_2 layout of B2.2. B2.3 replaces it with a
+re-drawn layout for router access; [its section below](#and2_2-re-drawn-for-pin-access) gives the Liberty deltas.
+The runs were not repeated.
+
+<details><summary>Per trial, and power by component and corner</summary>
+
+#### Per trial
+
+| Library | Run | Util | Achieved ns | Clean | Setup WNS ns: SS -40 / SS 150 / TT | Hold WNS ns | Cell area um2 | Core area um2 | Instances | Power TT mW: physical (own) | Energy/cycle pJ: physical (own) | Internal / switching / leakage mW, physical | Pegasus / LVS |
+|---|---|---:|---:|---|---|---:|---:|---:|---:|---:|---:|---|---|
+| Stock (SkyWater) | `sf_STa53_p53` | 0.550 | 5.361 | no | -0.061 / +0.004 / +1.339 | +0.036 | 165,514 | 292,344 | 15,183 | 69.1 (73.3) | 366 (389) | 37.75 / 31.36 / 0.0084 | 0 / MATCH |
+| Stock (SkyWater) | `sf_STa53_p53_u547` | 0.547 | 5.421 | no | -0.121 / -0.019 / +1.341 | +0.048 | 168,967 | 293,898 | 15,541 | 71.0 (75.4) | 376 (399) | 38.59 / 32.37 / 0.0085 | 0 / MATCH |
+| Stock (SkyWater) | `sf_STa53_p53_u548` | 0.548 | 5.471 | no | -0.171 / -0.095 / +1.277 | +0.019 | 170,931 | 293,380 | 15,683 | 73.5 (78.0) | 390 (413) | 39.56 / 33.93 / 0.0086 | 0 / MATCH |
+| Stock (SkyWater) | `sf_STa53_p53_u549` | 0.549 | 5.546 | no | -0.246 / -0.189 / +1.216 | +0.051 | 173,195 | 292,862 | 16,116 | 74.0 (78.6) | 392 (416) | 39.87 / 34.09 / 0.0088 | 0 / MATCH |
+| Stock (SkyWater) | `sf_STa53_p53_u551` | 0.551 | 5.525 | no | -0.225 / -0.038 / +1.262 | +0.047 | 171,986 | 291,826 | 15,735 | 74.0 (78.6) | 392 (416) | 40.05 / 33.94 / 0.0087 | 0 / MATCH |
+| Stock (SkyWater) | `sf_STa53_p53_u552` | 0.552 | 5.529 | no | -0.229 / -0.134 / +1.241 | +0.030 | 176,713 | 291,308 | 16,276 | 76.1 (81.2) | 404 (430) | 40.89 / 35.24 / 0.009 | 0 / MATCH |
+| sky130_faster B2.3 | `sf_B2sched_p49` | 0.550 | 4.963 | no | -0.063 / +0.018 / +1.147 | +0.044 | 234,848 | 369,163 | 16,819 | 116.8 (135.9) | 572 (666) | 60.80 / 55.97 / 0.011 | 0 / MATCH |
+| sky130_faster B2.3 | `sf_B2sched_p49_u547` | 0.547 | 4.900 | yes | +0.000 / +0.034 / +1.209 | +0.014 | 235,034 | 371,200 | 16,654 | 115.7 (134.9) | 567 (661) | 60.04 / 55.67 / 0.011 | 0 / MATCH |
+| sky130_faster B2.3 | `sf_B2sched_p49_u548` | 0.548 | 4.871 | yes | +0.057 / +0.029 / +1.211 | +0.048 | 237,254 | 370,618 | 16,753 | 117.5 (136.9) | 576 (671) | 61.07 / 56.42 / 0.011 | 0 / MATCH |
+| sky130_faster B2.3 | `sf_B2sched_p49_u549` | 0.549 | 4.958 | no | -0.051 / -0.058 / +1.132 | +0.050 | 239,234 | 369,745 | 16,862 | 118.9 (138.6) | 583 (679) | 61.78 / 57.16 / 0.012 | 0 / MATCH |
+| sky130_faster B2.3 | `sf_B2sched_p49_u551` | 0.551 | 4.937 | no | -0.037 / -0.012 / +1.197 | +0.046 | 233,921 | 368,581 | 16,660 | 116.0 (135.4) | 568 (664) | 60.03 / 55.93 / 0.011 | 0 / MATCH |
+| sky130_faster B2.3 | `sf_B2sched_p49_u552` | 0.552 | 4.912 | no | -0.012 / +0.022 / +1.195 | +0.036 | 236,846 | 368,000 | 16,628 | 116.6 (136.1) | 571 (667) | 60.61 / 56.00 / 0.011 | 0 / MATCH |
+
+#### Power by component (means of the trials; the run's own clock, vectorless activity)
+
+| Library | View | Liberty | Internal mW | Switching mW | Leakage mW | Total mW |
+|---|---|---|---:|---:|---:|---:|
+| Stock (SkyWater) | SS 1.60 V -40 C | physical | 29.12 | 25.76 | 7.2e-06 | 54.88 |
+| Stock (SkyWater) | SS 1.60 V -40 C | own | 30.82 | 25.76 | 5.95 | 62.53 |
+| Stock (SkyWater) | SS 1.60 V 150 C | physical | 33.96 | 27.34 | 0.083 | 61.39 |
+| Stock (SkyWater) | SS 1.60 V 150 C | own | 36.54 | 27.34 | 35.63 | 99.52 |
+| Stock (SkyWater) | TT 1.80 V 25 C | physical | 39.45 | 33.49 | 0.0087 | 72.95 |
+| Stock (SkyWater) | TT 1.80 V 25 C | own | 44.01 | 33.49 | 0.0018 | 77.50 |
+| Stock (SkyWater) | FF 1.95 V -40 C | physical | 45.46 | 38.47 | 0.011 | 83.94 |
+| Stock (SkyWater) | FF 1.95 V -40 C | own | 52.49 | 38.47 | 13.52 | 104.48 |
+| sky130_faster B2.3 | SS 1.60 V -40 C | physical | 46.87 | 43.38 | 1.2e-05 | 90.26 |
+| sky130_faster B2.3 | SS 1.60 V -40 C | own | 53.27 | 43.38 | 8.97 | 105.62 |
+| sky130_faster B2.3 | SS 1.60 V 150 C | physical | 52.26 | 46.52 | 0.12 | 98.90 |
+| sky130_faster B2.3 | SS 1.60 V 150 C | own | 64.99 | 46.52 | 50.78 | 162.29 |
+| sky130_faster B2.3 | TT 1.80 V 25 C | physical | 60.72 | 56.19 | 0.011 | 116.92 |
+| sky130_faster B2.3 | TT 1.80 V 25 C | own | 80.10 | 56.19 | 0.002 | 136.30 |
+| sky130_faster B2.3 | FF 1.95 V -40 C | physical | 68.53 | 64.11 | 0.013 | 132.65 |
+| sky130_faster B2.3 | FF 1.95 V -40 C | own | 96.51 | 64.11 | 17.76 | 178.38 |
+
+</details>
+
+The run data are in [maf32/runs.json](maf32/runs.json); `python3 docs/maf32/make_tables.py` prints these
+tables and draws the figure.
+
+**Flow.** Genus 25.15 with retiming, a minimum drive strength of 2 and per-view clock latencies as clock-tree
+synthesis reaches them after routing, so that synthesis sees the clock schedule of the routed design. Innovus 20.16:
+floorplan at utilization 0.547 to 0.552 (one per trial), power grid, well taps every 13 um, placement, clock-tree
+synthesis with an explicit two-stage clock schedule, routing, post-route setup and hold optimization with Quantus
+extraction, fill. Then Pegasus DRC (127 checks) and full-chip LVS. Setup views SS 1.60 V -40 C, SS 1.60 V 150 C and
+TT 1.80 V 25 C; hold view FF 1.95 V -40 C. One synthesis per library; the trials differ only in floorplan
+utilization, which near the limit moves the result by tens of picoseconds, hence six trials.
+
+## How the cells were made and characterized
+
+- **Layouts.** Drawn with this project's layout generator on SkyWater's 0.48 x 3.33 um site grid and footprint (cell
+  boundary, rails, n-well and implant edges as stock, so they abut every library cell), streamed to GDS and to
+  Virtuoso OpenAccess views. LEF from the Cadence Abstract Generator, with the pin shapes checked against the GDS.
+- **Checks on every cell**, with Cadence Pegasus and this kit's decks: DRC in a tapped row (0 of 127 checks), LVS
+  MATCH at -40, 25 and 150 C, antenna 0 of 13 checks, abutment against all 392 cells on 13 layers (no conflict),
+  inputs on gates only (from the CDL). Innovus place-and-route test blocks of every replaced cell type: Innovus DRC 0,
+  Pegasus DRC 0, block LVS MATCH.
+- **Extraction.** Quantus 25.1, `extract -type rc_coupled` with the probabilistic field solver (high accuracy, via
+  capacitance), at the temperature of each Liberty corner (-40, 25, 100, 150 C), with this kit's `qrcTechFile` and
+  layer setup.
+- **Timing.** Spectre 25.1 with the kit's transistor models, on SkyWater's table grids (input slew x load). The same
+  measurement of SkyWater's own layout of each cell is the reference: each delay and transition entry is SkyWater's
+  shipped value x (our cell / SkyWater's cell). Where either delay is below 20 ps the difference is used instead
+  (shipped + ours - SkyWater's), blended linearly into the ratio up to 40 ps. Hold = shipped + difference; setup, pin
+  capacitance, maximum capacitance and minimum pulse width are scaled the same way. The library thus stays on
+  SkyWater's scale, and only the difference between our cell and SkyWater's comes from our simulation. The two new
+  cells are referenced the same way to this library's nand2_8 at equal electrical effort.
+- **Timing validation.** Independent Spectre runs at sampled table points of every replaced cell and its stock cell, at
+  the four flow corners: calibrated delay 0 of 16,887 points off by more than 2 % and 2 ps; calibrated transition 15
+  of 16,888 (at most 4.8 % and under 10 ps). Flip-flop setup and hold within 11.1 ps of the rule applied to Spectre's
+  pass / fail boundaries.
+- **Power (B2.3).** Absolute Spectre measurements on the same extractions, no scaling to SkyWater's numbers. Internal
+  energy of every output-pin arc (supply energy over the edge minus leakage, minus C VDD^2 for a rising output,
+  written in SkyWater's convention E +- C VDD^2 / 2) and of every input pin at a state where no output switches, on
+  a 7 x 7 subset of each table, filled by monotone interpolation (checked against full-grid measurements: largest
+  error 0.013 pJ). Leakage per state at the DC operating point. The same for 253 of SkyWater's own cells.
+  **Exceptions keep SkyWater's values:** the SS 100 C file (not used by the flow, no 100 C measurement), the
+  input-pin energy of XOR / XNOR cells (every input change switches the output, so there is no quiet state to
+  measure), and the 91 don't-use cells that were not characterized (latches, scan and asynchronous set / reset
+  flip-flops, tristates, clock- and metal-delay cells, fah, decap, and the enable flip-flops edfxtp_1 / edfxbp_1). [release_notes.md](release_notes.md) has the details.
+
+## and2_2 re-drawn for pin access
+
+B2.3 re-draws and2_2 so that routers other than Innovus reach its pins: the internal wire next to the pin landings was
+moved and the li1 pins were grown. Legal via positions: A 17 -> 774, B 17 -> 1,272, X 115 -> 1,584 (SkyWater's cell:
+544, 1,024, 1,344). Same transistors, size and pins; DRC, LVS and antenna clean. The cost: delay +0.2 to +0.45 % on
+average over the Liberty tables (worst entry inside max_transition +3.8 ps), input capacitance A +5.5 to +5.8 %,
+B +2.3 to +2.8 %, internal energy +1 to +2.6 %; the cell stays 2.7 to 7.6 % faster than SkyWater's and2_2. The maf32
+runs above used the B2.2 layout. Details: [release_notes.md](release_notes.md#and2_2-re-drawn-for-pin-access).
+
+## Known limits
+
+- **Liberty of the 34 cells:** NLDM tables only (no CCS data, also not in `lib/ccs/`). Their timing is this flow's
+  measurement referenced to SkyWater's tables, not SkyWater's own characterization. Minimum pulse widths, the CCS
+  files and the SS 100 C file were not validated by simulation. The SS 100 C file carries this flow's uncalibrated
+  timing for the replaced cells and no power for the 34 cells.
+- **Delay tables in two forms.** Where both delays are at least 40 ps an entry is the ratio form, below 20 ps the
+  difference form. On the 0.67 to 1.5 ns input-slew rows of the TT and FF files the step between two neighbouring
+  grid points can be visibly larger than the table's own slope (largest 20 ps at TT, 37 ps at FF; none at the SS
+  corners). Every row still rises with load. A design within its transition limits rarely reads these rows.
+- **Power:** see the exceptions above. The power of the uncharacterized don't-use stock cells is SkyWater's, which is
+  on a different (non-physical) scale from the rest; a design that uses them mixes the two.
+- **Pin access:** several pins of the replaced cells have far fewer legal via positions than stock (for example D of
+  nand4_2 has one). They routed without violations in the Innovus test blocks and in maf32. Electromigration and
+  contact redundancy were not assessed; several junctions carry one contact where stock has two or three.
+- **Flip-flops:** the hold times of dfxtp_2 and dfxtp_4 are larger than stock (still negative at 60 ps data and
+  clock slew); D takes 1.4 to 1.65 times the stock input charge.
+- One nominal RC corner. SkyWater's models publish resistance and capacitance corners
+  (`models/r+c/res_{high,low}__cap_{high,low}.spice`); QRC corners from them need a full Techgen characterization of
+  the capacitance side, which has not been run.
+- Quantus applies one temperature law to the contacts on N+ and on P+ diffusion. At 150 C the N+ contact is extracted
+  10 % high ([release_notes.md](release_notes.md)).
+- No fill deck (SkyWater's density rules for this stack are recommendations only).
+- LVS covers MOS devices, the antenna diode and metal shorts; no resistors, capacitors or bipolars.
+- Standalone cells report block-level well / implant enclosure results that abut away in rows.
+- `sky130_fd_sc_hs__xor3_1` carries a metal-1 change so that its input B can be routed (same devices and nets;
+  `docs/patches/cell-fixes.txt`). The merged `gds/sky130_fd_sc_hs.gds` still holds xor3_1 before that change, as in the
+  base kit; `gds/cells/` and the LEF have the changed cell.
+

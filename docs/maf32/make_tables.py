@@ -1,0 +1,184 @@
+#!/usr/bin/env python3
+"""Tables and the summary figure of the maf32 comparison (README.md, "Results") from runs.json.
+
+  python3 docs/maf32/make_tables.py            Markdown tables on stdout, docs/maf32/maf32_summary.png
+
+runs.json holds one record per place-and-route trial (written from the flow's reports): the library, the target
+period, the floorplan utilization, setup WNS / TNS per view, hold WNS, the achieved period (target - worst setup
+WNS), checks, areas, instance counts and power per view with each run's own Liberty ("own") and re-powered with the
+physical Liberty ("physical"). Needs matplotlib and Pillow for the figure only.
+"""
+import json
+import statistics as st
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+VIEWS = [('fdsc_cold_view', 'SS 1.60 V -40 C'), ('fdsc_slow_view', 'SS 1.60 V 150 C'), ('fdsc_typ_view', 'TT 1.80 V 25 C')]
+LIBS = [('stock', 'Stock (SkyWater)'), ('B2', 'sky130_faster B2.3')]
+
+
+def f(x, fmt):
+    return '-' if x is None else fmt.format(x)
+
+
+def mm(vals, fmt):
+    v = [x for x in vals if x is not None]
+    if not v:
+        return '-'
+    return (fmt + ' ({} to {})').format(st.mean(v), fmt.format(min(v)), fmt.format(max(v)))
+
+
+def mmb(vals, fmt):
+    """mm() with the mean in bold."""
+    v = [x for x in vals if x is not None]
+    if not v:
+        return '-'
+    return ('**' + fmt + '** ({} to {})').format(st.mean(v), fmt.format(min(v)), fmt.format(max(v)))
+
+
+def lk(x):
+    return '-' if x is None else ('{:.2f}'.format(x) if x >= 0.1 else '{:.2g}'.format(x))
+
+
+def energy(r, kind, view='fdsc_typ_view'):
+    p = r['power'][kind].get(view)
+    return None if not p or p['total_mW'] is None else p['total_mW'] * r['period_ns']
+
+
+def total(r, kind, key='total_mW', view='fdsc_typ_view'):
+    p = r['power'][kind].get(view)
+    return None if not p else p[key]
+
+
+def summary(runs):
+    rows = []
+    rows.append('| | ' + ' | '.join(name for _, name in LIBS) + ' |')
+    rows.append('|---|' + '---:|' * len(LIBS))
+    by = {k: [r for r in runs if r['library'] == k] for k, _ in LIBS}
+
+    def line(label, fn):
+        rows.append('| %s | %s |' % (label, ' | '.join(fn(by[k]) for k, _ in LIBS)))
+    line('Target clock period (synthesis and place and route)', lambda rs: '%.1f ns' % rs[0]['period_ns'])
+    line('Trials / clean', lambda rs: '%d / %d' % (len(rs), sum(r['clean'] for r in rs)))
+    line('**Achieved period**, best clean trial', lambda rs: f(min((r['achieved_ns'] for r in rs if r['clean']),
+                                                                   default=None), '**{:.3f} ns**'))
+    line('**Achieved period**, best trial', lambda rs: '**%.3f ns**' % min(r['achieved_ns'] for r in rs))
+    line('Achieved period, mean (min to max)', lambda rs: mm([r['achieved_ns'] for r in rs], '{:.3f}') + ' ns')
+    for v, name in VIEWS:
+        line('Worst setup slack, %s' % name, lambda rs, v=v: mm([r['setup'][v]['wns_ns'] for r in rs], '{:+.3f}') + ' ns')
+    line('Worst hold slack, FF 1.95 V -40 C (the hold view)', lambda rs: mm([r['hold_wns_ns'] for r in rs], '{:+.3f}') + ' ns')
+    line('Cell area (standard cells without fill and taps)', lambda rs: mm([r['cell_area_um2'] for r in rs], '{:,.0f}') + ' um2')
+    line('Core area', lambda rs: mm([r['core_area_um2'] for r in rs], '{:,.0f}') + ' um2')
+    line('Cell instances (without fill and taps)', lambda rs: mm([r['instances'] for r in rs], '{:,.0f}'))
+    line('**Total power, TT, physical Liberty**', lambda rs: mmb([total(r, 'physical') for r in rs], '{:.1f}') + ' mW')
+    line('**Energy per cycle, TT, physical Liberty**', lambda rs: mmb([energy(r, 'physical') for r in rs], '{:.0f}') + ' pJ')
+    line('Total power, TT, each run\'s own Liberty', lambda rs: mm([total(r, 'own') for r in rs], '{:.1f}') + ' mW')
+    line('Energy per cycle, TT, own Liberty', lambda rs: mm([energy(r, 'own') for r in rs], '{:.0f}') + ' pJ')
+    line('Pegasus DRC / full-chip LVS', lambda rs: '%s / %s' % (
+        'all 0' if all(r['pegasus_drc'] == '0' for r in rs) else ', '.join(r['pegasus_drc'] for r in rs),
+        'all MATCH' if all(r['lvs'] == 'MATCH' for r in rs) else ', '.join(r['lvs'] for r in rs)))
+    line('Innovus verify_drc / process antenna', lambda rs: '%s / %s' % (
+        ', '.join(str(r['innovus_verify_drc']) for r in rs), ', '.join(str(r['innovus_antenna']) for r in rs)))
+    return '\n'.join(rows)
+
+
+def per_run(runs):
+    rows = ['| Library | Run | Util | Achieved ns | Clean | Setup WNS ns: SS -40 / SS 150 / TT | Hold WNS ns | '
+            'Cell area um2 | Core area um2 | Instances | Power TT mW: physical (own) | Energy/cycle pJ: physical (own) | '
+            'Internal / switching / leakage mW, physical | Pegasus / LVS |',
+            '|---|---|---:|---:|---|---|---:|---:|---:|---:|---:|---:|---|---|']
+    for r in runs:
+        ph = r['power']['physical'].get('fdsc_typ_view')
+        rows.append('| %s | `%s` | %.3f | %.3f | %s | %s | %+.3f | %s | %s | %s | %s (%s) | %s (%s) | %s | %s / %s |' % (
+            dict(LIBS)[r['library']], r['run'], r['util'], r['achieved_ns'], 'yes' if r['clean'] else 'no',
+            ' / '.join('%+.3f' % r['setup'][v]['wns_ns'] for v, _ in VIEWS), r['hold_wns_ns'],
+            f(r['cell_area_um2'], '{:,.0f}'), f(r['core_area_um2'], '{:,.0f}'), f(r['instances'], '{:,}'),
+            f(total(r, 'physical'), '{:.1f}'), f(total(r, 'own'), '{:.1f}'),
+            f(energy(r, 'physical'), '{:.0f}'), f(energy(r, 'own'), '{:.0f}'),
+            ' / '.join([f(ph['internal_mW'], '{:.2f}'), f(ph['switching_mW'], '{:.2f}'), lk(ph['leakage_mW'])]) if ph else '-',
+            r['pegasus_drc'], r['lvs']))
+    return '\n'.join(rows)
+
+
+def power_split(runs):
+    """Mean power by component and corner, physical against own Liberty."""
+    rows = ['| Library | View | Liberty | Internal mW | Switching mW | Leakage mW | Total mW |',
+            '|---|---|---|---:|---:|---:|---:|']
+    for k, name in LIBS:
+        rs = [r for r in runs if r['library'] == k]
+        for v, vname in VIEWS + [('fdsc_fast_view', 'FF 1.95 V -40 C')]:
+            for kind in ('physical', 'own'):
+                vals = [r['power'][kind].get(v) for r in rs]
+                vals = [p for p in vals if p]
+                if not vals:
+                    continue
+                m = lambda key: st.mean(p[key] for p in vals)
+                rows.append('| %s | %s | %s | %.2f | %.2f | %s | %.2f |' % (
+                    name, vname, kind, m('internal_mW'), m('switching_mW'), lk(m('leakage_mW')), m('total_mW')))
+    return '\n'.join(rows)
+
+
+def figure(runs, out):
+    import matplotlib
+    matplotlib.use('Agg')
+    import matplotlib.pyplot as plt
+    ink, muted, axis, blue = '#0b0b0b', '#52514e', '#c3c2b7', '#2a78d6'
+    plt.rcParams.update({'font.size': 9, 'axes.spines.top': False, 'axes.spines.right': False})
+    names = ['Stock\n(SkyWater)', 'sky130_faster\nB2.3']
+    by = [[r for r in runs if r['library'] == k] for k, _ in LIBS]
+    best = lambda rs: min(r['achieved_ns'] for r in rs)
+    measures = [
+        ('Best achieved clock period (ns)', [best(rs) for rs in by], '{:.3f}'),
+        ('Cell area, mean of trials (um2)', [st.mean(r['cell_area_um2'] for r in rs) for rs in by], '{:,.0f}'),
+        ('Total power at TT, physical, mean (mW)',
+         [st.mean(total(r, 'physical') for r in rs) if all(total(r, 'physical') for r in rs) else 0 for rs in by], '{:.1f}'),
+        ('Energy per cycle at TT, physical, mean (pJ)',
+         [st.mean(energy(r, 'physical') for r in rs) if all(energy(r, 'physical') for r in rs) else 0 for rs in by], '{:.0f}'),
+    ]
+    fig, axes = plt.subplots(2, 2, figsize=(9, 3.9))
+    for ax, (title, values, fmt) in zip(axes.flat, measures):
+        top = max(values) or 1
+        y = [1, 0]
+        ax.barh(y, values, height=0.42, color=blue, linewidth=0)
+        for yi, v in zip(y, values):
+            ax.text(v + top * 0.02, yi, fmt.format(v), va='center', ha='left', color=ink, fontsize=9)
+        ax.set_yticks(y)
+        ax.set_yticklabels(names, color=ink, fontsize=8.5)
+        ax.set_xlim(0, top * 1.25)
+        ax.set_ylim(-0.6, 1.6)
+        ax.set_title(title, loc='left', fontsize=10, color=ink, pad=6)
+        ax.tick_params(axis='x', colors=muted, labelsize=8, length=0)
+        ax.tick_params(axis='y', length=0)
+        ax.xaxis.set_major_locator(matplotlib.ticker.MaxNLocator(4))
+        ax.xaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: '{:,.0f}'.format(v) if v >= 10 else '{:g}'.format(v)))
+        ax.grid(axis='x', color='#e6e5df', linewidth=0.6)
+        ax.set_axisbelow(True)
+        for side in ('top', 'right', 'bottom'):
+            ax.spines[side].set_visible(False)
+        ax.spines['left'].set_color(axis)
+    fig.tight_layout(h_pad=1.6, w_pad=2.0)
+    full = out.with_name(out.stem + '_full.png')
+    fig.savefig(full, dpi=300, facecolor='white')
+    plt.close(fig)
+    from PIL import Image
+    im = Image.open(full).convert('RGB')
+    s = 640 / max(im.size)
+    im = im.resize((round(im.width * s), round(im.height * s)), Image.LANCZOS)
+    im.quantize(colors=256, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE).save(out, optimize=True)
+
+
+def main():
+    runs = json.loads((HERE / 'runs.json').read_text())['runs']
+    print('### Summary\n')
+    print(summary(runs))
+    print('\n### Per trial\n')
+    print(per_run(runs))
+    print('\n### Power by component (means of the trials; the run\'s own clock, vectorless activity)\n')
+    print(power_split(runs))
+    if '--no-figure' not in sys.argv:
+        figure(runs, HERE / 'maf32_summary.png')
+
+
+if __name__ == '__main__':
+    main()

@@ -1,0 +1,63 @@
+name: CI
+
+# Tool-free checks of the library: checksums, Liberty / LEF / CDL / GDS / OA consistency, Liberty timing against
+# release B2.2, Markdown links, the scrub check and syntax.
+# Needs no Cadence tools and no SPICE models. The same commands run locally:
+#   python3 -m venv .venv && .venv/bin/pip install -r tests/requirements.txt
+#   PATH=$PWD/.venv/bin:$PATH bash tests/run_ci_checks.sh
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+          cache-dependency-path: tests/requirements.txt
+
+      - name: Install Python packages
+        run: python -m pip install -r tests/requirements.txt
+
+      - name: Install tclsh
+        run: command -v tclsh >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq tcl)
+
+      - name: Checksums (MANIFEST.sha256)
+        run: bash tests/run_ci_checks.sh manifest
+
+      - name: Liberty, LEF, CDL and OA views parse and agree
+        run: bash tests/run_ci_checks.sh views
+
+      - name: GDS cells against LEF sizes and the cell list
+        run: bash tests/run_ci_checks.sh gds
+
+      - name: Liberty timing unchanged against release B2.2 (power-only update)
+        run: bash tests/run_ci_checks.sh digest
+
+      - name: Markdown links and images
+        run: bash tests/run_ci_checks.sh links
+
+      - name: Scrub (no machine paths, addresses, host or user names)
+        run: bash tests/run_ci_checks.sh scrub
+
+      - name: Syntax of all .py, .sh and .tcl files
+        run: bash tests/run_ci_checks.sh syntax
+
+      # SolfEDA is not installable here (no public package), so this step reports SKIPPED; it runs where
+      # SolfEDA is installed (python/README.md).
+      - name: Cell generators (python/) against the library
+        run: bash tests/run_ci_checks.sh generators
