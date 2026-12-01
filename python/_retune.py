@@ -12,7 +12,7 @@ rectangle not named in the edit stay exactly as the foundry drew them.
   drop / add     {mask: [boxes]} rectangles of the rects() lists to remove or add
   replace        [(old text, new text)] literal edits of the script for anything else
 
-Used by the sixteen resized cells (sky130_faster B2.3).
+Used by the sixteen resized cells (sky130_faster B2.4).
 """
 import re
 

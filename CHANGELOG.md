@@ -2,6 +2,36 @@
 
 Full notes, with every measured value: [docs/release_notes.md](docs/release_notes.md).
 
+## 2026.12.01-B2.4
+
+- **Seven cells re-drawn for router pin access:** and2_4, dfxtp_2, dfxtp_4, mux4_2, nand2_2, nand4_2 and xor2_4, the
+  cells with a signal pin on li1 under 100 legal via positions. Same transistors and pins; li1 near the pins changed
+  (and, in the flip-flops, one internal clock connection, now a short met1 strap). Legal via positions, B2.3 -> B2.4
+  (SkyWater's cell in brackets):
+  - and2_4 A 17 -> 693 (289);
+  - dfxtp_2 CLK 17 -> 442 (704), D 17 -> 612 (753); dfxtp_4 CLK 17 -> 442 (704), D 17 -> 612 (1,310);
+  - mux4_2 A0 48 -> 816 (357), A1 48 -> 576 (306), A2 48 -> 816 (1,188), A3 48 -> 720 (306), S0 20 -> 1,476 (3,650);
+  - nand2_2 A 92 -> 644 (459), B 59 -> 1,013 (1,485);
+  - nand4_2 D 1 -> 232 (2,160);
+  - xor2_4 A 88 -> 617 (5,154).
+
+  Every li1 signal pin of the 34 cells now has at least 126 positions.
+- **nand4_2 faster than SkyWater's at every arc:** its slowest arc (D to Y rising) was 2 to 5 % slower than SkyWater's
+  at the SS corners in B2.3. B2.4 draws it on SkyWater's 10 sites (B2.3: 9; Liberty area 14.3856 -> 15.984 um2, as
+  SkyWater's), with two contact columns in the supply junction of the two D PMOS: slowest arc -4.5 % against
+  SkyWater's at SS -40 C (B2.3: +2.0 %), -15.7 % to -27.2 % at the other corners (Spectre, 60 ps, 5 / 20 fF).
+- **Speed against B2.3** (Spectre, worst delay over every arc, per corner): every re-drawn cell within
+  +0.26 % at every corner (largest: mux4_2 at SS -40 C); flip-flops CLK to Q +0.06 to +0.23 %, setup and hold within
+  one 1.2 ps step of the search; nand4_2 -6.2 % to -8.3 % (+0.1 % at SS 150 C, where its slowest arc is a fall).
+- **Input capacitance against B2.3** (Liberty, TT): at most +2.6 % (and2_4 A); mux4_2 A0 to A3 +0.7 to +1.8 %,
+  S0 +1.5 %; dfxtp_2 and dfxtp_4 CLK +1.2 %, D +1.1 to +1.4 %; nand4_2 +0.2 to +1.4 %; nand2_2 B +0.8 %; xor2_4
+  within 0.12 %. Liberty delay means -0.01 to +0.15 % against B2.3 (nand4_2 -0.3 to -0.7 %); leakage unchanged.
+- **Checks:** Pegasus DRC 0, LVS MATCH at three temperatures and antenna 0 for every re-drawn cell; LEF pins equal to
+  the GDS. OpenROAD maf32 at 6.0 ns with B2's Genus netlist: detailed routing 0 violations with the B2.3 and with the
+  B2.4 cells; with B2.4 the violations at these cells are gone by iteration 5 (B2.3: until iteration 15) and the first
+  routing pass ends at iteration 12 (B2.3: 16). A route test with 24 instances of each re-drawn cell routes clean.
+- Every other cell is unchanged from B2.3 (`tests/check_release.py digest`).
+
 ## 2026.11.30-B2.3 (first public release)
 
 - **Physical power.** `internal_power`, `leakage_power` and `cell_leakage_power` of the 34 cells of this project and

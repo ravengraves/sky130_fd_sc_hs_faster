@@ -44,7 +44,14 @@ What is different from the stock drawing:
 keyword arguments; the two cell files hold the choices that were verified.
 Dimensions are integer nm.
 
-Used by dfxtp_2.py and dfxtp_4.py (sky130_faster B2.3).
+Pin access (B2.4, `pin_access=True`, the default): the CLK pad is grown along y between the supply strips
+(CLK_Y). The c inverter's p drain reaches its n drain and the c rail on a met1 strap over its own contact column,
+instead of the li1 track under the p row that ran from it to the master pass gate just above the D pad; the D pad then
+grows up to 170 nm below the supply contacts of the D inverter (D_TOP). CLK and D get a few hundred landing sites each
+instead of 17.
+`pin_access=False` draws the cell of Libraries B1 to B2.3.
+
+Used by dfxtp_2.py and dfxtp_4.py (sky130_faster B2.4).
 """
 from solfeda import CellBuilder
 from solfeda import Mos
@@ -58,6 +65,13 @@ A_Y, B_Y = 1290, 1515     # centres of the two poly-contact rows
 JM, JS = (1665, 1815), (1860, 2010)     # poly jogs of the master and slave cb pairs
 CM, CS = 2160, 2355       # centres of the p-side contacts of c (master, slave)
 HC = (1770, 1940)         # li1 track under the p row: c to the master pass gate, mb and sb to their feedback gates
+# Pin access (B2.4, `pin_access=True`): c from the p drain of its inverter to its n drain on a met1 strap (C_MCON: the
+# two landings) instead of the li1 track HC to the master pass gate, so the D pin grows up to 170 nm below the supply
+# strip beside it (to D_TOP); the CLK pin grows along y between the supply strips (CLK_Y). Each then has a few hundred
+# landing sites instead of 17.
+C_MCON = (T1[0] + 85, HC[0] + 85)
+D_TOP = 2290 - 165 - 170
+CLK_Y = (1350, 1770)
 
 SIZES = dict(
     wp_ck=840, wn_ck=740,      # CLK -> cb
@@ -73,11 +87,12 @@ WF = 420                       # feedback devices and n pass gates
 
 
 def build_flop(name, width, *, outputs=2, slave=1, shift=None, og=130, sg=150, ig=130, mg=400, mb_cuts=1, sb_cuts=2,
-               **sizes):
+               pin_access=True, **sizes):
     """Spacings in nm: `og` gate to contact in the Q driver, `sg` slave inverter gate to its sb
     contacts, `ig` master and slave inverter gates to their supply contacts, `mg` master inverter
     gate to the slave pass gate (the mb contacts sit against the pass gate). `mb_cuts` and
-    `sb_cuts` are the number of p contacts on those two inverter drains."""
+    `sb_cuts` are the number of p contacts on those two inverter drains. `pin_access=False` draws the cell of
+    Libraries B1 to B2.3 (CLK and D pins of 17 landing sites each)."""
     s = {**SIZES, **sizes}
     b = CellBuilder(name, width_nm=width, ports=("CLK", "D", "VGND", "VNB", "VPB", "VPWR", "Q"))
     b.frame(implants=False)
@@ -261,6 +276,10 @@ def build_flop(name, width, *, outputs=2, slave=1, shift=None, og=130, sg=150, i
     b.pin("CLK", "li1", (ck - 265, B_Y - 85, ck + 65, B_Y + 85))
     gate_contact(d + 105, B_Y, (d - 30, B_Y - 165, d + 240, B_Y + 165))
     b.pin("D", "li1", (d - 60, B_Y - 85, d + 270, B_Y + 85))
+    if pin_access:
+        for box in ((ck - 265, CLK_Y[0], ck + 65, CLK_Y[1]), (d - 60, B_Y - 85, d + 270, D_TOP)):
+            rect("li1", *box)
+            rect((67, 16), *box)
 
     # ---- c: n drain into the rail, p drain along the top to the master pass gate ---------
     x_c = cb - 135
@@ -268,7 +287,12 @@ def build_flop(name, width, *, outputs=2, slave=1, shift=None, og=130, sg=150, i
     strip(x_c, [2905, 2565, 2225], y0=HC[0])
     x_r = f2 + 245                                                    # riser to the slave p feedback gate
     rect("li1", x_c - 85, T1[0], x_r + 85, T1[1])
-    rect("li1", x_c - 85, HC[0], t1 + 160, HC[1])
+    if pin_access:     # the p drain to the n drain and the c rail on met1, over the cb wire between them
+        for y in C_MCON:
+            mcon(x_c, y)
+        rect("met1", x_c - 70, C_MCON[0], x_c + 70, C_MCON[1])
+    else:              # the p drain to the master pass gate on li1, under the p row above the D pad
+        rect("li1", x_c - 85, HC[0], t1 + 160, HC[1])
     gate_contact(t1 + 75, CM, (t1 - 90, CM - 135, t1 + 240, CM + 135),
                  li=(t1 - 10, T1[0], t1 + 160, CM + 165))             # riser to the master p pass gate
     gate_contact(f1 + 15, A_Y, (f1 - 120, A_Y - 165, f1 + 150, A_Y + 165),

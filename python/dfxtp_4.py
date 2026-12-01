@@ -1,8 +1,10 @@
-"""sky130_fd_sc_hs__dfxtp_4 of sky130_faster B2.3: hand-drawn layout in place of SkyWater's.
+"""sky130_fd_sc_hs__dfxtp_4 of sky130_faster B2.4: hand-drawn layout in place of SkyWater's, CLK and D re-drawn in B2.4 for router pin access.
 
 Drawn from scratch by the generator below; same name, pins, logic function and footprint as SkyWater's
 cell (20 sites, 9.6 x 3.33 um), so it abuts every library cell.
 The fast variant (`conservative=False`).
+B2.4 re-draws the CLK and D pins for router pin access (the `pin_access=True` default of _dfxtp.build_flop):
+legal via positions CLK 442, D 612 (B2.3: 17, 17; SkyWater's dfxtp_4: 704, 1,310).
 
 Against SkyWater: 32 transistors (stock 31), total W 24.3 um (stock 21.4 um).
 

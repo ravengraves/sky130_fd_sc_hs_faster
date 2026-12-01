@@ -1,7 +1,7 @@
-# sky130_faster B2.3: details
+# sky130_faster B2.4: details
 
 Background to the [README](../README.md): the maf32 results in full, how the 34 cells were made and characterized,
-the and2_2 re-draw and the known limits. Release history: [CHANGELOG.md](../CHANGELOG.md) and
+the pin-access re-draws (and2_2 in B2.3, seven more cells in B2.4) and the known limits. Release history: [CHANGELOG.md](../CHANGELOG.md) and
 [release_notes.md](release_notes.md).
 
 ## maf32 results in full
@@ -180,6 +180,22 @@ average over the Liberty tables (worst entry inside max_transition +3.8 ps), inp
 B +2.3 to +2.8 %, internal energy +1 to +2.6 %; the cell stays 2.7 to 7.6 % faster than SkyWater's and2_2. The maf32
 runs above used the B2.2 layout. Details: [release_notes.md](release_notes.md#and2_2-re-drawn-for-pin-access).
 
+## Seven cells re-drawn for pin access (B2.4)
+
+B2.4 re-draws the seven cells of this project that had a signal pin on li1 with fewer than 100 legal via positions,
+so that routers other than Innovus reach every pin in many places: and2_4 (A 17 -> 693), dfxtp_2 and dfxtp_4 (CLK 17 ->
+442, D 17 -> 612), mux4_2 (A0 to A3 48 -> 576 to 816, S0 20 -> 1,476), nand2_2 (A 92 -> 644, B 59 -> 1,013), nand4_2
+(D 1 -> 232) and xor2_4 (A 88 -> 617). The li1 of those pins grew into free space, or the wiring next to them moved
+(xor2_4's A wire 50 nm lower; in the flip-flops the clock connection that ran just above the D pad is now a short met1
+strap). Transistors, pin names and pin layers are unchanged. nand4_2 also moved back to SkyWater's 10 sites: its
+slowest arc (D to Y rising) was 2 to 5 % slower than SkyWater's at the SS corners in B2.3 and is now faster at every
+corner (-4.5 % at SS -40 C, Spectre). Every li1 signal pin of the 34 cells now has at least 126 positions. The
+re-characterized Liberty groups stay within -0.01 to +0.15 % of B2.3 in mean delay (nand4_2: -0.3 to -0.7 %, its
+largest delay -3.3 % at TT) and gain at most +2.6 % input capacitance (and2_4 A).
+In OpenROAD's maf32 test the routing violations at these cells, which lasted 15 iterations of detailed routing with the
+B2.3 cells, are gone by iteration 5. The maf32 runs above used the B2.3 layouts. Details:
+[release_notes.md](release_notes.md#sky130_faster-20261201-b24-seven-cells-re-drawn-for-router-pin-access-nand4_2-faster-than-stock-at-every-arc).
+
 ## Known limits
 
 - **Liberty of the 34 cells:** NLDM tables only (no CCS data, also not in `lib/ccs/`). Their timing is this flow's
@@ -192,9 +208,9 @@ runs above used the B2.2 layout. Details: [release_notes.md](release_notes.md#an
   corners). Every row still rises with load. A design within its transition limits rarely reads these rows.
 - **Power:** see the exceptions above. The power of the uncharacterized don't-use stock cells is SkyWater's, which is
   on a different (non-physical) scale from the rest; a design that uses them mixes the two.
-- **Pin access:** several pins of the replaced cells have far fewer legal via positions than stock (for example D of
-  nand4_2 has one). They routed without violations in the Innovus test blocks and in maf32. Electromigration and
-  contact redundancy were not assessed; several junctions carry one contact where stock has two or three.
+- **Pin access:** several pins of the replaced cells still have fewer legal via positions than stock (the fewest:
+  mux2i_2 Y 126, against 3,018); since B2.4 none has fewer than 126. Electromigration and contact redundancy were not
+  assessed; several junctions carry one contact where stock has two or three.
 - **Flip-flops:** the hold times of dfxtp_2 and dfxtp_4 are larger than stock (still negative at 60 ps data and
   clock slew); D takes 1.4 to 1.65 times the stock input charge.
 - One nominal RC corner. SkyWater's models publish resistance and capacitance corners

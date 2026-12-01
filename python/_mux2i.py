@@ -24,7 +24,7 @@ strip of the A1 inverters on a li1 track over the p contacts (2905-3075 nm), the
 every A1-inverter d1 strip on met1 at 760 nm. Data inverter gates are joined by poly bridges at YL and
 contacted once (the pin). Dimensions are integer nm.
 
-Used by mux2i_2.py and mux2i_4.py (sky130_faster B2.3); `mux2i` is the drawing.
+Used by mux2i_2.py and mux2i_4.py (sky130_faster B2.4); `mux2i` is the drawing.
 """
 from _ptl import BAR, L, PT, Row, ladder
 

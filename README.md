@@ -1,16 +1,18 @@
 # sky130_faster: a faster sky130_fd_sc_hs standard-cell library for Cadence
 
-**Release B2.3 (2026.11.30).** SkyWater's open 130 nm high-speed standard-cell library `sky130_fd_sc_hs` (1.8 V,
+**Release B2.4 (2026.12.01).** SkyWater's open 130 nm high-speed standard-cell library `sky130_fd_sc_hs` (1.8 V,
 392 cells) set up for Cadence (Genus, Innovus, Pegasus, Quantus, Spectre, Virtuoso), with **32 cells replaced by
 faster designs** and **two new cells** (nand2_12, nand2_16). It is a drop-in replacement: the replaced cells keep
 SkyWater's names, pins, functions and footprints, so RTL and flow scripts need no change.
 
-- **32 replaced cells:** hand-drawn layouts (inv, nand2/3/4, and2, xor2, dfxtp; nand2_8 and nand4_2 one to two sites
-  narrower than stock), SkyWater's circuits with resized transistors (xor2_1, xnor2, mux2, mux2i_1, a21oi, a22oi,
+- **32 replaced cells:** hand-drawn layouts (inv, nand2/3/4, and2, xor2, dfxtp; nand2_8 two sites narrower than
+  stock), SkyWater's circuits with resized transistors (xor2_1, xnor2, mux2, mux2i_1, a21oi, a22oi,
   a222oi, o21ai, o22ai), and transmission-gate multiplexers with buffered inputs (mux2i_2, mux2i_4, mux4_2).
 - **Timing** of the 34 cells: Spectre on Quantus field-solver extractions, referenced to SkyWater's shipped tables.
 - **Power:** absolute Spectre measurements for the 34 cells and 253 of SkyWater's own cells.
 - **diode_2**, SkyWater's antenna diode, has a Liberty entry.
+- **Pin access (B2.4):** seven cells re-drawn so that every signal pin on li1 has at least 126 legal via positions
+  (B2.3: down to 1), for routers other than Innovus; OpenROAD routes maf32 without violations.
 
 Validated with Genus 25.15, Innovus 20.16, Pegasus 25.10, Quantus 25.1, Spectre 25.1 and Virtuoso / Abstract IC25.1.
 All paths inside are relative. Changes: [CHANGELOG.md](CHANGELOG.md); background, method and known limits:
@@ -57,7 +59,8 @@ mean of the six trials with the range in brackets.
 This library closes timing at 4.871 ns, 9.1 % below the best stock trial (5.361 ns, which did not close its 5.3 ns
 target). At the tighter target the tools size the logic up (cell area +38 %, power +60 %); most of that is the price
 of the 4.9 ns target, not of the cells. Per-trial data, power by component and the flow:
-[docs/details.md](docs/details.md#maf32-results-in-full).
+[docs/details.md](docs/details.md#maf32-results-in-full). These trials used the B2.3 layouts of the seven cells
+re-drawn in B2.4 (and B2.2's of and2_2); the re-drawn cells are within 1 % of those in delay, and nand4_2 is faster.
 
 ## The 34 cells
 
@@ -71,15 +74,15 @@ weakest signal pin (higher is better; "met1": reached directly on met1). Details
 | **inv_2** | &minus;6.2 / &minus;6.2 % | &minus;3.3 % (A) | A 544&rarr;544 | 3&rarr;3 |
 | **inv_4** | &minus;6.0 / &minus;7.5 % | &minus;7.1 % (A) | Y 4016&rarr;A 731 | 5&rarr;5 |
 | **nand2_1** | &minus;5.2 / &minus;5.2 % | &minus;3.2 % (B) | A 357&rarr;Y 259 | 3&rarr;3 |
-| **nand2_2** | &minus;13.3 / &minus;14.4 % | &minus;2.8 % (A) | A 459&rarr;B 59 | 5&rarr;5 |
+| **nand2_2** | &minus;13.3 / &minus;14.4 % | &minus;2.6 % (A) | A 459&rarr;644 | 5&rarr;5 |
 | **nand2_8** | &minus;36.8 / &minus;46.0 % | &minus;1.3 % (A) | B 5373&rarr;350 | 17&rarr;15 |
 | **nand3_2** | &minus;9.6 / &minus;6.2 % | +22.8 % (A) | A 323&rarr;met1 | 7&rarr;7 |
-| **nand4_2** | &minus;10.3 / +3.1 % | +31.7 % (A) | A 459&rarr;D 1 &#9873; | 10&rarr;9 |
+| **nand4_2** | &minus;16.8 / &minus;2.1 % | +33.5 % (A) | A 459&rarr;D 232 | 10&rarr;10 |
 | **and2_2** | &minus;6.3 / &minus;1.8 % | +18.6 % (A) | A 544&rarr;774 | 5&rarr;5 |
-| **and2_4** | &minus;11.4 / &minus;15.1 % | +13.0 % (A) | A 289&rarr;17 &#9873; | 9&rarr;9 |
+| **and2_4** | &minus;11.3 / &minus;15.0 % | +16.0 % (A) | A 289&rarr;B 178 | 9&rarr;9 |
 | **xor2_1** | &minus;12.3 / &minus;12.7 % | +2.8 % (B) | A 1377&rarr;1377 | 8&rarr;8 |
 | **xor2_2** | &minus;17.2 / &minus;17.8 % | +43.4 % (A) | A 2159&rarr;177 | 10&rarr;10 |
-| **xor2_4** | &minus;22.1 / &minus;23.1 % | +19.0 % (A) | X 3088&rarr;A 88 | 18&rarr;18 |
+| **xor2_4** | &minus;22.1 / &minus;23.0 % | +19.2 % (A) | X 3088&rarr;B 436 | 18&rarr;18 |
 | **xnor2_1** | &minus;6.2 / &minus;4.9 % | +3.2 % (B) | A 459&rarr;459 | 7&rarr;7 |
 | **xnor2_2** | &minus;1.8 / &minus;4.2 % | +3.4 % (A) | A 952&rarr;952 | 11&rarr;11 |
 | **mux2_1** | &minus;6.8 / &minus;5.6 % | +15.0 % (S) | S 459&rarr;459 | 9&rarr;9 |
@@ -87,7 +90,7 @@ weakest signal pin (higher is better; "met1": reached directly on met1). Details
 | **mux2i_1** | &minus;9.1 / &minus;8.2 % | +2.9 % (S) | A1 357&rarr;357 | 8&rarr;8 |
 | **mux2i_2** | &minus;43.4 / &minus;37.7 % | +16.3 % (S) | A0 1533&rarr;Y 126 | 13&rarr;13 |
 | **mux2i_4** | &minus;43.4 / &minus;43.2 % | +24.2 % (S) | A0 1995&rarr;Y 178 | 21&rarr;21 |
-| **mux4_2** | &minus;22.7 / &minus;28.6 % | +6.6 % (A3) | A1 306&rarr;S0 20 &#9873; | 22&rarr;22 |
+| **mux4_2** | &minus;22.5 / &minus;28.4 % | +7.3 % (A3) | A1 306&rarr;X 369 | 22&rarr;22 |
 | **a21oi_1** | &minus;5.9 / &minus;4.8 % | +4.7 % (A2) | B1 180&rarr;180 | 4&rarr;4 |
 | **a21oi_2** | &minus;4.3 / &minus;3.5 % | +5.8 % (B1) | B1 306&rarr;306 | 8&rarr;8 |
 | **a22oi_1** | &minus;5.8 / &minus;4.6 % | +5.0 % (B2) | A1 459&rarr;459 | 6&rarr;6 |
@@ -98,14 +101,15 @@ weakest signal pin (higher is better; "met1": reached directly on met1). Details
 | **o21ai_2** | &minus;5.1 / &minus;4.1 % | +5.2 % (A2) | B1 357&rarr;357 | 7&rarr;7 |
 | **o22ai_1** | &minus;6.7 / &minus;5.2 % | +5.2 % (B1) | B1 357&rarr;357 | 6&rarr;6 |
 | **o22ai_2** | &minus;5.2 / &minus;4.1 % | +4.8 % (B2) | B2 459&rarr;459 | 10&rarr;10 |
-| **dfxtp_2** | &minus;8.6 / &minus;9.8 % | +56.3 % (D) | CLK 704&rarr;17 &#9873; | 18&rarr;18 |
-| **dfxtp_4** | &minus;11.9 / &minus;13.5 % | +48.6 % (D) | CLK 704&rarr;17 &#9873; | 20&rarr;20 |
+| **dfxtp_2** | &minus;8.4 / &minus;9.6 % | +58.5 % (D) | CLK 704&rarr;Q 233 | 18&rarr;18 |
+| **dfxtp_4** | &minus;11.8 / &minus;13.4 % | +50.3 % (D) | CLK 704&rarr;442 | 20&rarr;20 |
 | **nand2_12** (vs nand2_8) | &minus;40.9 / &minus;48.4 % | +48.2 % (A) | B 5373&rarr;met1 | 17&rarr;21 |
 | **nand2_16** (vs nand2_8) | &minus;43.8 / &minus;50.8 % | +107.4 % (A) | B 5373&rarr;met1 | 17&rarr;29 |
 
-&#9873; Fewer than 32 access points (SolfEDA's advisory floor): and2_4 A, dfxtp_2 and dfxtp_4 CLK and D, mux4_2 S0
-and nand4_2 D. Innovus routed all of them cleanly (routing test blocks and the six maf32 runs of this library:
-Pegasus DRC 0, LVS MATCH); low counts matter more for other routers.
+Pin access: since B2.4 every signal pin on li1 has at least 126 contact positions. B2.4 re-drew the seven cells
+that had a pin below 100 (and2_4, dfxtp_2, dfxtp_4, mux4_2, nand2_2, nand4_2, xor2_4; B2.3 had 1 to 92 positions on
+those pins), with the same transistors and pins; nand4_2 is also back on SkyWater's 10 sites, where its slowest arc
+is faster than SkyWater's at every corner ([CHANGELOG.md](CHANGELOG.md), [docs/release_notes.md](docs/release_notes.md)).
 
 Some arcs of the replaced cells are slower than stock even where the slowest arc is faster, for example the
 data-to-output fall arcs of mux2i_2 and mux2i_4 and the fall arcs of nand2_8 and inv_4 ([docs/release_notes.md](docs/release_notes.md)).
@@ -155,8 +159,8 @@ Full size: [stock](docs/figures/layout/full/nand2_1_stock.svg), [new](docs/figur
 Full size: [stock](docs/figures/layout/full/nand2_2_stock.svg), [new](docs/figures/layout/full/nand2_2_ours.svg)
 
 - &Delta; delay, slowest arc (TT / SS &minus;40 &deg;C): &minus;13.3 / &minus;14.4 %
-- &Delta; input cap: &minus;2.8 % (A)
-- Pin access: A 459&rarr;B 59 (weakest pin)
+- &Delta; input cap: &minus;2.6 % (A)
+- Pin access: A 459&rarr;644 (weakest pin)
 - Sites: 5&rarr;5
 
 ### nand2_8:
@@ -184,10 +188,10 @@ Full size: [stock](docs/figures/layout/full/nand3_2_stock.svg), [new](docs/figur
 [<img src="docs/figures/layout/nand4_2_pair.png" width="100%" alt="nand4_2: stock and new layout">](docs/figures/layout/full/nand4_2_ours.svg)
 Full size: [stock](docs/figures/layout/full/nand4_2_stock.svg), [new](docs/figures/layout/full/nand4_2_ours.svg)
 
-- &Delta; delay, slowest arc (TT / SS &minus;40 &deg;C): &minus;10.3 / +3.1 %
-- &Delta; input cap: +31.7 % (A)
-- Pin access: A 459&rarr;D 1 &#9873; (weakest pin)
-- Sites: 10&rarr;9
+- &Delta; delay, slowest arc (TT / SS &minus;40 &deg;C): &minus;16.8 / &minus;2.1 %
+- &Delta; input cap: +33.5 % (A)
+- Pin access: A 459&rarr;D 232 (weakest pin)
+- Sites: 10&rarr;10
 
 ### and2_2:
 
@@ -204,9 +208,9 @@ Full size: [stock](docs/figures/layout/full/and2_2_stock.svg), [new](docs/figure
 [<img src="docs/figures/layout/and2_4_pair.png" width="100%" alt="and2_4: stock and new layout">](docs/figures/layout/full/and2_4_ours.svg)
 Full size: [stock](docs/figures/layout/full/and2_4_stock.svg), [new](docs/figures/layout/full/and2_4_ours.svg)
 
-- &Delta; delay, slowest arc (TT / SS &minus;40 &deg;C): &minus;11.4 / &minus;15.1 %
-- &Delta; input cap: +13.0 % (A)
-- Pin access: A 289&rarr;17 &#9873; (weakest pin)
+- &Delta; delay, slowest arc (TT / SS &minus;40 &deg;C): &minus;11.3 / &minus;15.0 %
+- &Delta; input cap: +16.0 % (A)
+- Pin access: A 289&rarr;B 178 (weakest pin)
 - Sites: 9&rarr;9
 
 ### xor2_1:
@@ -234,9 +238,9 @@ Full size: [stock](docs/figures/layout/full/xor2_2_stock.svg), [new](docs/figure
 [<img src="docs/figures/layout/xor2_4_pair.png" width="100%" alt="xor2_4: stock and new layout">](docs/figures/layout/full/xor2_4_ours.svg)
 Full size: [stock](docs/figures/layout/full/xor2_4_stock.svg), [new](docs/figures/layout/full/xor2_4_ours.svg)
 
-- &Delta; delay, slowest arc (TT / SS &minus;40 &deg;C): &minus;22.1 / &minus;23.1 %
-- &Delta; input cap: +19.0 % (A)
-- Pin access: X 3088&rarr;A 88 (weakest pin)
+- &Delta; delay, slowest arc (TT / SS &minus;40 &deg;C): &minus;22.1 / &minus;23.0 %
+- &Delta; input cap: +19.2 % (A)
+- Pin access: X 3088&rarr;B 436 (weakest pin)
 - Sites: 18&rarr;18
 
 ### xnor2_1:
@@ -314,9 +318,9 @@ Full size: [stock](docs/figures/layout/full/mux2i_4_stock.svg), [new](docs/figur
 [<img src="docs/figures/layout/mux4_2_pair.png" width="100%" alt="mux4_2: stock and new layout">](docs/figures/layout/full/mux4_2_ours.svg)
 Full size: [stock](docs/figures/layout/full/mux4_2_stock.svg), [new](docs/figures/layout/full/mux4_2_ours.svg)
 
-- &Delta; delay, slowest arc (TT / SS &minus;40 &deg;C): &minus;22.7 / &minus;28.6 %
-- &Delta; input cap: +6.6 % (A3)
-- Pin access: A1 306&rarr;S0 20 &#9873; (weakest pin)
+- &Delta; delay, slowest arc (TT / SS &minus;40 &deg;C): &minus;22.5 / &minus;28.4 %
+- &Delta; input cap: +7.3 % (A3)
+- Pin access: A1 306&rarr;X 369 (weakest pin)
 - Sites: 22&rarr;22
 
 ### a21oi_1:
@@ -424,9 +428,9 @@ Full size: [stock](docs/figures/layout/full/o22ai_2_stock.svg), [new](docs/figur
 [<img src="docs/figures/layout/dfxtp_2_pair.png" width="100%" alt="dfxtp_2: stock and new layout">](docs/figures/layout/full/dfxtp_2_ours.svg)
 Full size: [stock](docs/figures/layout/full/dfxtp_2_stock.svg), [new](docs/figures/layout/full/dfxtp_2_ours.svg)
 
-- &Delta; delay, slowest arc (TT / SS &minus;40 &deg;C): &minus;8.6 / &minus;9.8 %
-- &Delta; input cap: +56.3 % (D)
-- Pin access: CLK 704&rarr;17 &#9873; (weakest pin)
+- &Delta; delay, slowest arc (TT / SS &minus;40 &deg;C): &minus;8.4 / &minus;9.6 %
+- &Delta; input cap: +58.5 % (D)
+- Pin access: CLK 704&rarr;Q 233 (weakest pin)
 - Sites: 18&rarr;18
 
 ### dfxtp_4:
@@ -434,9 +438,9 @@ Full size: [stock](docs/figures/layout/full/dfxtp_2_stock.svg), [new](docs/figur
 [<img src="docs/figures/layout/dfxtp_4_pair.png" width="100%" alt="dfxtp_4: stock and new layout">](docs/figures/layout/full/dfxtp_4_ours.svg)
 Full size: [stock](docs/figures/layout/full/dfxtp_4_stock.svg), [new](docs/figures/layout/full/dfxtp_4_ours.svg)
 
-- &Delta; delay, slowest arc (TT / SS &minus;40 &deg;C): &minus;11.9 / &minus;13.5 %
-- &Delta; input cap: +48.6 % (D)
-- Pin access: CLK 704&rarr;17 &#9873; (weakest pin)
+- &Delta; delay, slowest arc (TT / SS &minus;40 &deg;C): &minus;11.8 / &minus;13.4 %
+- &Delta; input cap: +50.3 % (D)
+- Pin access: CLK 704&rarr;442 (weakest pin)
 - Sites: 20&rarr;20
 
 ### nand2_12 (vs nand2_8):

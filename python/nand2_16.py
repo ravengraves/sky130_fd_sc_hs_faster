@@ -1,4 +1,4 @@
-"""sky130_fd_sc_hs__nand2_16 of sky130_faster B2.3: a new hand-drawn cell (no SkyWater counterpart).
+"""sky130_fd_sc_hs__nand2_16 of sky130_faster B2.4: a new hand-drawn cell (no SkyWater counterpart).
 
 A two-input NAND of drive 16 on 29 sites (13.92 x 3.33 um); its name follows SkyWater's scheme, and its
 footprint, pins and Liberty attributes those of nand2_8. On don't-use in the shipped flow scripts: 13.92 um is wider than the gap between well-tap columns.

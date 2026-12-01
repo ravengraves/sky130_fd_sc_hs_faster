@@ -1,4 +1,4 @@
-"""sky130_fd_sc_hs__and2_2 of sky130_faster B2.3: hand-drawn layout in place of SkyWater's, re-drawn in B2.3 for router pin access.
+"""sky130_fd_sc_hs__and2_2 of sky130_faster B2.4: hand-drawn layout in place of SkyWater's, re-drawn in B2.3 for router pin access.
 
 Drawn from scratch by the generator below; same name, pins, logic function and footprint as SkyWater's
 cell (5 sites, 2.4 x 3.33 um), so it abuts every library cell.

@@ -1,4 +1,4 @@
-"""sky130_fd_sc_hs__a22oi_1 of sky130_faster B2.3: SkyWater's layout with resized transistors.
+"""sky130_fd_sc_hs__a22oi_1 of sky130_faster B2.4: SkyWater's layout with resized transistors.
 
 The script starts from SolfEDA's copy of the stock cell (`CellIR.from_library`, no kit needed) and
 changes only transistor widths and the contacts that a narrower channel no longer reaches

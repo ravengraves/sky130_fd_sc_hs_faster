@@ -1,4 +1,4 @@
-"""sky130_fd_sc_hs__nand3_2 of sky130_faster B2.3: hand-drawn layout in place of SkyWater's.
+"""sky130_fd_sc_hs__nand3_2 of sky130_faster B2.4: hand-drawn layout in place of SkyWater's.
 
 Drawn from scratch by the generator below; same name, pins, logic function and footprint as SkyWater's
 cell (7 sites, 3.36 x 3.33 um), so it abuts every library cell.

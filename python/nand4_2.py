@@ -1,7 +1,14 @@
-"""sky130_fd_sc_hs__nand4_2 of sky130_faster B2.3: a hand-drawn layout on 9 sites instead of 10.
+"""sky130_fd_sc_hs__nand4_2 of sky130_faster B2.4: a hand-drawn layout on SkyWater's 10 sites, re-drawn in B2.4.
 
-Two mirrored four-high stacks on 9 sites (4.32 x 3.33 um; SkyWater's nand4_2 has 10 sites). Same name,
-pins and logic function; the Liberty area follows the width (14.3856 um2).
+Two mirrored four-high stacks on 10 sites (4.80 x 3.33 um, SkyWater's footprint). Same name, pins and logic
+function. B2.4 re-draws the B2.3 cell (9 sites, 4.32 um) in two ways:
+- pin D: its escape is widened for router pin access (the `pin_access=True` default): legal via positions D 232
+  (B2.3: 1; SkyWater's nand4_2: 2,160); A, B, C and Y are on met1;
+- speed: the B2.3 cell's slowest arc, D->Y rise, was slower than SkyWater's (+2 to +5 % at SS); both D PMOS
+  share the centre supply junction, which had two licons. On 10 sites that junction is 0.61 um wide and carries
+  two columns of licons on the PMOS side (`gaps="3:760"`, `centre_cols=2`, `centre_cols_n=1`), and the slowest
+  arc is faster than SkyWater's at every corner.
+`build(sites=9, a_inset=140, pin_access=False)` rebuilds the B2.3 cell byte for byte.
 
 Against SkyWater: 16 transistors (stock 16), total W 17 um (stock 14.88 um).
 
@@ -29,7 +36,8 @@ Generate it:  python python/nand4_2.py --out DIR [--compare RELEASE_DIR] [--chec
 Design notes
 ------------
 
-NAND4 drive 2 on fewer sites: the hand drawing of NAND3 / NAND4 with width and pitch.
+NAND4 drive 2: the hand drawing of NAND3 / NAND4 with width and pitch (B2 to B2.3: on 9 sites; B2.4: on 10 sites
+with a wider centre junction, below).
 
 `nand.build` centres eight columns at the 0.48 um pitch; they span 4.30 um with the active margins,
 so the hand cell's 10-site footprint has 0.5 um to spare and the same drawing fits 9 sites. On 9
@@ -38,6 +46,13 @@ then ends 140 nm from them. Tighter `gaps` next to the bridged D pair (the only 
 a gate pad beside a neighbour's) keep the outer columns farther in, and `a_inset` moves the A
 met1 landings inward along li1 on their track, so the A bar ends farther from the legs. `draw` is
 the hand drawing with `width` and `pitch` arguments; with the defaults it draws the 10-site hand cell. Dimensions are integer nm.
+
+B2.4 goes back to 10 sites for speed: the slowest arc of a NAND4 is the rise from the input next to ground (D here),
+which must also charge the stack's inner nodes, and here both D PMOS take their current through the one supply
+junction between them. With `gaps="3:760"` that junction is 0.61 um wide and `centre_x` puts two columns of licons
+in it (`centre_cols=2`, 50 nm from each D gate); the NMOS side keeps one (`centre_cols_n=1`: two would add D input
+charge for the fall arcs, which are fast already). The 0.48 um of the tenth site leave the outer columns 110 nm
+farther from the Y legs than the 10-site hand cell (no `a_inset` needed).
 """
 
 
@@ -47,13 +62,27 @@ from solfeda.process.sky130.columns import N_BOTTOM, N_CUT, N_CUT2, Columns
 WIDTH = {3: 3360, 4: 4800}
 
 
-def build(name="sky130_fd_sc_hs__nand4_2", *, sites=9, pitch=480, gaps=None, a_inset=0, **sizes):
+def build(name="sky130_fd_sc_hs__nand4_2", *, sites=9, pitch=480, gaps=None, a_inset=0, pin_access=True, centre_cols=1,
+          centre_cols_n=None, **sizes):
     """`gaps`: "i:nm,..." pitch between column i and i+1 where it differs from `pitch`."""
     table = dict((int(k), int(v)) for k, v in (item.split(":") for item in gaps.split(","))) if gaps else None
-    return draw(4, name, width=480 * sites, pitch=pitch, gaps=table, a_inset=a_inset, **sizes)
+    return draw(4, name, width=480 * sites, pitch=pitch, gaps=table, a_inset=a_inset, pin_access=pin_access,
+                centre_cols=centre_cols, centre_cols_n=centre_cols_n, **sizes)
 
 
-def draw(inputs=3, name=None, *, wn=870, wp=1255, balanced=False, n0=N_BOTTOM, width=None, pitch=480, gaps=None, a_inset=0):
+
+def centre_x(c, inputs, cols):
+    """Contact columns of the centre junction (the shared supply of the bridged pair): one in the middle, or two, each
+    50 nm from its gate, when the junction is wide enough (`gaps` of 610 nm or more between the pair)."""
+    if cols == 1:
+        return [c.sx(inputs)]
+    left, right = c.xs[inputs - 1] + c.length, c.xs[inputs]
+    if right - left < 610:
+        raise ValueError("two contact columns need a 610 nm centre junction")
+    return [left + 50 + 85, right - 50 - 85]
+
+def draw(inputs=3, name=None, *, wn=870, wp=1255, balanced=False, n0=N_BOTTOM, width=None, pitch=480, gaps=None, a_inset=0,
+         pin_access=False, centre_cols=1, centre_cols_n=None):
     if balanced and inputs != 3:
         raise ValueError("the balanced column order needs one met1 track per input: NAND3 only")
     pins = "ABCD"[:inputs]
@@ -96,10 +125,12 @@ def draw(inputs=3, name=None, *, wn=870, wp=1255, balanced=False, n0=N_BOTTOM, w
     if balanced:
         c.strip("n", inputs, [N_CUT, N_CUT2], rail=True, flat_top=True)
     else:
-        c.strip("n", inputs, [N_CUT, min(1015, n0 + wn - 145)], rail=True)
+        for x in centre_x(c, inputs, centre_cols if centre_cols_n is None else centre_cols_n):
+            c.strip("n", inputs, [N_CUT, min(1015, n0 + wn - 145)], rail=True, x=x)
     for k in range(count + 1):
         ys = p_ys[1:] if k == inputs and not balanced else p_ys
-        c.strip("p", k, ys, rail=k % 2 == 0)
+        for x in (centre_x(c, inputs, centre_cols) if k == inputs and not balanced else [c.sx(k)]):
+            c.strip("p", k, ys, rail=k % 2 == 0, x=x)
         if k % 2:
             c.mcon(c.sx(k), p_ys[1])
     # Y: n drains at both ends, a leg up each edge and a bar over the p row
@@ -118,8 +149,18 @@ def draw(inputs=3, name=None, *, wn=870, wp=1255, balanced=False, n0=N_BOTTOM, w
     else:
         # centre input: bridged pair, pin escapes upward clear of the met1 bars
         centre = c.bridge_pad(inputs - 1, inputs)
-        b.rect("li1", centre[0], centre[1], centre[2], 2050)
-        b.pin(pins[-1], "li1", (centre[0], 1880, centre[2], 2050))
+        if pin_access and not balanced:
+            # the escape runs up to 170 nm below the centre p strip and widens to 170 nm from the p strips
+            # beside it, above where a router's met1 pad clears the met1 bar in the contact row: a block
+            # of landing sites between that bar and the Y bar over the p row
+            x, top = c.sx(inputs), p_ys[1] - 165 - 170
+            half = min(c.sx(inputs) - c.sx(inputs - 1), c.sx(inputs + 1) - c.sx(inputs), 480) - 85 - 170
+            b.rect("li1", centre[0], centre[1], centre[2], top)
+            b.rect("li1", x - half, 1880, x + half, top)
+            b.pin(pins[-1], "li1", (x - half, 1880, x + half, top))
+        else:
+            b.rect("li1", centre[0], centre[1], centre[2], 2050)
+            b.pin(pins[-1], "li1", (centre[0], 1880, centre[2], 2050))
         order = [0, 2, 1] if inputs == 4 else [0, 1]  # pair -> track; pair 0 is the outer one
         pairs = [(k, count - 1 - k, order[k]) for k in range(inputs - 1)]
     # other inputs: a contact on each column and one met1 bar per input
@@ -150,7 +191,7 @@ def draw(inputs=3, name=None, *, wn=870, wp=1255, balanced=False, n0=N_BOTTOM, w
     return b.build()
 
 
-RELEASED = {'sites': 9, 'a_inset': 140}  # the options that give the cell in the release
+RELEASED = {'sites': 10, 'gaps': '3:760', 'a_inset': 0, 'centre_cols': 2, 'centre_cols_n': 1}  # the released cell (B2.4)
 
 if __name__ == "__main__":
     from _cells import main

@@ -1,7 +1,10 @@
-"""sky130_fd_sc_hs__nand2_2 of sky130_faster B2.3: hand-drawn layout in place of SkyWater's.
+"""sky130_fd_sc_hs__nand2_2 of sky130_faster B2.4: hand-drawn layout in place of SkyWater's, pins A and B grown in B2.4 for router pin access.
 
 Drawn from scratch by the generator below; same name, pins, logic function and footprint as SkyWater's
 cell (5 sites, 2.4 x 3.33 um), so it abuts every library cell.
+B2.4 adds li1 to pins A and B for router pin access (the `pin_access=True` default; PIN_ACCESS below):
+legal via positions A 644, B 1,013 (B2.3: 92, 59; SkyWater's nand2_2: 459, 1,485); Y is on met1.
+`pin_access=False` rebuilds the B2.3 cell byte for byte.
 
 Against SkyWater: 8 transistors (stock 8), total W 7.74 um (stock 7.44 um).
 
@@ -237,12 +240,26 @@ def alternating(name, *, width, cols, wn, wp, p1=P1, jy=300, jc=None, jb=None,
 WIDTH = 2400
 
 
-def build(name="sky130_fd_sc_hs__nand2_2", *, cols=4, wn=680, wp=1255, jy=270, jc=390, **sizes):
+# Pin access (B2.4): li1 added to the A and B islands where a router's met1 landing clears the Y met1 (the leg
+# down the middle and the bar over the p row). A: between its left stub and B's left pad, 170 nm from that pad.
+# B: its right pad widened to 170 nm from A's right pad and towards the cell edge, between the rows.
+PIN_ACCESS = {"A": [(565, 1010, 705, 1410)], "B": [(1775, 1180, 2175, 1750)]}
+
+
+def build(name="sky130_fd_sc_hs__nand2_2", *, cols=4, wn=680, wp=1255, jy=270, jc=390, pin_access=True, **sizes):
     """Two 0.68 um NMOS stacks and two 1.255 um PMOS fingers per input.
 
-    `sizes` are the other arguments of `alternating`.
+    `sizes` are the other arguments of `alternating`. `pin_access=False` gives the cell of B1 to B2.3.
     """
-    return alternating(name, width=WIDTH, cols=cols, wn=wn, wp=wp, jy=jy, jc=jc, **sizes)
+    cell = alternating(name, width=WIDTH, cols=cols, wn=wn, wp=wp, jy=jy, jc=jc, **sizes)
+    if not pin_access:
+        return cell
+    if (cols, wn, wp, jy, jc, sizes) != (4, 680, 1255, 270, 390, {}):
+        raise ValueError("the pin-access additions are placed for the released drawing")
+    b = CellBuilder.from_cell(cell)
+    for rects in PIN_ACCESS.values():
+        b.rects("li1", rects)
+    return b.build()
 
 
 RELEASED = {}  # the options that give the cell in the release

@@ -1,8 +1,129 @@
 # Release notes
 
 sky130_faster is SkyWater's `sky130_fd_sc_hs` library for Cadence (built on the `sky130_fd_sc_hs` Cadence kit,
-release 2026.11.27) with 32 cells replaced by faster designs and two new cells. B2.3 is its first public release. The
-versions before it (B2, B2.1, B2.2) were internal; their changes are summarized here because B2.3 contains them.
+release 2026.11.27) with 32 cells replaced by faster designs and two new cells. B2.3 was its first public release;
+B2.4 re-draws seven of the cells for router pin access. The versions before B2.3 (B2, B2.1, B2.2) were internal; their
+changes are summarized here because B2.3 and B2.4 contain them.
+
+## sky130_faster 2026.12.01-B2.4: seven cells re-drawn for router pin access; nand4_2 faster than stock at every arc
+
+**What changed against B2.3.** Seven cells of this project are re-drawn so that a router can land a contact on every
+signal pin in many places: and2_4, dfxtp_2, dfxtp_4, mux4_2, nand2_2, nand4_2 and xor2_4, every cell with a signal pin
+on li1 under 100 legal via positions (nand4_2 D had one). nand4_2 is also made faster: its slowest arc was slower than
+SkyWater's in B2.3, and B2.4 draws it on SkyWater's 10 sites (B2.3: 9) with more contacts where that arc needed them.
+New in each of the seven cells:
+
+- the cell GDS (`gds/cells/`) and its structure in `gds/sky130_fd_sc_hs.gds`;
+- the LEF macro (`lef/sky130_fd_sc_hs_cells.lef`; Abstract Generator, then the B2.3 post-processing);
+- the OA layout view (`cadence/oa/sky130_fd_sc_hs/<cell>/layout/`);
+- the extracted netlist (`spice/extracted/`, conventional Quantus rc_coupled at 150 C);
+- the cell group in all eight Liberty files: timing re-characterized by the method of the cell's B2 tables (mux4_2:
+  each output edge from the DC state), referenced to SkyWater's shipped tables; power by the B2.3 physical method;
+- the generator (`python/<cell>.py`, `python/_dfxtp.py`): `pin_access=True` (the default) draws the B2.4 cell,
+  `pin_access=False` the B2.3 cell byte for byte (nand4_2: `build(sites=9, a_inset=140, pin_access=False)`).
+
+Transistors (count, W, L and nets: the CDL subcircuits and `spice/netlists/` are unchanged), pin names and pin layers
+are as in B2.3; so are the footprints except nand4_2's (4.32 -> 4.80 um, SkyWater's width; Liberty area 14.3856 ->
+15.984 um2, SkyWater's). Every other cell is unchanged in every view (Liberty: `tests/check_release.py digest`).
+
+**Why.** OpenROAD's detailed router reaches an li1 pin through an mcon with a met1 landing that must clear every other
+met1 shape by 0.14 um. Where the pin is a small li1 pad under or beside the cell's own met1 wiring, only a few
+positions are legal (17 on the flip-flops' CLK and D, 1 on nand4_2 D), and a router that misses them leaves met1
+shorts or spacing violations until it finds them; and2_2 was re-drawn in B2.3 for this reason. In a maf32 run of B2.3
+in OpenROAD (below), the violations that lasted longest in detailed routing were at nand2_2 instances.
+
+**What changed in the layouts.** No transistor moved except in nand4_2; li1 (and in the flip-flops one internal
+connection) changed:
+
+| Cell | Change |
+|---|---|
+| and2_4 | pin A: an li1 block between the B pads, up to 0.17 um below the p-row contacts, clear of the internal met1 |
+| dfxtp_2, dfxtp_4 | CLK: the pad grown along y between the supply contacts. D: the clock wire from the c inverter's p drain to the master pass gate, which ran just above the D pad, is replaced by a short met1 strap over the inverter's own contacts; the D pad grows up into the freed space |
+| mux4_2 | the four data pads widened (0.17 -> 0.31 to 0.33 um); the S0 pad widened and lengthened |
+| nand2_2 | li1 added to A (between its stub and B's pad) and to B (its right pad, between the rows) |
+| nand4_2 | the escape of D widened between the met1 bars; on 10 sites, the supply junction between the two D gates is 0.61 um wide and carries two columns of contacts on the PMOS side (it had two contacts) |
+| xor2_4 | the A wire 50 nm lower, where a landing clears the met1 above and below it; the n contacts under it end 50 nm lower |
+
+**Legal via positions** (`python/pinaccess.py` on the LEF: an mcon with a met1 landing at least 0.14 um from all other
+met1, on a 10 nm grid; "met1": the pin is drawn on met1 and reached directly):
+
+| Cell | Pin | SkyWater | B2.3 | B2.4 |
+|---|---|---:|---:|---:|
+| and2_4 | A | 289 | 17 | **693** |
+| dfxtp_2 | CLK / D | 704 / 753 | 17 / 17 | **442 / 612** |
+| dfxtp_4 | CLK / D | 704 / 1,310 | 17 / 17 | **442 / 612** |
+| mux4_2 | A0 / A1 / A2 / A3 | 357 / 306 / 1,188 / 306 | 48 / 48 / 48 / 48 | **816 / 576 / 816 / 720** |
+| mux4_2 | S0 | 3,650 | 20 | **1,476** |
+| nand2_2 | A / B | 459 / 1,485 | 92 / 59 | **644 / 1,013** |
+| nand4_2 | D | 2,160 | 1 | **232** |
+| xor2_4 | A | 5,154 | 88 | **617** |
+
+The other pins of these cells are unchanged (and2_4 B 178, X met1; dfxtp Q 233 / 557; mux4_2 S1 met1, X 369; nand2_2
+Y, nand4_2 A / B / C / Y and xor2_4 X met1; xor2_4 B 436). Every li1 signal pin of the 34 cells now has at least 126
+positions (mux2i_2 Y).
+
+**Checks** (Cadence kit 2026.11.27): Pegasus DRC in a tapped row 0 of 127, LVS MATCH at -40, 25 and 150 C, antenna 0 of
+13, for every re-drawn cell, and an independent repeat of DRC and antenna; LEF pin shapes equal the GDS pin shapes,
+li1 / mcon / met1 fully covered, gate antenna areas equal to the CDL; OA `strmin` without errors.
+
+**Timing against the B2.3 cells** (Spectre, 60 ps input, 5 and 20 fF, Quantus field-solver extraction; worst delay over
+every arc and both loads, flip-flops CLK to Q; input charge per pin, the larger of rise and fall):
+
+| Cell | Worst delay SS -40 / SS 150 / TT / FF -40 | Input charge, largest pin change |
+|---|---|---|
+| and2_4 | +0.01 % / &minus;0.01 % / 0.00 % / +0.04 % | +2.56 % (A) |
+| dfxtp_2 | +0.23 % / +0.18 % / +0.18 % / +0.18 % | +1.34 % (D) |
+| dfxtp_4 | +0.06 % / +0.16 % / +0.17 % / +0.17 % | +1.24 % (D) |
+| mux4_2 | +0.26 % / +0.21 % / +0.23 % / &minus;0.01 % | +1.77 % (A0) |
+| nand2_2 | &minus;0.02 % / &minus;0.03 % / &minus;0.03 % / &minus;0.02 % | +0.81 % (B) |
+| nand4_2 | &minus;6.24 % / +0.12 % / &minus;7.72 % / &minus;8.32 % | +1.69 % (A) |
+| xor2_4 | +0.04 % / &minus;0.01 % / 0.00 % / +0.01 % | +0.10 % (A) |
+
+**Liberty against B2.3** (re-characterized; delay mean over the table entries and the change of the largest delay
+inside max_transition; pin capacitance of the TT file):
+
+| Cell | Delay mean SS -40 / SS 150 / TT / FF -40 | Largest delay, change (SS -40 / TT) | Pin capacitance (TT) |
+|---|---|---|---|
+| and2_4 | +0.04 % / +0.05 % / +0.04 % / +0.04 % | +0.01 % / +0.02 % | A +2.58 %, B +0.36 % |
+| dfxtp_2 | +0.11 % / +0.09 % / +0.09 % / +0.13 % | +0.02 % / +0.01 % | CLK +1.24 %, D +1.40 % |
+| dfxtp_4 | +0.12 % / +0.10 % / +0.11 % / +0.15 % | +0.04 % / +0.04 % | CLK +1.22 %, D +1.12 % |
+| mux4_2 | +0.03 % / +0.03 % / +0.03 % / +0.03 % | +0.10 % / +0.09 % | A0 +1.83 %, A1 +1.48 %, A2 +0.73 %, A3 +0.72 %, S0 +1.45 %, S1 +0.18 % |
+| nand2_2 | 0.00 % / 0.00 % / &minus;0.01 % / &minus;0.01 % | +0.02 % / +0.01 % | A +0.19 %, B +0.81 % |
+| nand4_2 | &minus;0.40 % / &minus;0.30 % / &minus;0.59 % / &minus;0.72 % | +0.16 % / &minus;3.25 % | A +1.38 %, B +0.16 %, C +0.66 %, D +1.28 % |
+| xor2_4 | &minus;0.01 % / &minus;0.01 % / 0.00 % / 0.00 % | +0.01 % / 0.00 % | A +0.11 %, B &minus;0.12 % |
+
+Flip-flop setup and hold tables: of 4,000 entries (two cells, five corners), 36 change by more than 3 ps against B2.3, all at a clock or data slew of 0.5 ns or more, where the tables already step between two settling modes (largest: hold +14 ps at SS -40 C; one dfxtp_4 setup entry at SS 150 C 43 ps lower, on that step). Minimum pulse widths change by at most +0.4 %. Leakage is unchanged (same transistors); the mean internal energy of a cell group moves by -1.3 to +2.0 %.
+
+**nand4_2 against SkyWater's** (the reason it is now 10 sites wide). Its slowest arc is the rise from D, the input next
+to ground, which must also charge the stack's inner nodes; both D PMOS take their current through the one supply
+junction between them, which had two contacts in B2.3. Spectre, slowest arc over the four inputs and both loads,
+against SkyWater's nand4_2:
+
+| Corner | B2.3 (9 sites) | B2.4 (10 sites) |
+|---|---:|---:|
+| SS 1.60 V -40 C | +2.0 % | **-4.5 %** |
+| SS 1.60 V 150 C | -23.8 % | -23.8 % |
+| TT 1.80 V 25 C | -21.0 % | -27.2 % |
+| FF 1.95 V -40 C | -7.9 % | -15.7 % |
+
+Narrower NMOS on 9 sites also fixed the D rise (0.74 um: -2.7 % at SS -40 C) but slowed the fall arcs by up to 15 %
+against B2.3; two contact columns on both sides of the junction gave the same speed with 5 % more D capacitance.
+
+**Router check.** maf32 in OpenROAD (ORFS) at 6.0 ns, TT implementation, B2's Genus netlist (it instantiates all seven
+cells: nand2_2 3,261 times, dfxtp_2 442, and2_4 328, nand4_2 128, dfxtp_4 32, xor2_4 21, mux4_2 once), once with
+B2.3's and once with B2.4's LEF and GDS of the seven cells, everything else identical:
+
+| | B2.3 cells | B2.4 cells |
+|---|---:|---:|
+| Detailed-route violations, final | 0 | 0 |
+| First routing pass: iterations to 0 | 16 | 12 |
+| Violations at the seven cells after 5 / 10 / 15 iterations | 17 / 7 / 1 | 0 / 0 / - |
+| Same at 70 % utilization (instead of 55 %): iterations to 0 | 17 | 14 |
+| At 70 %: violations at the seven cells after 5 / 10 / 15 iterations | 26 / 7 / 0 | 13 / 0 / 0 |
+| Setup WNS, TT (6.0 ns) | +0.901 ns | +0.914 ns |
+
+A route test of 24 instances of each of the seven cells, randomly connected, routes without violations at 70 and 75 %
+utilization with either version (B2.4: 4 and 6 + 4 iterations; B2.3: 6 and 6).
 
 ## sky130_faster 2026.11.30-B2.3: physical power; and2_2 re-drawn for pin access; diode_2 in the Liberty
 

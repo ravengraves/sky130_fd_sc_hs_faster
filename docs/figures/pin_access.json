@@ -420,8 +420,8 @@
   "ours": {
    "A": {
     "layer": "li1",
-    "points": 17,
-    "solfeda_points": 17
+    "points": 693,
+    "solfeda_points": 693
    },
    "B": {
     "layer": "li1",
@@ -457,13 +457,13 @@
   "ours": {
    "CLK": {
     "layer": "li1",
-    "points": 17,
-    "solfeda_points": 17
+    "points": 442,
+    "solfeda_points": 442
    },
    "D": {
     "layer": "li1",
-    "points": 17,
-    "solfeda_points": 17
+    "points": 612,
+    "solfeda_points": 612
    },
    "Q": {
     "layer": "li1",
@@ -494,13 +494,13 @@
   "ours": {
    "CLK": {
     "layer": "li1",
-    "points": 17,
-    "solfeda_points": 17
+    "points": 442,
+    "solfeda_points": 442
    },
    "D": {
     "layer": "li1",
-    "points": 17,
-    "solfeda_points": 17
+    "points": 612,
+    "solfeda_points": 612
    },
    "Q": {
     "layer": "li1",
@@ -840,28 +840,28 @@
   "ours": {
    "A0": {
     "layer": "li1",
-    "points": 48,
-    "solfeda_points": 48
+    "points": 816,
+    "solfeda_points": 816
    },
    "A1": {
     "layer": "li1",
-    "points": 48,
-    "solfeda_points": 48
+    "points": 576,
+    "solfeda_points": 576
    },
    "A2": {
     "layer": "li1",
-    "points": 48,
-    "solfeda_points": 48
+    "points": 816,
+    "solfeda_points": 816
    },
    "A3": {
     "layer": "li1",
-    "points": 48,
-    "solfeda_points": 48
+    "points": 720,
+    "solfeda_points": 720
    },
    "S0": {
     "layer": "li1",
-    "points": 20,
-    "solfeda_points": 20
+    "points": 1476,
+    "solfeda_points": 1476
    },
    "S1": {
     "layer": "met1",
@@ -1008,13 +1008,13 @@
   "ours": {
    "A": {
     "layer": "li1",
-    "points": 92,
-    "solfeda_points": 92
+    "points": 644,
+    "solfeda_points": 644
    },
    "B": {
     "layer": "li1",
-    "points": 59,
-    "solfeda_points": 59
+    "points": 1013,
+    "solfeda_points": 1013
    },
    "Y": {
     "layer": "met1",
@@ -1154,8 +1154,8 @@
    },
    "D": {
     "layer": "li1",
-    "points": 1,
-    "solfeda_points": 1
+    "points": 232,
+    "solfeda_points": 232
    },
    "Y": {
     "layer": "met1",
@@ -1542,8 +1542,8 @@
   "ours": {
    "A": {
     "layer": "li1",
-    "points": 88,
-    "solfeda_points": 88
+    "points": 617,
+    "solfeda_points": 617
    },
    "B": {
     "layer": "li1",

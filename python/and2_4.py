@@ -1,8 +1,10 @@
-"""sky130_fd_sc_hs__and2_4 of sky130_faster B2.3: hand-drawn layout in place of SkyWater's.
+"""sky130_fd_sc_hs__and2_4 of sky130_faster B2.4: hand-drawn layout in place of SkyWater's, pin A widened in B2.4 for router pin access.
 
 Drawn from scratch by the generator below; same name, pins, logic function and footprint as SkyWater's
 cell (9 sites, 4.32 x 3.33 um), so it abuts every library cell.
 The output strap is also drawn on the met1 pin purpose (the `mark_x_met1=True` default).
+B2.4 widens pin A for router pin access (the `pin_access=True` default): legal via positions
+A 693, B 178 (B2.3: 17, 178; SkyWater's and2_4: 289, 918); X is on met1.
 
 Against SkyWater: 16 transistors (stock 16), total W 15.56 um (stock 13.36 um).
 
@@ -40,6 +42,10 @@ B A A B g g g g at the 0.48 um site pitch. Dimensions are integer nm.
 By default X's met1 strap is also marked as pin (68/16 and a 68/5 label); without the
 marking, Abstract turns the strap into an obstruction over the li1 pin. This is the cell of
 Library B2. `mark_x_met1=False` rebuilds the unmarked cell of the earlier libraries byte for byte.
+
+By default (`pin_access=True`, Library B2.4) the li1 of pin A is widened between the B pads and up to
+170 nm below the p-row strips, where a router's met1 landing clears the M wire over the p row; it stays off
+the B gates. `pin_access=False` rebuilds the B2.3 cell (A: 17 landing sites on its 0.33 um pad).
 """
 
 
@@ -47,7 +53,7 @@ from solfeda import CellBuilder
 from solfeda.process.sky130.columns import N_BOTTOM, N_CUT, N_CUT2, Columns
 
 
-def build(name="sky130_fd_sc_hs__and2_4", *, wn_nand=640, wn_inv=740, wp=1255, mark_x_met1=True):
+def build(name="sky130_fd_sc_hs__and2_4", *, wn_nand=640, wn_inv=740, wp=1255, mark_x_met1=True, pin_access=True):
     b = CellBuilder(name, width_nm=4320, ports=("A", "B", "VGND", "VNB", "VPB", "VPWR", "X"))
     b.frame(implants=False)
     c = Columns(b, count=8, pitch=480, p=(3095 - wp, wp))
@@ -108,7 +114,14 @@ def build(name="sky130_fd_sc_hs__and2_4", *, wn_nand=640, wn_inv=740, wp=1255, m
     c.mcon(gx, 1515, along="y")
     b.rect("met1", gx - 115, 1370, gx + 115, p_ys[0] + 115)
     # A: bridged centre pair with one contact between the columns
-    b.pin("A", "li1", c.bridge_pad(1, 2, tall=False))
+    a = c.bridge_pad(1, 2, tall=False)
+    b.pin("A", "li1", a)
+    if pin_access:
+        # widened between the B pads and up to 170 nm below the p strips: landing sites clear of the M met1
+        # over the p row; it stays off the B gates
+        block = (c.cx(0) + 85 + 170, a[1], c.cx(3) - 85 - 170, p_ys[0] - 165 - 170)
+        b.rect("li1", *block)
+        b.rect((67, 16), *block)
     # B: outer pair, joined by li1 above the n row
     left = c.pad(0)
     right = c.pad(3)

@@ -1,7 +1,10 @@
-"""sky130_fd_sc_hs__xor2_4 of sky130_faster B2.3: hand-drawn layout in place of SkyWater's.
+"""sky130_fd_sc_hs__xor2_4 of sky130_faster B2.4: hand-drawn layout in place of SkyWater's, A wire lowered in B2.4 for router pin access.
 
 Drawn from scratch by the generator below; same name, pins, logic function and footprint as SkyWater's
 cell (18 sites, 8.64 x 3.33 um), so it abuts every library cell.
+B2.4 runs the A wire 50 nm lower for router pin access (the `pin_access=True` default): legal via positions
+A 617, B 436 (B2.3: 88, 436; SkyWater's xor2_4: 5,154, 6,545); X is on met1. `pin_access=False` rebuilds
+the B2.3 cell byte for byte.
 
 Against SkyWater: 34 transistors (stock 30), total W 34.03 um (stock 27.8 um).
 
@@ -72,7 +75,7 @@ from solfeda.process.sky130.columns import N_CUT, N_CUT2, Columns
 GATES = "BAABBA" + "BBAGGA" * 2
 
 
-def build(name="sky130_fd_sc_hs__xor2_4", *, wn_nor=640, wn=740, wn_g=740, wp=1255):
+def build(name="sky130_fd_sc_hs__xor2_4", *, wn_nor=640, wn=740, wn_g=740, wp=1255, pin_access=True):
     b = CellBuilder(name, width_nm=8640, ports=("A", "B", "VGND", "VNB", "VPB", "VPWR", "X"))
     b.frame(implants=False)
     gaps = [270] * 17
@@ -115,8 +118,12 @@ def build(name="sky130_fd_sc_hs__xor2_4", *, wn_nor=640, wn=740, wn_g=740, wp=12
     # ---- supplies -------------------------------------------------------------------------
     c.strip("n", 0, two, rail=True, flat_top=True)
     c.strip("n", 2, two, rail=True, flat_top=True)
-    left, right = c.strip("n", 4, two, rail=True, y1=920), c.strip("n", 5, two, rail=True, y1=920)
-    b.rect("li1", left[0], 750, right[2], 920)           # one ground landing under column 4
+    # pin_access: the A wire runs 50 nm lower (1040-1210), where a router's met1 pad on it clears the G
+    # met1 through the contact row (140 nm above) and the X met1 over the n row (140 nm below); the n
+    # strips under it then end at 870, 170 nm below it
+    a_y, n_top = (1040, 870) if pin_access else (1090, 920)
+    left, right = c.strip("n", 4, two, rail=True, y1=n_top), c.strip("n", 5, two, rail=True, y1=n_top)
+    b.rect("li1", left[0], n_top - 170, right[2], n_top)  # one ground landing under column 4
     for k in (9, 11, 15, 17):
         c.strip("n", k, one, rail=True)
     for k in (2, 6, 8, 12, 14, 18):
@@ -140,7 +147,7 @@ def build(name="sky130_fd_sc_hs__xor2_4", *, wn_nor=640, wn=740, wn_g=740, wp=12
     # ---- X: n drains tied over the n row, p drains over the p row, one leg at the right ---
     g_cuts = two if wn_g >= 610 else one               # a narrow NOR-gated NMOS fits one cut
     for k, cuts in ((7, two), (10, g_cuts), (13, two), (16, g_cuts)):
-        c.strip("n", k, cuts, flat_top=len(cuts) == 2, y1=920)
+        c.strip("n", k, cuts, flat_top=len(cuts) == 2, y1=n_top)
         c.mcon(c.sx(k), 755)
     for k in (10, 16):
         c.strip("p", k, p_ys)
@@ -161,9 +168,9 @@ def build(name="sky130_fd_sc_hs__xor2_4", *, wn_nor=640, wn=740, wn_g=740, wp=12
               c.pad(11, tall=False), c.pad(14, tall=False),
               c.pad(17, dx=c.sx(18) - c.cx(17), tall=False)]
     a_xs = [c.sx(2), c.cx(5), c.cx(8), c.cx(11), c.cx(14), c.sx(18)]
-    b.rect("li1", a_xs[0] - 85, 1090, a_xs[-1] + 85, 1260)
+    b.rect("li1", a_xs[0] - 85, a_y, a_xs[-1] + 85, a_y + 170)
     for x in a_xs:
-        b.rect("li1", x - 85, 1260, x + 85, 1430)
+        b.rect("li1", x - 85, a_y + 170, x + 85, 1430)
     b.pin("A", "li1", a_pads[-1])
     # ---- B: li1 below the p row -----------------------------------------------------------
     c.pad(0, dx=c.sx(0) - c.cx(0), tall=False)

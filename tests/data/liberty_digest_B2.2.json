@@ -12117,7 +12117,14 @@
 }
 },
 "recharacterized_since": {
-"and2_2": "timing and power re-characterized after B2.2"
+"and2_2": "timing and power re-characterized after B2.2",
+"and2_4": "B2.4: re-drawn for pin access; timing and power re-characterized",
+"dfxtp_2": "B2.4: re-drawn for pin access; timing and power re-characterized",
+"dfxtp_4": "B2.4: re-drawn for pin access; timing and power re-characterized",
+"mux4_2": "B2.4: re-drawn for pin access; timing and power re-characterized",
+"nand2_2": "B2.4: re-drawn for pin access; timing and power re-characterized",
+"nand4_2": "B2.4: re-drawn for pin access; timing and power re-characterized",
+"xor2_4": "B2.4: re-drawn for pin access; timing and power re-characterized"
 },
 "source": "release 2026.11.29-B2.2"
 }

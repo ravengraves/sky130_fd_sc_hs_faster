@@ -37,7 +37,7 @@ faster at 200 fF, 1.3 ps slower at 20 fF, 2.5 % more input charge; `wn` is there
 
 `trunk=0` draws the nand2_8 wiring (li1 pins, a leg at every junction), exactly the nand2_8 drawing. Dimensions are integer nm.
 
-Used by nand2_12.py and nand2_16.py (sky130_faster B2.3).
+Used by nand2_12.py and nand2_16.py (sky130_faster B2.4).
 """
 from solfeda import CellBuilder
 from solfeda.process.sky130.columns import Columns

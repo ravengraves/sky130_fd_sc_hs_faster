@@ -1,4 +1,4 @@
-"""sky130_fd_sc_hs__nand2_8 of sky130_faster B2.3: a hand-drawn layout on 15 sites instead of 17.
+"""sky130_fd_sc_hs__nand2_8 of sky130_faster B2.4: a hand-drawn layout on 15 sites instead of 17.
 
 Fourteen alternating A / B columns on 15 sites (7.20 x 3.33 um; SkyWater's nand2_8 has 17 sites).
 Same name, pins and logic function; the Liberty area follows the width (23.976 um2).

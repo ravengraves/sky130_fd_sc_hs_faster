@@ -4,7 +4,7 @@
 of one rectangle per channel (so a taller channel always carries its own 250 nm of diffusion to
 each side), licon strips under li1, poly contacts with their npc, mcon landings and the implants.
 
-Used by _mux2i.py and mux4_2.py (sky130_faster B2.3).
+Used by _mux2i.py and mux4_2.py (sky130_faster B2.4).
 """
 from solfeda import CellBuilder
 from solfeda import Mos

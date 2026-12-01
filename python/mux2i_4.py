@@ -1,4 +1,4 @@
-"""sky130_fd_sc_hs__mux2i_4 of sky130_faster B2.3: a transmission-gate multiplexer with gate-only inputs.
+"""sky130_fd_sc_hs__mux2i_4 of sky130_faster B2.4: a transmission-gate multiplexer with gate-only inputs.
 
 A different circuit from SkyWater's: input inverters and a transmission-gate pair, so every input
 drives transistor gates only; 4 transmission-gate fingers (`_mux2i.py`). Same name, pins, logic
