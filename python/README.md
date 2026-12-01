@@ -113,6 +113,13 @@ unchanged. These helpers of their own could move into SolfEDA:
   need the router's patch rules (the via1 landing is wider than these 0.23 um met1 pins), so the README table
   shows such pins as "met1".
 
+## Open Liberty
+
+The open Liberty in [`lib/open/`](../lib/open/README.md) comes from SolfEDA's `solfeda.libchar` package (extraction,
+ngspice characterization and the Liberty writer). That package is on SolfEDA's `open-liberty` branch (based on commit
+`2878629`), not at the commit pinned above. [lib/open/README.md](../lib/open/README.md#how-it-was-made-solfeda) has
+the commands and the method.
+
 ## License
 
 The scripts are this project's own work, MIT-licensed (`LICENSE`); `NOTICE.md` says so. The

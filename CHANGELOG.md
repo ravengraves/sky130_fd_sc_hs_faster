@@ -34,6 +34,11 @@ Full notes, with every measured value: [docs/release_notes.md](docs/release_note
   synthesis at 4.9 ns and six Innovus trials, 2 of 6 clean, best 4.837 ns (B2.3: 4.871 ns), mean 4.902 ns (B2.3:
   4.924 ns); cell area +5.9 % and physical energy per cycle +4.5 % against B2.3's trials, the spread of a new
   synthesis (the cells differ from B2.3's by less than 0.3 % in delay). Against stock: best -9.8 %, mean -10.5 %.
+- **Open Liberty added** in `lib/open/`: TT 25 C, SS -40 C, SS 150 C and FF -40 C files, each with 276 cells. The
+  values are absolute, characterized with SolfEDA extraction and ngspice only, with no Quantus or Spectre.
+  `lib/open/README.md` gives the method, the commands, the checks against Spectre and against `lib/`, and the limits.
+  Delays are 12 to 19 % slower than `lib/` (median), because `lib/` keeps SkyWater-referenced timing. Internal energy
+  agrees to 0.5 to 0.7 %.
 - Every other cell is unchanged from B2.3 (`tests/check_release.py digest`).
 
 ## 2026.11.30-B2.3 (first public release)

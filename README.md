@@ -13,6 +13,9 @@ SkyWater's names, pins, functions and footprints, so RTL and flow scripts need n
 - **diode_2**, SkyWater's antenna diode, has a Liberty entry.
 - **Pin access (B2.4):** seven cells re-drawn so that every signal pin on li1 has at least 126 legal via positions
   (B2.3: down to 1), for routers other than Innovus; OpenROAD routes maf32 without violations.
+- **Open Liberty** in [`lib/open/`](lib/open/README.md): the same cells characterized with open tools only (SolfEDA
+  extraction and ngspice), with absolute values, for flows such as Yosys and OpenROAD. The TT, SS -40 C, SS 150 C and
+  FF -40 C corners have 276 cells.
 
 Validated with Genus 25.15, Innovus 20.16, Pegasus 25.10, Quantus 25.1, Spectre 25.1 and Virtuoso / Abstract IC25.1.
 All paths inside are relative. Changes: [CHANGELOG.md](CHANGELOG.md); background, method and known limits:
@@ -554,7 +557,7 @@ Installing SolfEDA: [python/README.md](python/README.md).
 
 | Path | What |
 |---|---|
-| `lib/` | Liberty `sky130_fd_sc_hs__<corner>.lib.gz`: SS 150 C, SS 100 C, SS -40 C, TT 25 C, FF -40 C; `ccs/` with CCS noise |
+| `lib/` | Liberty `sky130_fd_sc_hs__<corner>.lib.gz`: SS 150 C, SS 100 C, SS -40 C, TT 25 C, FF -40 C; `ccs/` with CCS noise; `open/` the open Liberty (SolfEDA + ngspice, four corners, [README](lib/open/README.md)) |
 | `lef/` | tech LEF (`sky130_fd_sc_hs.tlef`, Innovus variant `sky130_fd_sc_hs_innovus.tlef`), cell LEF `sky130_fd_sc_hs_cells.lef`; `abstract/` Abstract Generator LEF |
 | `gds/` | merged library GDS `sky130_fd_sc_hs.gds`; `cells/` one GDS per cell |
 | `cdl/` | library CDL (LVS netlist) |
