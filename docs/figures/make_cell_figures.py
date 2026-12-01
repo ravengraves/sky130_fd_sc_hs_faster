@@ -16,7 +16,7 @@ the nearest stock cell) it writes into DIR (default: this script's folder):
 
 The layout pictures (layout/) and the pin-access counts (pin_access.json) come from SolfEDA's renderer,
 `python/render_cells.py` of the repository; SolfEDA has no schematic renderer, so the schematics are drawn here
-with matplotlib. `--readme-table` prints the README's cell table and writes the detail page `../cell_specs.md`
+with matplotlib. `--readme-table` prints the README's cell table and its 'Cell layouts' section and writes the detail page `../cell_specs.md`
 (every pin's capacitance and access, slowest arcs, picture links) from cells.json and pin_access.json.
 
 Schematics: the devices of each cell, read from the CDL, are grouped into channel-connected stages (devices joined
@@ -830,25 +830,53 @@ def access_pins(stock, ours):
                      for p in sorted(ours))
 
 
-def readme_table(rows, access, prefix='docs/figures/'):
-    """The README's compact cell table (rows = cells.json, access = pin_access.json); paths relative to the repository root."""
-    out = ['| Cell | Original | New | &Delta; delay TT / SS &minus;40 &deg;C | &Delta; input cap | Pin access | Sites |',
-           '|---|---|---|---:|---:|---|---:|']
+def readme_specs(c, r, access):
+    """(suffix, delay, input cap, pin access, sites) of one cell as the README shows them; suffix is ' (vs <ref>)'
+    for the new cells."""
     m = lambda x: ('%+.1f' % x).replace('-', '&minus;')
+    caps = r['input_cap_pct']
+    pin = max(caps, key=lambda p: (caps[p], p))
+    d = r['delay_pct']
+    return (' (vs %s)' % r['reference'] if r['reference'] != c else '',
+            '%s / %s %%' % (m(d['tt']['mean']), m(d['ss_n40']['mean'])),
+            '%s %% (%s)' % (m(caps[pin]), pin),
+            access_summary(access[c]['stock'], access[c]['ours']) if c in access else 'not measured',
+            '%d&rarr;%d' % (r['sites'][0], r['sites'][1]))
+
+
+def readme_table(rows, access):
+    """The README's cell table (rows = cells.json, access = pin_access.json)."""
+    out = ['| Cell | &Delta; delay TT / SS &minus;40 &deg;C | &Delta; input cap | Pin access | Sites |',
+           '|---|---:|---:|---|---:|']
+    for c in CELLS:
+        if c in rows:
+            suffix, delay, cap, acc, sites = readme_specs(c, rows[c], access)
+            out.append('| **%s**%s | %s | %s | %s | %s |' % (c, suffix, delay, cap, acc, sites))
+    return '\n'.join(out)
+
+
+def readme_layouts(rows, access, prefix='docs/figures/'):
+    """The README's 'Cell layouts' section: the shared legend, then one subsection per cell with its pair picture
+    (layout/<cell>_pair.png from python/render_cells.py), linked to the full-size SVG of our cell, and the cell's
+    row of the table as a list."""
+    out = ['## Cell layouts', '',
+           "SkyWater's cell (Original) and ours (New) at one scale, drawn by SolfEDA (`python/render_cells.py`). Magenta:",
+           'where a router can land a contact on each li1 signal pin, with the count. Click a picture for the full-size',
+           "SVG of our cell; both SVGs are linked under it.", '',
+           '<img src="%slayout/legend.png" width="100%%" alt="layer colours">' % prefix]
     for c in CELLS:
         if c not in rows:
             continue
-        r = rows[c]
-        img = lambda side: '<a href="%slayout/full/%s_%s.svg"><img src="%slayout/%s_%s.png" height="56"></a>' % (
-            prefix, c, side, prefix, c, side)
-        caps = r['input_cap_pct']
-        pin = max(caps, key=lambda p: (caps[p], p))
-        d = r['delay_pct']
-        out.append('| **%s**%s | %s | %s | %s / %s %% | %s %% (%s) | %s | %d&rarr;%d |' % (
-            c, ' (vs %s)' % r['reference'] if r['reference'] != c else '', img('stock'), img('ours'),
-            m(d['tt']['mean']), m(d['ss_n40']['mean']), m(caps[pin]), pin,
-            access_summary(access[c]['stock'], access[c]['ours']) if c in access else 'not measured',
-            r['sites'][0], r['sites'][1]))
+        suffix, delay, cap, acc, sites = readme_specs(c, rows[c], access)
+        out += ['', '### %s%s:' % (c, suffix), '',
+                '[<img src="%slayout/%s_pair.png" width="100%%" alt="%s: stock and new layout">](%slayout/full/%s_ours.svg)'
+                % (prefix, c, c, prefix, c),
+                'Full size: [stock](%slayout/full/%s_stock.svg), [new](%slayout/full/%s_ours.svg)' % (prefix, c, prefix, c),
+                '',
+                '- &Delta; delay (TT / SS &minus;40 &deg;C): %s' % delay,
+                '- &Delta; input cap: %s' % cap,
+                '- Pin access: %s (weakest pin)' % acc,
+                '- Sites: %s' % sites]
     return '\n'.join(out)
 
 
@@ -897,7 +925,7 @@ def main():
     ap.add_argument('--cells', default=','.join(CELLS))
     ap.add_argument('--skip-schematic', action='store_true')
     ap.add_argument('--readme-table', action='store_true',
-                    help='print the README table and write ../cell_specs.md from cells.json and pin_access.json')
+                    help='print the README table and Cell layouts section and write ../cell_specs.md from cells.json and pin_access.json')
     a = ap.parse_args()
     O = Path(a.out)
     if a.readme_table:
@@ -905,6 +933,8 @@ def main():
         rows = json.loads((O / 'cells.json').read_text())
         (O.parent / 'cell_specs.md').write_text(specs_page(rows, access))
         print(readme_table(rows, access))
+        print()
+        print(readme_layouts(rows, access))
         return
     S, R = Path(a.stock), Path(a.release)
     cells = a.cells.split(',')

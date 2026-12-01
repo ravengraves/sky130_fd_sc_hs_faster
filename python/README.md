@@ -61,7 +61,7 @@ python tests/check_generators.py [--drc] [--out out]
 
 ## Pictures and pin access for the README
 
-`render_cells.py` draws the layout pictures of the release README's cell table with SolfEDA's `render`: stock from
+`render_cells.py` draws the README's layout pictures (one stitched `<cell>_pair.png` per cell, stock and ours at one scale, and a shared `legend.png`; full-size SVGs in `layout/full/`) with SolfEDA's cell IR: stock from
 `CellIR.from_library` (SolfEDA's bundled copy of SkyWater's layouts; nand2_12 and nand2_16 beside stock nand2_8),
 ours from the generators here, both with the same layers, scale and annotation. It outlines in magenta where a
 router can land a contact on each li1 signal pin and writes the pin-access counts
@@ -72,7 +72,7 @@ the stock LEF:
 ```sh
 python python/render_cells.py --stock STOCK_RELEASE          # -> docs/figures/layout/, pin_access.json
 python3 docs/figures/make_cell_figures.py --stock STOCK_RELEASE   # schematics, delays, input caps
-python3 docs/figures/make_cell_figures.py --readme-table          # the README table
+python3 docs/figures/make_cell_figures.py --readme-table          # the README table and Cell layouts section
 ```
 
 SolfEDA has no schematic renderer; the schematics are drawn with matplotlib by `make_cell_figures.py`.
