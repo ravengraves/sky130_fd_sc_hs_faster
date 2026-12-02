@@ -1,7 +1,17 @@
-"""sky130_fd_sc_hs__xor2_2 of sky130_faster B2.4: hand-drawn layout in place of SkyWater's.
+"""sky130_fd_sc_hs__xor2_2 of sky130_faster B2.5: hand-drawn layout in place of SkyWater's.
 
 Drawn from scratch by the generator below; same name, pins, logic function and footprint as SkyWater's
 cell (10 sites, 4.8 x 3.33 um), so it abuts every library cell.
+B2.5 (the default; `build(**B24)` rebuilds the B2.4 cell, checked against the release GDS):
+  * The poly that joins the two NOR-gated output columns (G) and the poly that joins B's columns 1 and 2 are
+    plates as tall as their contact pads (y = 1350 to 1680) instead of 170 nm bars: the far column of each pair
+    is fed through half the squares of poly and each pad disappears into its plate. (The first B2.5 drawing had
+    the plates 85 nm higher, up to the 75 nm poly-to-diffusion limit; the cleanup pass of 2026-12-02 lowered them
+    to regain B2.4's slack of that rule and to match xor2_4, for 0.05 to 0.14 % of the gain.)
+  * Two contacts instead of three on the p-row junction of G (the NOR output, between the two B gates; G carries
+    only the two output-stage gates) and on the p-row junction of X (between the two G gates). The junctions of
+    the pull-up node t keep three: they carry the output current in series and two were up to 2 % slower.
+  * Everything else is B2.4's.
 
 Against SkyWater: 18 transistors (stock 15), total W 18.09 um (stock 13.7 um).
 
@@ -57,7 +67,15 @@ from solfeda.process.sky130.columns import N_BOTTOM, N_CUT, N_CUT2, Columns
 GATES = "ABBABBAGGA"
 
 
-def build(name="sky130_fd_sc_hs__xor2_2", *, wn_nor=870, wn=740, wn_g=420, wp=1255):
+B24 = dict(g_plate=None, b_plate=None, gp_cuts=3, t_cuts=3, xp_cuts=3)     # the B2.4 drawing: build(**B24)
+
+
+def build(name="sky130_fd_sc_hs__xor2_2", *, wn_nor=870, wn=740, wn_g=420, wp=1255, g_plate=(1350, 1680),
+          b_plate=(1350, 1680), gp_cuts=2, t_cuts=3, xp_cuts=2):
+    """B2.5 by default; `build(**B24)` gives the B2.4 cell. `g_plate` / `b_plate` = (bottom, top) of the poly
+    that joins the two G columns (7, 8) / the two B columns 1 and 2: B2.5 a 335 nm plate up to 75 nm below the
+    PMOS row, B2.4 (None) a 170 nm bar through the contact row. `gp_cuts`, `t_cuts`, `xp_cuts`: contacts on the
+    p-row junctions of G, of the pull-up node t and of X (3 in B2.4; B2.5: G 2, t 3, X 2)."""
     b = CellBuilder(name, width_nm=4800, ports=("A", "B", "VGND", "VNB", "VPB", "VPWR", "X"))
     b.frame(implants=False)
     gaps = [270, 270, 270, 270, 270, 270, 350, 270, 270]
@@ -102,7 +120,7 @@ def build(name="sky130_fd_sc_hs__xor2_2", *, wn_nor=870, wn=740, wn_g=420, wp=12
         c.strip("p", k, p_ys, rail=True)
     # ---- G: NOR output. n drain, p drain between the B fingers, gates of columns 7 and 8 --
     c.strip("n", 1, one)
-    c.strip("p", 2, p_ys)
+    c.strip("p", 2, p_ys if gp_cuts == 3 else [p_ys[0], p_ys[2]], y1=p_ys[-1] + 165)
     leg = c.cx(0)
     c.mcon(c.sx(1), 530, along="y")
     b.rect("met1", leg - 70, 385, c.sx(1) + 115, 675)
@@ -110,7 +128,10 @@ def build(name="sky130_fd_sc_hs__xor2_2", *, wn_nor=870, wn=740, wn_g=420, wp=12
     c.mcon(c.sx(2), p_ys[0])
     g = c.pad(7, tall=False)
     gx = c.cx(7)
-    c.bridge(7, 8)
+    if g_plate:
+        c.bridge(7, 8, y0=g_plate[0], y1=g_plate[1])
+    else:
+        c.bridge(7, 8)
     b.rect("met1", leg - 70, p_ys[0] - 115, gx + 115, p_ys[0] + 115)
     c.mcon(gx, 1515, along="y")
     b.rect("met1", gx - 115, 1370, gx + 115, p_ys[0] + 115)
@@ -119,7 +140,7 @@ def build(name="sky130_fd_sc_hs__xor2_2", *, wn_nor=870, wn=740, wn_g=420, wp=12
     c.strip("n", 8, g_cuts, flat_top=len(g_cuts) == 2, y1=920)
     for k in (5, 8):
         c.mcon(c.sx(k), 755)
-    c.strip("p", 8, p_ys)
+    c.strip("p", 8, p_ys if xp_cuts == 3 else [p_ys[0], p_ys[2]], y1=p_ys[-1] + 165)
     c.mcon(c.sx(8), p_ys[1])
     xleg = c.sx(8) + 70
     b.rect("met1", c.sx(5) - 145, 640, xleg + 140, 870)
@@ -127,11 +148,14 @@ def build(name="sky130_fd_sc_hs__xor2_2", *, wn_nor=870, wn=740, wn_g=420, wp=12
     b.pin("X", "met1", (xleg, 1200, xleg + 140, 1800))
     # ---- t: pull-up node between the input pair and the G pair ---------------------------
     for k in (5, 7, 9):
-        c.strip("p", k, p_ys)
+        c.strip("p", k, p_ys if t_cuts == 3 else [p_ys[0], p_ys[2]], y0=p_ys[0] - 165)
         b.cut("mcon", c.sx(k), 2830)
     b.rect("met1", c.sx(5) - 145, 2715, c.sx(9) + 145, 2945)
     # ---- B: contacts on column 1 (bridged to 2) and between 4 and 5, tied on met1 --------
-    c.bridge(1, 2)
+    if b_plate:
+        c.bridge(1, 2, y0=b_plate[0], y1=b_plate[1])
+    else:
+        c.bridge(1, 2)
     b1 = c.pad(1, tall=False)
     b2 = c.bridge_pad(4, 5, tall=False)
     for x in (c.cx(1), c.sx(5)):

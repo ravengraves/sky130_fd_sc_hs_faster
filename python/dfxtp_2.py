@@ -1,4 +1,14 @@
-"""sky130_fd_sc_hs__dfxtp_2 of sky130_faster B2.4: hand-drawn layout in place of SkyWater's, CLK and D re-drawn in B2.4 for router pin access.
+"""sky130_fd_sc_hs__dfxtp_2 of sky130_faster B2.5: hand-drawn layout in place of SkyWater's, CLK and D re-drawn in B2.4 for router pin access, gate plate and plain met1 legs in B2.5.
+
+B2.5 cleanup (the default; `build(**B24)` rebuilds the B2.4 cell, checked against the release GDS). The cell is
+not faster (CLK to Q within +0.07 % at every corner); the changes are for quality and to match dfxtp_4:
+  * The poly that joins the two Q-driver gates is a plate from the contact pad's lower edge (y = 1350) up to
+    75 nm below the PMOS row (B2.4: a 170 nm bar).
+  * The met1 legs of the nodes m, s and c are as wide as their contact pads (230 nm): plain rectangles instead of
+    140 nm legs with pads at the ends (513 -> 493 on the vertex count with the Q pad below). The mb leg keeps its
+    140 nm: wide, it would be 170 nm from the pad of the master-inverter gate contact instead of 215 nm.
+  * An li1 pad 170 nm tall on the Q strip reaches the met2 track x = 7920 on the met1 track y = 1665: Q has one
+    on-grid via landing (B2.4: none).
 
 Drawn from scratch by the generator below; same name, pins, logic function and footprint as SkyWater's
 cell (18 sites, 8.64 x 3.33 um), so it abuts every library cell.
@@ -53,11 +63,19 @@ and the D pin charge within 4 % of it, for about half of the speed gain.
 from _dfxtp import build_flop
 
 
+# B2.5 cleanup (phase 2, the same treatment as dfxtp_4): a plate on the Q-driver gates, the met1 legs of the nodes
+# m, s and c as wide as their contact pads, and an li1 pad that takes the Q strip to the met2 track x = 7920.
+# The mb leg stays 140 nm: as wide as its pads it would be 170 nm from the next met1 instead of 215 nm.
+B25 = dict(o_plate=(1350, 1765), strap=("m", "s", "c"), q_pad=(1580, 1750))
+# the B2.4 drawing: build(**B24)
+B24 = dict(o_plate=None, s_plate=None, strap=(), mf_riser=False, clk_dx=0, d_dx=0, q_bar=(1680, 1850), q_pad=None)
+
+
 def build(name=None, *, conservative=False, **options):
     if conservative:
-        options = {"wp_d": 470, **options}
+        options = {"wp_d": 470, **B24, **options}
     name = name or ("hand_dfxtp_2_hold" if conservative else "sky130_fd_sc_hs__dfxtp_2")
-    return build_flop(name, 8640, outputs=2, slave=1, **{"og": 130, **options})
+    return build_flop(name, 8640, outputs=2, slave=1, **{"og": 130, **B25, **options})
 
 
 RELEASED = {}  # the options that give the cell in the release

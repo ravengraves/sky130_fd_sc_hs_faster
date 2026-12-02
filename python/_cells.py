@@ -1,4 +1,4 @@
-"""Shared command line and checks of the cell generators in this folder (sky130_faster B2.4).
+"""Shared command line and checks of the cell generators in this folder (sky130_faster B2.5).
 
 Every `<cell>.py` here defines `build(name=..., **options)`, which returns a SolfEDA `CellIR`, and the
 options `RELEASED` that give the cell in the release. It ends with `main(build, "<cell>", RELEASED)`:
@@ -84,7 +84,7 @@ def write(cell, out):
 
 
 def main(build, cell, released=None, argv=None):
-    ap = argparse.ArgumentParser(description="Generate sky130_fd_sc_hs__%s (sky130_faster B2.4) with SolfEDA." % cell)
+    ap = argparse.ArgumentParser(description="Generate sky130_fd_sc_hs__%s (sky130_faster B2.5) with SolfEDA." % cell)
     ap.add_argument("--out", required=True, help="output folder")
     ap.add_argument("--compare", metavar="REF", help="a GDS file, or a library folder (its gds/cells/, or tech/gds/ of a kit release)")
     ap.add_argument("--check", action="store_true", help="run SolfEDA's DRC / LVS check on the cell")

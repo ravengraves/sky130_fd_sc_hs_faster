@@ -181,7 +181,7 @@ def pair_layout(widest, tallest):
     return True, min(PAIR_W / widest, HALF_H / tallest)
 
 
-def pair_picture(stock_im, ours_im, path, stacked, captions=("Original (stock)", "New (B2.4)")):
+def pair_picture(stock_im, ours_im, path, stacked, captions=("Original (stock)", "New (B2.5)")):
     """Both cell pictures under their captions: side by side (together, centred) or stacked."""
     from PIL import Image, ImageDraw
 

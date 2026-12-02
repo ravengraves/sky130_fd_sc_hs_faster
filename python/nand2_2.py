@@ -1,4 +1,17 @@
-"""sky130_fd_sc_hs__nand2_2 of sky130_faster B2.4: hand-drawn layout in place of SkyWater's, pins A and B grown in B2.4 for router pin access.
+"""sky130_fd_sc_hs__nand2_2 of sky130_faster B2.5: hand-drawn layout in place of SkyWater's, inputs re-drawn on the routing grid in B2.5.
+
+B2.5 cleanup (the default; `build(**B24)` rebuilds the B2.4 cell, checked against the release GDS). The cell is
+not faster on every arc; the changes are for router access, simplicity and one redundant contact:
+  * Inputs A and B are plain U shapes on the routing grid: a bar on a met1 track with one leg per contact, the
+    first A leg and the last B stub widened to rectangles that reach the outer met2 tracks (x = 240 and 2160).
+    On-grid via landings: A 3 (B2.4: 1), B 3 (B2.4: 1); met2 tracks 2 each (1 each); via positions A 1,260
+    (644), B 985 (1,013). B2.4's stubs with heads and its added access pads are gone (175 -> 169 on the vertex
+    count, 33 -> 30 bends of poly + li1).
+  * The VGND junction beside B (the one the A bar does not reach) has two contacts instead of one, 205 nm apart:
+    the falling output is 0.2 to 0.5 % faster and that supply junction is no longer a single cut.
+  * Cost in context (nand2_2 driver, 11.1 / 19.3 fF, five corners): slowest arc -0.26 to +0.10 %, mean over the
+    arcs -0.02 to -0.13 %, single rising arcs up to +0.16 % (the inputs carry a little more li1).
+  * Transistors, the output, the supply straps on the p row and the gate contacts are B2.4's.
 
 Drawn from scratch by the generator below; same name, pins, logic function and footprint as SkyWater's
 cell (5 sites, 2.4 x 3.33 um), so it abuts every library cell.
@@ -105,7 +118,8 @@ def contact_columns(left, right, *, outer=None, double=True):
 
 
 def alternating(name, *, width, cols, wn, wp, p1=P1, jy=300, jc=None, jb=None,
-                end=None, nv=3, nyn=1, double=1, swap=1):
+                end=None, nv=3, nyn=1, double=1, swap=1, style="b24", a_track=True, b_track=True, ng=2, fat=True, vfull=True,
+                vg2=False, b_low=0, ng_pitch=340):
     """Draw a NAND2 of `cols` alternating columns on a cell `width` nm wide. Sizes in nm.
 
     cols  poly columns, alternating between the inputs; two columns make one series stack
@@ -118,6 +132,17 @@ def alternating(name, *, width, cols, wn, wp, p1=P1, jy=300, jc=None, jb=None,
     nyn   licons on each n-row Y junction: 1 in the middle or 2 beside the gates
     double  0 keeps every junction to one column of contacts
     swap  1 starts with an A column: B is next to Y in the first stack and A in the second
+    style "b24": the B2.4 li1 of the inputs (stubs with heads); "b25": plain legs and bars, see `build`
+    a_track, b_track  (b25) run the A bar left to the met2 track x = 240 and the B bar right to the last track
+    ng    (b25) licons on a VGND junction whose strap is clear of the A bar (the others keep one)
+    vg2   (b24) a second licon on the last VGND junction, which the A island does not reach
+    ng_pitch  pitch of the two licons of such a junction: 340 is the minimum (170 nm between them); 375 is the
+          most that leaves the strap 170 nm below the B stub when `b_low` = 140
+    b_low (b25) nm by which the last B stub starts lower: 140 puts the met1 track y = 1295 inside it
+    vfull (b25) the VPWR strap left of the B bar spreads its contacts over the whole junction
+    fat   (b25) the first A leg and the last B stub are rectangles out to the ends of their bars (the pin
+          landings on the outer met2 tracks), so each input is a plain U: fewer corners, more via positions;
+          "a" or "b": only that input's
     """
     b = CellBuilder(name, width_nm=width, ports=("A", "B", "VGND", "VNB", "VPB", "VPWR", "Y"))
     b.frame(implants=False)
@@ -163,6 +188,15 @@ def alternating(name, *, width, cols, wn, wp, p1=P1, jy=300, jc=None, jb=None,
         c.fet("n", i, f"MN{i}", n_nets[i], gate, n_nets[i + 1])
         c.fet("p", i, f"MP{i}", p_nets[i], gate, p_nets[i + 1])
 
+    # x of every poly contact (left column of a stack: the pad reaches left; right column: right)
+    a = max(0, min(60, (jy - 210) // 2 // 5 * 5))
+    contact_x = [xs[i] - (120 - a) + 135 if i % 2 == 0 else xs[i] + 150 + (120 - a) - 135 for i in range(cols)]
+    ax = [x for x, g in zip(contact_x, gates) if g == "A"]
+    bx = [x for x, g in zip(contact_x, gates) if g == "B"]
+    # (b25) x range of the A bar: from its first leg, or from a landing on the met2 track x = 240, to its last leg
+    # (165 nm past the last contact: that leg is as wide as a contact head, because it ends under the B bar)
+    a_span = (min(ax[0] - 85, 240 - 85) if a_track else ax[0] - 85, ax[-1] + 165) if style == "b25" else (0, 0)
+
     def columns_at(k):
         if k == 0:
             return contact_columns(None, xs[0], outer=xs[0] - end, double=double)
@@ -182,7 +216,14 @@ def alternating(name, *, width, cols, wn, wp, p1=P1, jy=300, jc=None, jb=None,
     for k in range(0, cols + 1, 2):
         xk = columns_at(k)
         if n_nets[k] == "VGND":
-            strap(xk, [N0 + 130], 85, N0 + 130 + 165)
+            # (b25) a second contact where the strap does not have to stop under the A bar
+            clear = style == "b25" and (xk[0] - 85 - 170 >= a_span[1] or xk[-1] + 85 + 170 <= a_span[0])
+            # (phase 2 trial, B2.4 style, `vg2`) a second contact on the last VGND junction, which the A island
+            # does not reach
+            clear = clear or (style == "b24" and vg2 and k == cols)
+            ys_g = ([N0 + 130, N0 + 130 + ng_pitch] if clear and ng == 2 and N0 + 130 + ng_pitch + 85 + 60 <= n_top
+                    else [N0 + 130])
+            strap(xk, ys_g, 85, ys_g[-1] + 165)
         else:
             if nyn == 1 or len(xk) == 1:
                 xk = [(xk[0] + xk[-1]) // 10 * 5]
@@ -192,7 +233,13 @@ def alternating(name, *, width, cols, wn, wp, p1=P1, jy=300, jc=None, jb=None,
             b.rect("li1", min(xk[0], mid) - 165, LEG_Y - 85, max(xk[-1], mid) + 165, LEG_Y + 85)
             legs.append(mid)
         # p row above the same junction: VPWR to the rail
-        strap(columns_at(k), ys_v, ys_v[0] - 165, 3330 - 85)
+        cols_v = columns_at(k)
+        if style == "b25" and vfull and cols_v[-1] + 85 + 170 <= bx[0] - 85:
+            # a VPWR strap left of the B bar need not stop above it: its contacts spread over the whole junction
+            ys_f = spread(p0 + 125, p1 - 125, nv)
+            strap(cols_v, ys_f, ys_f[0] - 165, 3330 - 85)
+        else:
+            strap(cols_v, ys_v, ys_v[0] - 165, 3330 - 85)
     # p row: one licon under the output bar on each Y junction
     for k in range(1, cols, 2):
         x = c.sx(k)
@@ -207,8 +254,41 @@ def alternating(name, *, width, cols, wn, wp, p1=P1, jy=300, jc=None, jb=None,
         b.rect("met1", x - 115, LEG_Y - 145, x + 115, BAR_Y + 115)
 
     # gates: a poly contact on every column, pushed away from its stack partner
-    a = max(0, min(60, (jy - 210) // 2 // 5 * 5))
     bars = {"A": [], "B": []}
+    if style == "b25":
+        for i, gate in enumerate(gates):
+            row = ROW_B if gate == "B" else row_a
+            x0, x1 = (xs[i] - (120 - a), xs[i] + 150 + a) if i % 2 == 0 else (xs[i] - a, xs[i] + 150 + (120 - a))
+            b.rect("poly", x0, row - 165, x1, row + 165)
+            b.cut("licon", contact_x[i], row)
+        # A: a bar on its met1 track over the n row with one leg up to each contact. A leg left of the B bar
+        # passes its contact by 80 nm; a leg under the B bar ends at the contact and is 330 nm wide instead.
+        b_left = bx[0] - 85
+        for k, x in enumerate(ax):
+            if k == 0 and a_track and fat in (True, 1, "a"):
+                # one rectangle from the track landing to the contact: the bar and this leg make a plain corner
+                b.rect("li1", a_span[0], BAR_A + 85, x + 85, row_a + 85 + (80 if x + 85 + 170 <= b_left else 0))
+            elif x + 85 + 170 <= b_left:
+                b.rect("li1", x - 85, BAR_A + 85, x + 85, row_a + 85 + 80)
+            else:
+                b.rect("li1", x - 165, BAR_A + 85, x + 165, row_a + 85)
+        b.rect("li1", a_span[0], BAR_A - 85, a_span[1], BAR_A + 85)
+        # B: a bar on its met1 track below the p row with one stub down to each contact
+        last = 240 + 480 * ((width - 240 - 85 - 85) // 480)
+        b_span = (bx[0] - 85, max(bx[-1] + 85, last + 85) if b_track else bx[-1] + 85)
+        for k, x in enumerate(bx):
+            if k == len(bx) - 1 and b_track and fat in (True, 1, "b"):
+                # the last stub is one rectangle out to the end of the bar; `b_low` nm lower it also covers the
+                # met1 track below the bar's (a second met1 track for B, as the B2.4 pin has)
+                b.rect("li1", x - 85, ROW_B - 165 - b_low, b_span[1], BAR_B - 85)
+            else:
+                b.rect("li1", x - 85, ROW_B - 165, x + 85, BAR_B - 85)
+        b.rect("li1", b_span[0], BAR_B - 85, b_span[1], BAR_B + 85)
+        for net, y, (x0, x1) in (("A", BAR_A, a_span), ("B", BAR_B, b_span)):
+            for x in range(240, width, 480):
+                if x0 <= x - 85 and x + 85 <= x1 and all(abs(x - leg) >= 115 + 140 + 160 for leg in legs):
+                    b.pin(net, "li1", (x - 85, y - 85, x + 85, y + 85))
+        return b.build()
     for i, gate in enumerate(gates):
         row = ROW_B if gate == "B" else row_a
         if i % 2 == 0:   # left column of its stack: the pad reaches left
@@ -246,15 +326,27 @@ WIDTH = 2400
 PIN_ACCESS = {"A": [(565, 1010, 705, 1410)], "B": [(1775, 1180, 2175, 1750)]}
 
 
-def build(name="sky130_fd_sc_hs__nand2_2", *, cols=4, wn=680, wp=1255, jy=270, jc=390, pin_access=True, **sizes):
+B24 = dict(style="b24", pin_access=True)     # the B2.4 drawing: build(**B24)
+
+
+# the B2.5 drawing's options of `alternating` (the default of `build`)
+B25 = dict(ng=2, vfull=False, b_low=140, ng_pitch=375)
+
+
+def build(name="sky130_fd_sc_hs__nand2_2", *, cols=4, wn=680, wp=1255, jy=270, jc=390, pin_access=False,
+          style="b25", **sizes):
     """Two 0.68 um NMOS stacks and two 1.255 um PMOS fingers per input.
 
-    `sizes` are the other arguments of `alternating`. `pin_access=False` gives the cell of B1 to B2.3.
+    `sizes` are the other arguments of `alternating`. The default is the B2.5 cleanup drawing (`style="b25"` with
+    the options `B25`); `build(**B24)` is the B2.4 cell and `build(style="b24", pin_access=False)` the cell of B1
+    to B2.3.
     """
-    cell = alternating(name, width=WIDTH, cols=cols, wn=wn, wp=wp, jy=jy, jc=jc, **sizes)
+    if style == "b25":
+        sizes = {**B25, **sizes}
+    cell = alternating(name, width=WIDTH, cols=cols, wn=wn, wp=wp, jy=jy, jc=jc, style=style, **sizes)
     if not pin_access:
         return cell
-    if (cols, wn, wp, jy, jc, sizes) != (4, 680, 1255, 270, 390, {}):
+    if (cols, wn, wp, jy, jc, {k: v for k, v in sizes.items() if k != "vg2"}, style) != (4, 680, 1255, 270, 390, {}, "b24"):
         raise ValueError("the pin-access additions are placed for the released drawing")
     b = CellBuilder.from_cell(cell)
     for rects in PIN_ACCESS.values():

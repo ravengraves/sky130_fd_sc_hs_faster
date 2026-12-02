@@ -2,6 +2,40 @@
 
 Full notes, with every measured value: [docs/release_notes.md](docs/release_notes.md).
 
+## 2026.12.02-B2.5
+
+- **Seventeen cells re-drawn with simpler layouts:** inv_2, nand2_1, nand2_2, nand2_8, nand3_2, nand4_2, and2_2, and2_4,
+  xor2_2, xor2_4, mux2i_2, mux2i_4, mux4_2, dfxtp_2, dfxtp_4, nand2_12 and nand2_16 (of the hand-drawn cells only
+  inv_4 is unchanged). Same transistors, pins, pin layers and footprints: the CDL, `spice/netlists/` and the Verilog are
+  unchanged. Two contacts instead of three on p-row junctions between two gates; poly plates instead of thin bars;
+  plain li1 strips instead of landing pads that gave off-grid positions only; flush contact pads; inputs on the routing
+  grid (nand2_2, mux2i_2, mux2i_4, mux4_2); a second ground contact (nand2_2); plates and plain met1 legs in the
+  flip-flops. A re-draw was adopted if it was simpler and faster in context (inv_2, nand2_1, nand3_2, nand4_2, and2_2,
+  and2_4, xor2_2; dfxtp_4 by the user's decision), or, as a cleanup, at most 0.3 % slower at any corner with pin
+  landings and DRC margin kept (the other nine, and a second pass of and2_2, and2_4, xor2_2 and dfxtp_4).
+- **Speed against B2.4** (Spectre on Quantus field-solver extractions, 60 ps, 5 / 20 fF, largest delay over every arc,
+  per corner): nand3_2, nand4_2, and2_2, and2_4 and xor2_2 0.35 to 2.0 % faster; inv_2, nand2_1, xor2_4, nand2_12 and
+  nand2_16 0.03 to 0.18 % faster; dfxtp_4 0.07 to 0.32 % faster; nand2_2 0 to 0.67 % faster; mux2i_2 and mux4_2 within
+  0.02 %; the cleanups nand2_8 and mux2i_4 +0.02 to +0.05 %, dfxtp_2 +0.07 to +0.13 %.
+- **Liberty against B2.4:** delay means -1.3 to +0.08 % per corner; input capacitance -2.5 to +0.8 % (nand3_2,
+  nand4_2, and2_2, and2_4 and xor2_2 B -1.5 to -2.5 %; nand2_2 A / B +0.4 / +0.8 %). With fewer contacts the
+  largest table entry (slowest input, largest load) is up to +0.6 % at TT and +1.3 % at FF -40 C (and2_2, and2_4); at
+  5 and 20 fF these cells are faster. Flip-flop setup and hold: 22 of 4,000 entries change by more than 3 ps, all at a
+  clock or data slew of 0.75 ns or more (largest: hold -11.7 ps).
+- **and2_2 leakage corrected:** B2.3 measured its re-drawn and2_2 with Spectre's default gmin (1e-12 S) instead of the
+  1e-18 S of every other cell. B2.5 measures it like the others: -10 % at TT, 0.0176 -> 0.00038 nW at SS -40 C.
+- **Pin access:** every li1 signal pin still has at least 126 legal via positions (mux2i_2 Y). Landing pads that
+  gave off-grid positions only were removed in inv_2 (Y 707 -> 204) and and2_2 (X 1,584 -> 160); every pin keeps its
+  on-grid landings. Inputs moved onto the routing grid gained: nand2_2 A 644 -> 1,260, mux2i_2 / mux2i_4 S 294 ->
+  987 / 1,086, mux4_2 S0 1,476 -> 1,804.
+- **Checks:** Pegasus DRC 0 of 127 in a tapped row, LVS MATCH and antenna 0 for every re-drawn cell; LEF pins equal to
+  the GDS. Every generator in `python/` reproduces its released GDS, and the B2.4 options of the seventeen give the
+  B2.4 cells.
+- **Open Liberty** (`lib/open/`, library names `_solfeda_B25`): the 17 cells re-characterized by the same SolfEDA
+  method at the four corners; the other 259 groups are byte-identical to B2.4's files. Open B2.5 against open B2.4:
+  delay means -1.3 to +0.07 %, pin capacitance -1.6 to +1.0 %, the same pattern as `lib/`.
+- Every other cell is unchanged (`tests/check_release.py digest`).
+
 ## 2026.12.01-B2.4
 
 - **Seven cells re-drawn for router pin access:** and2_4, dfxtp_2, dfxtp_4, mux4_2, nand2_2, nand4_2 and xor2_4, the

@@ -1,7 +1,16 @@
-"""sky130_fd_sc_hs__inv_2 of sky130_faster B2.4: hand-drawn layout in place of SkyWater's.
+"""sky130_fd_sc_hs__inv_2 of sky130_faster B2.5: hand-drawn layout in place of SkyWater's, simplified in B2.5.
 
 Drawn from scratch by the generator below; same name, pins, logic function and footprint as SkyWater's
 cell (3 sites, 1.44 x 3.33 um), so it abuts every library cell.
+B2.5 (the default; `build(**B24)` rebuilds the B2.4 cell, checked against the release GDS):
+  * Y is one plain li1 strip, 170 nm wide, centred on the met2 track x = 720 and crossing six met1
+    tracks. B2.4's 330 x 480 nm landing pad between the rows is gone: it gave off-grid via positions only
+    and put li1 over the poly plate (A to Y coupling).
+  * Pin A is one li1 rectangle, 280 x 540 nm (B2.4: 330 x 480), that covers the met1 tracks y = 1295 and
+    1665 on the met2 track x = 240: two on-grid landings instead of one, with less li1 on the input.
+  * Transistors, contacts and poly are those of B2.4. Measured alternatives that lost (DESIGN_NOTES.md):
+    a lower or shorter poly plate (gate resistance), a wider Y strip (coupling to the gates), a wider NMOS
+    (the rise becomes the slowest arc in context at 20 fF), more drain contacts.
 
 Against SkyWater: 4 transistors (stock 4), total W 3.99 um (stock 3.72 um).
 
@@ -53,8 +62,9 @@ LENGTH = 150
 N_BOTTOM = 370                   # stock; lvtn at y = 190 then encloses the n gates by 180 nm
 P_FLOOR, P_TOP = 1840, 3095      # nwell edge + 180; row edge - 105 (half poly spacing) - 130 (endcap)
 PAD_Y = 1465                     # poly contact centre: its top stays 110 nm below psdm at y = 1660
-PLATE = (1300, 1765)             # poly joining the columns; the top is 75 nm below the p row
-A_PAD = (135, 1300, 465, 1780)   # li1 over the poly contact, the size of the stock pad
+# PLATE: poly joining the columns; the top is 75 nm below the p row
+B25_A_PAD = (155, 1210, 435, 1750)   # li1 of pin A: covers the met1 tracks y = 1295 and 1665 on the met2 track x = 240
+B25_PLATE = (1300, 1765)
 Y_PAD = (635, 1300, 965, 1780)   # li1 landing on the Y strip between the rows
 STOCK_Y_PINS = [(635, 470 + 370 * k, 805, 640 + 370 * k) for k in range(7)]
 
@@ -67,9 +77,24 @@ def spread(y0, y1, count, margin):
     return [int(round((low + (high - low) * i / (count - 1)) / 5)) * 5 for i in range(count)]
 
 
-def build(name="sky130_fd_sc_hs__inv_2", *, wn=740, wp=1255, p_drain=2, n_drain=1, supply_met1=0):
+B24 = dict(a_pad=(135, 1300, 465, 1780), plate=(1300, 1765), y_pad=True)   # the B2.4 drawing: build(**B24)
+
+
+def build(name="sky130_fd_sc_hs__inv_2", *, wn=740, wp=1255, p_drain=2, n_drain=1, supply_met1=0,
+          a_pad=B25_A_PAD, plate=B25_PLATE, y_pad=False, ystrip=170, tab=None):
+    """B2.5 by default; `build(**B24)` gives the B2.4 cell (checked against the release GDS).
+
+    a_pad   li1 rectangle of pin A over the poly contact
+    plate   (bottom, top) of the poly joining the two columns
+    y_pad   True adds B2.4's li1 landing pad on the Y strip between the rows
+    ystrip  width of the Y strip
+    tab     (bottom, top) of the poly tab under the contact; default 165 nm above and below PAD_Y
+    """
     if not 420 <= wn <= 820 or not 1000 <= wp <= P_TOP - P_FLOOR:
         raise ValueError("wn must be 420..820 nm and wp 1000..1255 nm")
+    A_PAD, PLATE = tuple(a_pad), tuple(plate)
+    tab = (PAD_Y - 165, PAD_Y + 165) if tab is None else tuple(tab)
+    half = ystrip // 2
     b = CellBuilder(name, width_nm=WIDTH, ports=("A", "VGND", "VNB", "VPB", "VPWR", "Y"))
     b.frame()
     xl, xr = EDGE + END, WIDTH - EDGE - END - LENGTH          # column left edges: 395 and 895
@@ -91,7 +116,7 @@ def build(name="sky130_fd_sc_hs__inv_2", *, wn=740, wp=1255, p_drain=2, n_drain=
     # A: plate between the columns, contact beside the left column, pad as large as the stock one
     xa = A_PAD[2] - 85
     b.rect("poly", xl, PLATE[0], xr + LENGTH, PLATE[1])
-    b.rect("poly", xa - 165, PAD_Y - 165, xl, PAD_Y + 165)
+    b.rect("poly", xa - 165, tab[0], xl, tab[1])
     b.cut("licon", xa, PAD_Y)
     b.rect("li1", *A_PAD)
     b.pin("A", "li1", (xa - 85, PAD_Y - 85, xa + 85, PAD_Y + 85))
@@ -116,9 +141,10 @@ def build(name="sky130_fd_sc_hs__inv_2", *, wn=740, wp=1255, p_drain=2, n_drain=
             b.rect("met1", x - 115, 0, x + 115, n_ys[-1] + 145)
     # Y: one 170 nm strip over the drain contacts, a landing pad and the stock pin squares it covers
     b.cuts("licon", [(xd, y) for y in n_drain_ys + p_drain_ys])
-    strip = (xd - 85, n_drain_ys[0] - 165, xd + 85, p_drain_ys[-1] + 165)
+    strip = (xd - half, n_drain_ys[0] - 165, xd + half, p_drain_ys[-1] + 165)
     b.rect("li1", *strip)
-    b.rect("li1", *Y_PAD)
+    if y_pad:
+        b.rect("li1", *Y_PAD)
     for pin in STOCK_Y_PINS:
         if strip[1] <= pin[1] and pin[3] <= strip[3]:
             b.pin("Y", "li1", pin)

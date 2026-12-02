@@ -1,17 +1,17 @@
 # Cell generators (SolfEDA)
 
-One Python script per custom cell of sky130_faster B2.4. Each script draws its cell with
+One Python script per custom cell of sky130_faster B2.5. Each script draws its cell with
 [SolfEDA](#install-solfeda)'s cell IR and writes the cell's GDS and CDL. The output is the release's cell:
 every script is checked to give the same geometry as `gds/cells/sky130_fd_sc_hs__<cell>.gds` and the same
 transistors as the cell's subcircuit in `cdl/sky130_fd_sc_hs.cdl`.
 
 | Cells | How they are drawn |
 |---|---|
-| inv_2, inv_4, nand2_1, nand2_2, nand3_2, nand4_2, and2_2, and2_4, xor2_2, xor2_4, dfxtp_2, dfxtp_4 | from scratch (hand-drawn generators); and2_2 is re-drawn for pin access in B2.3, and2_4, nand2_2, nand4_2, xor2_4, dfxtp_2 and dfxtp_4 in B2.4 (`pin_access=True`, the default; `pin_access=False` gives the B2.3 cell) |
-| nand2_8 | from scratch, on 15 sites instead of 17 |
-| nand2_12, nand2_16 | from scratch; new cells with no SkyWater counterpart |
+| inv_2, inv_4, nand2_1, nand2_2, nand3_2, nand4_2, and2_2, and2_4, xor2_2, xor2_4, dfxtp_2, dfxtp_4 | from scratch (hand-drawn generators); and2_2 is re-drawn for pin access in B2.3, and2_4, nand2_2, nand4_2, xor2_4, dfxtp_2 and dfxtp_4 in B2.4 (`pin_access=True`, the default; `pin_access=False` gives the B2.3 cell); all except inv_4 re-drawn with simpler layouts in B2.5 (the default; `build(**B24)` gives the B2.4 cell) |
+| nand2_8 | from scratch, on 15 sites instead of 17; flush contact pads in B2.5 (`build(**{**RELEASED, **B24})` gives the B2.4 cell) |
+| nand2_12, nand2_16 | from scratch; new cells with no SkyWater counterpart; flush contact pads in B2.5 (`build(**{**RELEASED, **B24})` gives the B2.4 cell) |
 | xor2_1, xnor2_1, xnor2_2, mux2_1, mux2_2, mux2i_1, a21oi_1/2, a22oi_1/2, a222oi_1/2, o21ai_1/2, o22ai_1/2 | SkyWater's layout from SolfEDA's bundled copy of the stock cells (`CellIR.from_library`), with transistor widths changed |
-| mux2i_2, mux2i_4, mux4_2 | from scratch; transmission-gate multiplexers with gate-only inputs; mux4_2 re-drawn for pin access in B2.4 |
+| mux2i_2, mux2i_4, mux4_2 | from scratch; transmission-gate multiplexers with gate-only inputs; mux4_2 re-drawn for pin access in B2.4; S (mux2i) and A0, A2, S0 (mux4_2) put on the routing grid in B2.5 (`build(**B24)` gives the B2.4 cell) |
 
 Each script's docstring says what the cell is, what changed against SkyWater's cell, and lists its devices
 with their sizes. `build(name=..., **options)` returns the SolfEDA `CellIR`; `RELEASED` holds the options
@@ -85,7 +85,8 @@ top-cell name. `tests/check_generators.py` also compares the generated CDL with 
 in the same order and the same transistors (nets, model, W and L).
 
 Result with SolfEDA `9c13cc4`: all 34 cells equal in GDS geometry and in CDL, and all 34 GDS files are also
-byte-identical to the release's (the seven cells re-drawn in B2.4 were written by these scripts). SolfEDA's own
+byte-identical to the release's (the seven cells re-drawn in B2.4 and the seventeen re-drawn in B2.5 were written
+by these scripts; for each of the seventeen, its B2.4 options give the B2.4 cell, geometrically equal). SolfEDA's own
 check reports every cell clean (DRC and LVS). Its pin-access report flags no pin: since B2.4 every signal pin on
 li1 has at least 126 via landing sites (mux2i_2 Y); B2.3 had six pins under SolfEDA's advisory floor of 32
 (and2_4 A, the flip-flops' CLK and D, mux4_2 S0, nand4_2 D).

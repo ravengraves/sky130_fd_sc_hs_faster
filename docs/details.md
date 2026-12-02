@@ -1,7 +1,7 @@
-# sky130_faster B2.4: details
+# sky130_faster B2.5: details
 
 Background to the [README](../README.md): the maf32 results in full, how the 34 cells were made and characterized,
-the pin-access re-draws (and2_2 in B2.3, seven more cells in B2.4) and the known limits. Release history: [CHANGELOG.md](../CHANGELOG.md) and
+the pin-access re-draws (and2_2 in B2.3, seven more cells in B2.4), the B2.5 re-draws and the known limits. Release history: [CHANGELOG.md](../CHANGELOG.md) and
 [release_notes.md](release_notes.md).
 
 ## maf32 results in full
@@ -271,6 +271,21 @@ largest delay -3.3 % at TT) and gain at most +2.6 % input capacitance (and2_4 A)
 In OpenROAD's maf32 test the routing violations at these cells, which lasted 15 iterations of detailed routing with the
 B2.3 cells, are gone by iteration 5. The maf32 trials above use the B2.4 cells. Details:
 [release_notes.md](release_notes.md#sky130_faster-20261201-b24-seven-cells-re-drawn-for-router-pin-access-nand4_2-faster-than-stock-at-every-arc).
+
+## Seventeen cells re-drawn with simpler layouts (B2.5)
+
+B2.5 re-draws seventeen of the eighteen hand-drawn cells (all but inv_4) with simpler layouts: fewer polygons, vertices
+and bends of poly and li1, no longer wiring, no new layer, the same transistors, pins and footprints. The common moves:
+two contacts instead of three on a p-row junction between two gates (each contact also adds capacitance towards the
+gates beside it, which costs more than its resistance gives), poly plates instead of thin bars between gate columns,
+plain li1 strips instead of landing pads that gave off-grid via positions only, flush contact pads, inputs on the
+routing grid, and in the flip-flops plates on the Q driver and slave gates with plain met1 legs. A re-draw was adopted
+if it was simpler and faster in context at five corners (a real driver, the wire, the cell, maf32's median and
+90th-percentile loads; SolfEDA extraction and ngspice), or, as a cleanup, at most 0.3 % slower with pin landings and
+DRC margin kept. In Spectre on Quantus extractions the seventeen cells are 0 to 2.0 % faster than B2.4 at 60 ps and 5 /
+20 fF (nand3_2, nand4_2, and2_2, and2_4 and xor2_2 0.35 to 2.0 %), except the cleanups nand2_8, mux2i_4 (+0.02 to
++0.05 %) and dfxtp_2 (+0.07 to +0.13 %). Their input capacitance is -2.5 to +0.8 %. Details:
+[release_notes.md](release_notes.md#sky130_faster-20261202-b25-seventeen-cells-re-drawn-with-simpler-layouts).
 
 ## Known limits
 

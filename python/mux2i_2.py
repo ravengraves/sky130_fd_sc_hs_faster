@@ -1,4 +1,12 @@
-"""sky130_fd_sc_hs__mux2i_2 of sky130_faster B2.4: a transmission-gate multiplexer with gate-only inputs.
+"""sky130_fd_sc_hs__mux2i_2 of sky130_faster B2.5: a transmission-gate multiplexer with gate-only inputs, S pin on the routing grid in B2.5.
+
+B2.5 cleanup (the default; `build(**B24)` rebuilds the B2.4 cell, checked against the release GDS):
+  * The li1 pad of pin S runs on to the left, between the two rail strips, so that the met2 track x = 240 lies
+    inside it: S has one on-grid via landing (B2.4: none, no met2 track at all) and about 990 via positions
+    (294). Delay in context +0.04 % at most.
+  * Everything else is B2.4's. The S poly bar under the n row cannot be made taller (poly.2 to the other
+    columns' endcaps). Plain met1 bars (`m1_plain`: contact pads along the bars, 36 vertices fewer) were not
+    taken: every contact on a bar would then have the 30 nm side enclosure across the bar instead of 60 nm.
 
 A different circuit from SkyWater's: input inverters and a transmission-gate pair, so every input
 drives transistor gates only; 2 transmission-gate fingers (`_mux2i.py`). Same name, pins, logic
@@ -33,9 +41,13 @@ Generate it:  python python/mux2i_2.py --out DIR [--compare RELEASE_DIR] [--chec
 from _mux2i import mux2i
 
 
+B25 = dict(s_track=True)     # B2.5 cleanup: the S pin reaches the met2 track x = 240
+B24 = dict(s_bar=None, bridge_h=85, s_track=False, m1_plain=False)     # the B2.4 drawing: build(**B24)
+
+
 def build(name="sky130_fd_sc_hs__mux2i_2", *, m=2, **options):
     """`options` are the other arguments of `_mux2i.mux2i` (mi, ms, width, ox and the SIZES widths)."""
-    return mux2i(name, m=m, **options)
+    return mux2i(name, m=m, **{**B25, **options})
 
 
 RELEASED = {}  # the options that give the cell in the release

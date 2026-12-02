@@ -9,7 +9,7 @@
  },
  "cells": {
   "sky130_fd_sc_hs__a2111o_1": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A1': 0, 'A2': 0, 'B1': 1, 'C1': 0, 'D1': 1}: gmin 1e-18 gave -1.36e-07 W, gmin 1e-15 value 3.14e-13 W used",
    "leakage: state {'A1': 1, 'A2': 0, 'B1': 1, 'C1': 0, 'D1': 1}: gmin 1e-18 gave -1.37e-07 W, gmin 1e-15 value 3.14e-13 W used",
    "leakage: state {'A1': 1, 'A2': 1, 'B1': 1, 'C1': 0, 'D1': 0}: gmin 1e-18 gave -1.27e-07 W, gmin 1e-15 value 0 W used",
@@ -21,7 +21,7 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__a2111o_2": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A1': 0, 'A2': 0, 'B1': 1, 'C1': 0, 'D1': 1}: gmin 1e-18 gave -1.44e-07 W, gmin 1e-15 value 2.73e-13 W used",
    "leakage: state {'A1': 0, 'A2': 1, 'B1': 1, 'C1': 0, 'D1': 1}: gmin 1e-18 gave -1.2e-07 W, gmin 1e-15 value 2.73e-13 W used",
    "leakage: state {'A1': 1, 'A2': 0, 'B1': 1, 'C1': 0, 'D1': 1}: gmin 1e-18 gave -1.31e-07 W, gmin 1e-15 value 2.73e-13 W used",
@@ -35,7 +35,7 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__a2111o_4": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A1': 0, 'A2': 0, 'B1': 0, 'C1': 1, 'D1': 1}: gmin 1e-18 gave 2.46e-07 W, default gmin 1e-12 value 1.61e-11 W used",
    "leakage: state {'A1': 0, 'A2': 0, 'B1': 1, 'C1': 0, 'D1': 1}: gmin 1e-18 gave -2.52e-07 W, default gmin 1e-12 value 1.61e-11 W used",
    "leakage: state {'A1': 0, 'A2': 0, 'B1': 1, 'C1': 1, 'D1': 0}: gmin 1e-18 gave 2.47e-07 W, gmin 1e-15 value 4.45e-14 W used",
@@ -56,7 +56,7 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__a2111oi_1": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A1': 0, 'A2': 0, 'B1': 1, 'C1': 0, 'D1': 1}: gmin 1e-18 gave -6.62e-08 W, gmin 1e-15 value 2.92e-13 W used",
    "leakage: state {'A1': 1, 'A2': 0, 'B1': 1, 'C1': 0, 'D1': 1}: gmin 1e-18 gave -4.56e-08 W, gmin 1e-15 value 2.88e-13 W used",
    "leakage: state {'A1': 1, 'A2': 1, 'B1': 0, 'C1': 0, 'D1': 1}: gmin 1e-18 gave 5.99e-08 W, gmin 1e-15 value 2.88e-13 W used",
@@ -67,7 +67,7 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__a2111oi_2": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A1': 0, 'A2': 0, 'B1': 0, 'C1': 1, 'D1': 1}: gmin 1e-18 gave -1.37e-07 W, default gmin 1e-12 value 5.65e-12 W used",
    "leakage: state {'A1': 0, 'A2': 0, 'B1': 1, 'C1': 0, 'D1': 1}: gmin 1e-18 gave -1.5e-07 W, gmin 1e-15 value 5.34e-13 W used",
    "leakage: state {'A1': 0, 'A2': 0, 'B1': 1, 'C1': 1, 'D1': 0}: gmin 1e-18 gave -1.44e-07 W, gmin 1e-15 value 1.3e-14 W used",
@@ -90,7 +90,7 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__a2111oi_4": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A1': 0, 'A2': 0, 'B1': 1, 'C1': 0, 'D1': 1}: gmin 1e-18 gave -2.45e-07 W, gmin 1e-15 value 1.12e-12 W used",
    "leakage: state {'A1': 0, 'A2': 0, 'B1': 1, 'C1': 1, 'D1': 0}: gmin 1e-18 gave -2.35e-07 W, default gmin 1e-12 value 2.3e-11 W used",
    "leakage: state {'A1': 0, 'A2': 0, 'B1': 1, 'C1': 1, 'D1': 1}: gmin 1e-18 gave -2.27e-07 W, gmin 1e-15 value 1.12e-12 W used",
@@ -112,7 +112,7 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__a211o_1": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A1': 1, 'A2': 1, 'B1': 0, 'C1': 1}: gmin 1e-18 gave 9.53e-08 W, gmin 1e-15 value 3.46e-13 W used",
    "leakage: state {'A1': 1, 'A2': 1, 'B1': 1, 'C1': 0}: gmin 1e-18 gave -9.77e-08 W, default gmin 1e-12 value 8.37e-12 W used",
    "leakage: state {'A1': 1, 'A2': 1, 'B1': 1, 'C1': 1}: gmin 1e-18 gave 1.01e-07 W, default gmin 1e-12 value 5.47e-12 W used",
@@ -120,7 +120,7 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__a211o_2": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A1': 1, 'A2': 1, 'B1': 0, 'C1': 1}: gmin 1e-18 gave -9.56e-08 W, gmin 1e-15 value 3.46e-13 W used",
    "leakage: state {'A1': 1, 'A2': 1, 'B1': 1, 'C1': 0}: gmin 1e-18 gave -9.96e-08 W, gmin 1e-15 value 1.49e-14 W used",
    "leakage: state {'A1': 1, 'A2': 1, 'B1': 1, 'C1': 1}: gmin 1e-18 gave 9.2e-08 W, gmin 1e-15 value 3.46e-13 W used",
@@ -128,7 +128,7 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__a211o_4": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A1': 0, 'A2': 0, 'B1': 1, 'C1': 1}: gmin 1e-18 gave -2.05e-07 W, gmin 1e-15 value 6.63e-13 W used",
    "leakage: state {'A1': 0, 'A2': 1, 'B1': 1, 'C1': 1}: gmin 1e-18 gave -2.07e-07 W, gmin 1e-15 value 6.61e-13 W used",
    "leakage: state {'A1': 1, 'A2': 0, 'B1': 1, 'C1': 1}: gmin 1e-18 gave -2.08e-07 W, gmin 1e-15 value 6.61e-13 W used",
@@ -140,13 +140,13 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__a211oi_1": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A1': 1, 'A2': 1, 'B1': 0, 'C1': 1}: gmin 1e-18 gave -5.07e-08 W, gmin 1e-15 value 2.69e-13 W used",
    "Y max_capacitance 0.0189 -> 0.01537 (x 0.8130)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__a211oi_2": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A1': 1, 'A2': 1, 'B1': 0, 'C1': 1}: gmin 1e-18 gave 1.21e-07 W, gmin 1e-15 value 5.47e-13 W used",
    "leakage: state {'A1': 1, 'A2': 1, 'B1': 1, 'C1': 0}: gmin 1e-18 gave -1.22e-07 W, default gmin 1e-12 value 1.15e-11 W used",
    "leakage: state {'A1': 1, 'A2': 1, 'B1': 1, 'C1': 1}: gmin 1e-18 gave -1.18e-07 W, gmin 1e-15 value 5.47e-13 W used",
@@ -154,91 +154,91 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__a211oi_4": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A1': 1, 'A2': 1, 'B1': 0, 'C1': 1}: gmin 1e-18 gave 1.91e-07 W, gmin 1e-15 value 1.06e-12 W used",
    "leakage: terminal currents balance only to 1.14e-02 (relative)",
    "Y max_capacitance 0.05955 -> 0.05496 (x 0.9228)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__a21bo_1": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A1': 1, 'A2': 1, 'B1_N': 0}: gmin 1e-18 gave 8.73e-08 W, gmin 1e-15 value 3.65e-13 W used",
    "leakage: terminal currents balance only to 1.55e-02 (relative)",
    "X max_capacitance 0.07396 -> 0.05904 (x 0.7983)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__a21bo_2": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A1': 1, 'A2': 1, 'B1_N': 0}: gmin 1e-18 gave 7.25e-08 W, gmin 1e-15 value 3.21e-13 W used",
    "leakage: terminal currents balance only to 1.55e-02 (relative)",
    "X max_capacitance 0.13079 -> 0.11466 (x 0.8767)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__a21bo_4": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A1': 1, 'A2': 1, 'B1_N': 0}: gmin 1e-18 gave -1.84e-07 W, gmin 1e-15 value 7.08e-13 W used",
    "X max_capacitance 0.22725 -> 0.21698 (x 0.9548)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__a21boi_1": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A1': 1, 'A2': 1, 'B1_N': 0}: gmin 1e-18 gave -7.46e-08 W, gmin 1e-15 value 2.76e-13 W used",
    "Y max_capacitance 0.03204 -> 0.02665 (x 0.8319)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__a21boi_2": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A1': 1, 'A2': 1, 'B1_N': 0}: gmin 1e-18 gave 1.44e-07 W, gmin 1e-15 value 5.46e-13 W used",
    "Y max_capacitance 0.05707 -> 0.05212 (x 0.9132)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__a21boi_4": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A1': 1, 'A2': 1, 'B1_N': 0}: gmin 1e-18 gave 2.08e-07 W, gmin 1e-15 value 1.11e-12 W used",
    "leakage: terminal currents balance only to 2.16e-02 (relative)",
    "Y max_capacitance 0.0982 -> 0.09861 (x 1.0042)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__a21o_1": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A1': 1, 'A2': 1, 'B1': 1}: gmin 1e-18 gave 9.55e-08 W, gmin 1e-15 value 3.44e-13 W used",
    "X max_capacitance 0.08983 -> 0.064 (x 0.7125)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__a21o_2": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A1': 1, 'A2': 1, 'B1': 1}: gmin 1e-18 gave 1.18e-07 W, gmin 1e-15 value 3.47e-13 W used",
    "X max_capacitance 0.15596 -> 0.1273 (x 0.8163)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__a21o_4": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A1': 1, 'A2': 1, 'B1': 1}: gmin 1e-18 gave 1.83e-07 W, gmin 1e-15 value 7.17e-13 W used",
    "leakage: terminal currents balance only to 1.81e-02 (relative)",
    "X max_capacitance 0.26565 -> 0.23918 (x 0.9004)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__a21oi_1": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A1': 1, 'A2': 1, 'B1': 1}: gmin 1e-18 gave -3.48e-08 W, default gmin 1e-12 value 2.76e-12 W used",
    "Y max_capacitance 0.03514 -> 0.02951 (x 0.8398)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__a21oi_2": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: terminal currents balance only to 1.99e-02 (relative)",
    "Y max_capacitance 0.05691 -> 0.05405 (x 0.9498)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__a21oi_4": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A1': 1, 'A2': 1, 'B1': 1}: gmin 1e-18 gave 1.39e-07 W, gmin 1e-15 value 1.1e-12 W used",
    "leakage: terminal currents balance only to 2.17e-02 (relative)",
    "Y max_capacitance 0.09584 -> 0.09632 (x 1.0050)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__a221o_1": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A1': 0, 'A2': 0, 'B1': 1, 'B2': 1, 'C1': 1}: gmin 1e-18 gave 1.11e-07 W, gmin 1e-15 value 3.57e-13 W used",
    "leakage: state {'A1': 0, 'A2': 1, 'B1': 1, 'B2': 1, 'C1': 1}: gmin 1e-18 gave -9.58e-08 W, gmin 1e-15 value 3.54e-13 W used",
    "leakage: state {'A1': 1, 'A2': 0, 'B1': 1, 'B2': 1, 'C1': 1}: gmin 1e-18 gave 9.34e-08 W, gmin 1e-15 value 3.57e-13 W used",
@@ -252,7 +252,7 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__a221o_2": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A1': 0, 'A2': 0, 'B1': 1, 'B2': 1, 'C1': 1}: gmin 1e-18 gave -1.14e-07 W, gmin 1e-15 value 3.51e-13 W used",
    "leakage: state {'A1': 0, 'A2': 1, 'B1': 1, 'B2': 0, 'C1': 1}: gmin 1e-18 gave -1.12e-07 W, gmin 1e-15 value 3.54e-13 W used",
    "leakage: state {'A1': 0, 'A2': 1, 'B1': 1, 'B2': 1, 'C1': 1}: gmin 1e-18 gave -1.07e-07 W, gmin 1e-15 value 3.54e-13 W used",
@@ -266,7 +266,7 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__a221o_4": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A1': 0, 'A2': 0, 'B1': 0, 'B2': 0, 'C1': 0}: gmin 1e-18 gave -1.95e-07 W, gmin 1e-15 value 1.06e-12 W used",
    "leakage: state {'A1': 0, 'A2': 0, 'B1': 1, 'B2': 1, 'C1': 1}: gmin 1e-18 gave -1.78e-07 W, gmin 1e-15 value 6.63e-13 W used",
    "leakage: state {'A1': 0, 'A2': 1, 'B1': 1, 'B2': 1, 'C1': 1}: gmin 1e-18 gave -1.89e-07 W, default gmin 1e-12 value 1.6e-11 W used",
@@ -281,7 +281,7 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__a221oi_1": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A1': 0, 'A2': 0, 'B1': 1, 'B2': 1, 'C1': 1}: gmin 1e-18 gave 6.98e-08 W, gmin 1e-15 value 2.66e-13 W used",
    "leakage: state {'A1': 0, 'A2': 1, 'B1': 1, 'B2': 1, 'C1': 1}: gmin 1e-18 gave -6.44e-08 W, gmin 1e-15 value 2.66e-13 W used",
    "leakage: state {'A1': 1, 'A2': 0, 'B1': 1, 'B2': 1, 'C1': 1}: gmin 1e-18 gave 4.79e-08 W, gmin 1e-15 value 2.76e-13 W used",
@@ -294,7 +294,7 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__a221oi_2": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A1': 0, 'A2': 0, 'B1': 1, 'B2': 1, 'C1': 1}: gmin 1e-18 gave 1.4e-07 W, gmin 1e-15 value 5.47e-13 W used",
    "leakage: state {'A1': 0, 'A2': 1, 'B1': 1, 'B2': 1, 'C1': 1}: gmin 1e-18 gave 1.45e-07 W, default gmin 1e-12 value 5.66e-12 W used",
    "leakage: state {'A1': 1, 'A2': 0, 'B1': 1, 'B2': 0, 'C1': 0}: gmin 1e-18 gave 1.15e-07 W, gmin 1e-15 value 4.35e-14 W used",
@@ -308,7 +308,7 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__a221oi_4": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A1': 0, 'A2': 0, 'B1': 1, 'B2': 1, 'C1': 1}: gmin 1e-18 gave 2.14e-07 W, default gmin 1e-12 value 1.13e-11 W used",
    "leakage: state {'A1': 0, 'A2': 1, 'B1': 1, 'B2': 1, 'C1': 1}: gmin 1e-18 gave 2.12e-07 W, gmin 1e-15 value 1.04e-12 W used",
    "leakage: state {'A1': 1, 'A2': 0, 'B1': 1, 'B2': 1, 'C1': 1}: gmin 1e-18 gave 2.02e-07 W, default gmin 1e-12 value 1.13e-11 W used",
@@ -322,7 +322,7 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__a222o_1": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A1': 0, 'A2': 0, 'B1': 1, 'B2': 1, 'C1': 1, 'C2': 1}: gmin 1e-18 gave -1.06e-07 W, gmin 1e-15 value 6.62e-13 W used",
    "leakage: state {'A1': 0, 'A2': 1, 'B1': 1, 'B2': 1, 'C1': 1, 'C2': 1}: gmin 1e-18 gave -1.01e-07 W, gmin 1e-15 value 6.65e-13 W used",
    "leakage: state {'A1': 1, 'A2': 0, 'B1': 1, 'B2': 1, 'C1': 1, 'C2': 1}: gmin 1e-18 gave -1.02e-07 W, gmin 1e-15 value 6.67e-13 W used",
@@ -338,7 +338,7 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__a222o_2": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A1': 0, 'A2': 0, 'B1': 1, 'B2': 1, 'C1': 1, 'C2': 1}: gmin 1e-18 gave -1.01e-07 W, gmin 1e-15 value 6.87e-13 W used",
    "leakage: state {'A1': 0, 'A2': 1, 'B1': 1, 'B2': 1, 'C1': 1, 'C2': 1}: gmin 1e-18 gave -8.47e-08 W, gmin 1e-15 value 6.9e-13 W used",
    "leakage: state {'A1': 1, 'A2': 0, 'B1': 1, 'B2': 1, 'C1': 1, 'C2': 1}: gmin 1e-18 gave -9.14e-08 W, gmin 1e-15 value 6.9e-13 W used",
@@ -353,7 +353,7 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__a222oi_1": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A1': 0, 'A2': 0, 'B1': 1, 'B2': 1, 'C1': 1, 'C2': 1}: gmin 1e-18 gave 6.47e-08 W, gmin 1e-15 value 5.11e-13 W used",
    "leakage: state {'A1': 0, 'A2': 1, 'B1': 1, 'B2': 1, 'C1': 1, 'C2': 1}: gmin 1e-18 gave 6.15e-08 W, gmin 1e-15 value 5.11e-13 W used",
    "leakage: state {'A1': 1, 'A2': 0, 'B1': 1, 'B2': 1, 'C1': 1, 'C2': 1}: gmin 1e-18 gave -3.92e-08 W, gmin 1e-15 value 5.14e-13 W used",
@@ -365,7 +365,7 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__a222oi_2": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A1': 0, 'A2': 0, 'B1': 1, 'B2': 0, 'C1': 1, 'C2': 0}: gmin 1e-18 gave -1.36e-07 W, gmin 1e-15 value 7.22e-15 W used",
    "leakage: state {'A1': 0, 'A2': 0, 'B1': 1, 'B2': 1, 'C1': 1, 'C2': 1}: gmin 1e-18 gave 1.3e-07 W, gmin 1e-15 value 1.02e-12 W used",
    "leakage: state {'A1': 0, 'A2': 1, 'B1': 0, 'B2': 0, 'C1': 0, 'C2': 0}: gmin 1e-18 gave 1.55e-07 W, gmin 1e-15 value 0 W used",
@@ -389,20 +389,20 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__a22o_1": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A1': 1, 'A2': 1, 'B1': 1, 'B2': 1}: gmin 1e-18 gave 6.65e-08 W, gmin 1e-15 value 6.87e-13 W used",
    "X max_capacitance 0.07351 -> 0.06265 (x 0.8522)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__a22o_2": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A1': 1, 'A2': 1, 'B1': 1, 'B2': 1}: gmin 1e-18 gave -9.45e-08 W, gmin 1e-15 value 6.97e-13 W used",
    "leakage: terminal currents balance only to 1.07e-02 (relative)",
    "X max_capacitance 0.13061 -> 0.12289 (x 0.9409)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__a22o_4": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A1': 1, 'A2': 0, 'B1': 1, 'B2': 0}: gmin 1e-18 gave 2.57e-07 W, gmin 1e-15 value 1.09e-12 W used",
    "leakage: state {'A1': 1, 'A2': 1, 'B1': 1, 'B2': 1}: gmin 1e-18 gave -2.24e-07 W, gmin 1e-15 value 1.35e-12 W used",
    "leakage: terminal currents balance only to 1.11e-02 (relative)",
@@ -410,60 +410,60 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__a22oi_1": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A1': 1, 'A2': 1, 'B1': 1, 'B2': 1}: gmin 1e-18 gave 2.93e-08 W, gmin 1e-15 value 3.78e-13 W used",
    "leakage: terminal currents balance only to 1.08e-02 (relative)",
    "Y max_capacitance 0.03245 -> 0.02717 (x 0.8372)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__a22oi_2": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A1': 1, 'A2': 1, 'B1': 1, 'B2': 1}: gmin 1e-18 gave 9.3e-08 W, default gmin 1e-12 value 1.1e-11 W used",
    "leakage: terminal currents balance only to 1.75e-02 (relative)",
    "Y max_capacitance 0.04849 -> 0.04709 (x 0.9710)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__a22oi_4": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A1': 1, 'A2': 1, 'B1': 1, 'B2': 1}: gmin 1e-18 gave 1.81e-07 W, default gmin 1e-12 value 2.26e-11 W used",
    "leakage: terminal currents balance only to 3.48e-02 (relative)",
    "Y max_capacitance 0.08853 -> 0.08372 (x 0.9456)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__a2bb2o_1": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A1_N': 0, 'A2_N': 0, 'B1': 1, 'B2': 1}: gmin 1e-18 gave 1.11e-07 W, gmin 1e-15 value 3.56e-13 W used",
    "X max_capacitance 0.07586 -> 0.06262 (x 0.8255)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__a2bb2o_2": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A1_N': 0, 'A2_N': 0, 'B1': 1, 'B2': 1}: gmin 1e-18 gave -9.53e-08 W, gmin 1e-15 value 3.39e-13 W used",
    "X max_capacitance 0.12722 -> 0.11465 (x 0.9012)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__a2bb2o_4": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A1_N': 0, 'A2_N': 0, 'B1': 1, 'B2': 1}: gmin 1e-18 gave -2.02e-07 W, gmin 1e-15 value 6.75e-13 W used",
    "leakage: terminal currents balance only to 2.75e-02 (relative)",
    "X max_capacitance 0.24614 -> 0.2384 (x 0.9686)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__a2bb2oi_1": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A1_N': 0, 'A2_N': 0, 'B1': 1, 'B2': 1}: gmin 1e-18 gave 9.44e-08 W, gmin 1e-15 value 2.78e-13 W used",
    "Y max_capacitance 0.03128 -> 0.02513 (x 0.8033)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__a2bb2oi_2": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A1_N': 0, 'A2_N': 0, 'B1': 1, 'B2': 1}: gmin 1e-18 gave -1.46e-07 W, gmin 1e-15 value 5.35e-13 W used",
    "leakage: terminal currents balance only to 1.59e-02 (relative)",
    "Y max_capacitance 0.05715 -> 0.05098 (x 0.8920)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__a2bb2oi_4": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A1_N': 0, 'A2_N': 0, 'B1': 1, 'B2': 1}: gmin 1e-18 gave -2.05e-07 W, gmin 1e-15 value 1.11e-12 W used",
    "leakage: state {'A1_N': 1, 'A2_N': 1, 'B1': 0, 'B2': 0}: gmin 1e-18 gave -2.05e-07 W, gmin 1e-15 value 7.33e-13 W used",
    "leakage: state {'A1_N': 1, 'A2_N': 1, 'B1': 0, 'B2': 1}: gmin 1e-18 gave -2.03e-07 W, gmin 1e-15 value 7.52e-13 W used",
@@ -474,7 +474,7 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__a311o_1": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A1': 1, 'A2': 1, 'A3': 1, 'B1': 0, 'C1': 1}: gmin 1e-18 gave 9.02e-08 W, gmin 1e-15 value 3.23e-13 W used",
    "leakage: state {'A1': 1, 'A2': 1, 'A3': 1, 'B1': 1, 'C1': 0}: gmin 1e-18 gave -9.25e-08 W, gmin 1e-15 value 6.39e-15 W used",
    "leakage: state {'A1': 1, 'A2': 1, 'A3': 1, 'B1': 1, 'C1': 1}: gmin 1e-18 gave 9.66e-08 W, gmin 1e-15 value 3.26e-13 W used",
@@ -483,14 +483,14 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__a311o_2": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A1': 1, 'A2': 1, 'A3': 1, 'B1': 0, 'C1': 1}: gmin 1e-18 gave -4.71e-08 W, default gmin 1e-12 value 8.02e-12 W used",
    "leakage: state {'A1': 1, 'A2': 1, 'A3': 1, 'B1': 1, 'C1': 1}: gmin 1e-18 gave 4.29e-08 W, default gmin 1e-12 value 8.02e-12 W used",
    "X max_capacitance 0.12362 -> 0.11416 (x 0.9235)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__a311o_4": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A1': 0, 'A2': 0, 'A3': 0, 'B1': 1, 'C1': 1}: gmin 1e-18 gave -1.99e-07 W, gmin 1e-15 value 6.94e-13 W used",
    "leakage: state {'A1': 0, 'A2': 0, 'A3': 1, 'B1': 1, 'C1': 1}: gmin 1e-18 gave -2.05e-07 W, gmin 1e-15 value 6.96e-13 W used",
    "leakage: state {'A1': 0, 'A2': 1, 'A3': 0, 'B1': 1, 'C1': 1}: gmin 1e-18 gave -1.98e-07 W, gmin 1e-15 value 6.98e-13 W used",
@@ -506,7 +506,7 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__a311oi_1": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A1': 1, 'A2': 1, 'A3': 1, 'B1': 0, 'C1': 1}: gmin 1e-18 gave 3.4e-08 W, gmin 1e-15 value 2.59e-13 W used",
    "leakage: state {'A1': 1, 'A2': 1, 'A3': 1, 'B1': 1, 'C1': 0}: gmin 1e-18 gave -3.43e-08 W, default gmin 1e-12 value 5.73e-12 W used",
    "leakage: state {'A1': 1, 'A2': 1, 'A3': 1, 'B1': 1, 'C1': 1}: gmin 1e-18 gave -2.83e-08 W, gmin 1e-15 value 2.59e-13 W used",
@@ -515,7 +515,7 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__a311oi_2": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A1': 1, 'A2': 1, 'A3': 0, 'B1': 0, 'C1': 0}: gmin 1e-18 gave -1.74e-07 W, gmin 1e-15 value 6.2e-15 W used",
    "leakage: state {'A1': 1, 'A2': 1, 'A3': 0, 'B1': 1, 'C1': 1}: gmin 1e-18 gave 1.42e-07 W, gmin 1e-15 value 5.16e-13 W used",
    "leakage: state {'A1': 1, 'A2': 1, 'A3': 1, 'B1': 0, 'C1': 1}: gmin 1e-18 gave -1.71e-07 W, gmin 1e-15 value 5.19e-13 W used",
@@ -526,7 +526,7 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__a311oi_4": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A1': 0, 'A2': 0, 'A3': 0, 'B1': 1, 'C1': 1}: gmin 1e-18 gave -2.29e-07 W, gmin 1e-15 value 1.09e-12 W used",
    "leakage: state {'A1': 0, 'A2': 0, 'A3': 1, 'B1': 1, 'C1': 1}: gmin 1e-18 gave 2.3e-07 W, gmin 1e-15 value 1.09e-12 W used",
    "leakage: state {'A1': 0, 'A2': 1, 'A3': 0, 'B1': 1, 'C1': 1}: gmin 1e-18 gave 2.29e-07 W, default gmin 1e-12 value 1.13e-11 W used",
@@ -541,38 +541,38 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__a31o_1": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A1': 1, 'A2': 1, 'A3': 1, 'B1': 1}: gmin 1e-18 gave 5.95e-08 W, default gmin 1e-12 value 5.47e-12 W used",
    "X max_capacitance 0.07513 -> 0.06387 (x 0.8501)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__a31o_2": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A1': 1, 'A2': 1, 'A3': 1, 'B1': 1}: gmin 1e-18 gave 8.68e-08 W, default gmin 1e-12 value 8.04e-12 W used",
    "X max_capacitance 0.13541 -> 0.12666 (x 0.9354)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__a31o_4": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A1': 1, 'A2': 1, 'A3': 1, 'B1': 1}: gmin 1e-18 gave 2.06e-07 W, gmin 1e-15 value 6.76e-13 W used",
    "leakage: terminal currents balance only to 1.18e-02 (relative)",
    "X max_capacitance 0.26222 -> 0.2453 (x 0.9355)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__a31oi_1": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A1': 1, 'A2': 1, 'A3': 1, 'B1': 1}: gmin 1e-18 gave -4.67e-08 W, gmin 1e-15 value 2.77e-13 W used",
    "Y max_capacitance 0.02962 -> 0.02598 (x 0.8771)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__a31oi_2": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: terminal currents balance only to 1.24e-02 (relative)",
    "Y max_capacitance 0.04985 -> 0.05187 (x 1.0406)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__a31oi_4": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A1': 1, 'A2': 0, 'A3': 0, 'B1': 0}: gmin 1e-18 gave -2.18e-07 W, gmin 1e-15 value 6.51e-15 W used",
    "leakage: state {'A1': 1, 'A2': 1, 'A3': 0, 'B1': 0}: gmin 1e-18 gave -2.14e-07 W, gmin 1e-15 value 1.87e-14 W used",
    "leakage: state {'A1': 1, 'A2': 1, 'A3': 1, 'B1': 1}: gmin 1e-18 gave 1.82e-07 W, gmin 1e-15 value 1.06e-12 W used",
@@ -581,21 +581,21 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__a32o_1": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A1': 1, 'A2': 1, 'A3': 1, 'B1': 1, 'B2': 1}: gmin 1e-18 gave 6.61e-08 W, gmin 1e-15 value 6.55e-13 W used",
    "leakage: terminal currents balance only to 2.20e-02 (relative)",
    "X max_capacitance 0.07151 -> 0.06228 (x 0.8710)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__a32o_2": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A1': 1, 'A2': 1, 'A3': 1, 'B1': 1, 'B2': 1}: gmin 1e-18 gave -3.15e-08 W, gmin 1e-15 value 6.95e-13 W used",
    "leakage: terminal currents balance only to 1.47e-02 (relative)",
    "X max_capacitance 0.12162 -> 0.11438 (x 0.9405)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__a32o_4": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A1': 0, 'A2': 1, 'A3': 0, 'B1': 1, 'B2': 0}: gmin 1e-18 gave -1.95e-07 W, gmin 1e-15 value 1.07e-12 W used",
    "leakage: state {'A1': 1, 'A2': 0, 'A3': 0, 'B1': 0, 'B2': 0}: gmin 1e-18 gave 2.34e-07 W, gmin 1e-15 value 1.07e-12 W used",
    "leakage: state {'A1': 1, 'A2': 0, 'A3': 0, 'B1': 1, 'B2': 0}: gmin 1e-18 gave 2.32e-07 W, gmin 1e-15 value 1.08e-12 W used",
@@ -606,13 +606,13 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__a32oi_1": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A1': 1, 'A2': 1, 'A3': 1, 'B1': 1, 'B2': 1}: gmin 1e-18 gave -7.33e-08 W, gmin 1e-15 value 5.35e-13 W used",
    "Y max_capacitance 0.02624 -> 0.02313 (x 0.8815)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__a32oi_2": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A1': 0, 'A2': 0, 'A3': 0, 'B1': 1, 'B2': 0}: gmin 1e-18 gave -1.54e-07 W, gmin 1e-15 value 5.18e-14 W used",
    "leakage: state {'A1': 0, 'A2': 1, 'A3': 0, 'B1': 1, 'B2': 0}: gmin 1e-18 gave 1.39e-07 W, gmin 1e-15 value 5.42e-14 W used",
    "leakage: state {'A1': 1, 'A2': 0, 'A3': 0, 'B1': 0, 'B2': 0}: gmin 1e-18 gave 1.58e-07 W, gmin 1e-15 value 4.68e-14 W used",
@@ -626,7 +626,7 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__a32oi_4": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A1': 1, 'A2': 0, 'A3': 0, 'B1': 0, 'B2': 0}: gmin 1e-18 gave 2.59e-07 W, gmin 1e-15 value 6.69e-14 W used",
    "leakage: state {'A1': 1, 'A2': 0, 'A3': 0, 'B1': 1, 'B2': 0}: gmin 1e-18 gave 2.39e-07 W, gmin 1e-15 value 9.05e-14 W used",
    "leakage: state {'A1': 1, 'A2': 1, 'A3': 0, 'B1': 1, 'B2': 0}: gmin 1e-18 gave 2.3e-07 W, gmin 1e-15 value 1.08e-13 W used",
@@ -636,19 +636,19 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__a41o_1": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A1': 1, 'A2': 1, 'A3': 1, 'A4': 1, 'B1': 1}: gmin 1e-18 gave 8.95e-08 W, gmin 1e-15 value 3.47e-13 W used",
    "X max_capacitance 0.08666 -> 0.06259 (x 0.7223)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__a41o_2": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: terminal currents balance only to 1.33e-02 (relative)",
    "X max_capacitance 0.14627 -> 0.12384 (x 0.8467)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__a41o_4": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A1': 1, 'A2': 0, 'A3': 0, 'A4': 0, 'B1': 0}: gmin 1e-18 gave -2.18e-07 W, gmin 1e-15 value 1.08e-12 W used",
    "leakage: state {'A1': 1, 'A2': 0, 'A3': 1, 'A4': 0, 'B1': 0}: gmin 1e-18 gave 2.07e-07 W, gmin 1e-15 value 1.08e-12 W used",
    "leakage: state {'A1': 1, 'A2': 1, 'A3': 0, 'A4': 0, 'B1': 0}: gmin 1e-18 gave -2.2e-07 W, gmin 1e-15 value 1.09e-12 W used",
@@ -658,14 +658,14 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__a41oi_1": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A1': 1, 'A2': 1, 'A3': 1, 'A4': 1, 'B1': 1}: gmin 1e-18 gave 3.51e-08 W, gmin 1e-15 value 2.55e-13 W used",
    "leakage: terminal currents balance only to 1.60e-02 (relative)",
    "Y max_capacitance 0.02676 -> 0.02434 (x 0.9094)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__a41oi_2": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A1': 1, 'A2': 0, 'A3': 1, 'A4': 0, 'B1': 0}: gmin 1e-18 gave 1.48e-07 W, gmin 1e-15 value 2.6e-15 W used",
    "leakage: state {'A1': 1, 'A2': 1, 'A3': 0, 'A4': 0, 'B1': 0}: gmin 1e-18 gave 1.48e-07 W, gmin 1e-15 value 7.81e-15 W used",
    "leakage: state {'A1': 1, 'A2': 1, 'A3': 1, 'A4': 0, 'B1': 0}: gmin 1e-18 gave 1.42e-07 W, gmin 1e-15 value 1.3e-14 W used",
@@ -675,7 +675,7 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__a41oi_4": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A1': 1, 'A2': 0, 'A3': 0, 'A4': 0, 'B1': 0}: gmin 1e-18 gave 2.71e-07 W, gmin 1e-15 value 0 W used",
    "leakage: state {'A1': 1, 'A2': 0, 'A3': 0, 'A4': 1, 'B1': 0}: gmin 1e-18 gave -2.71e-07 W, gmin 1e-15 value 0 W used",
    "leakage: state {'A1': 1, 'A2': 0, 'A3': 1, 'A4': 0, 'B1': 0}: gmin 1e-18 gave -2.65e-07 W, gmin 1e-15 value 0 W used",
@@ -687,85 +687,85 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__and2_1": [
-   "source: this build",
+   "source: B2.4 open build",
    "X max_capacitance 0.0757 -> 0.06275 (x 0.8290)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__and2_2": [
-   "source: this build",
-   "X max_capacitance 0.14962 -> 0.13594 (x 0.9086)",
+   "source: B2.5 open build",
+   "X max_capacitance 0.14962 -> 0.13523 (x 0.9038)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__and2_4": [
-   "source: this build",
-   "X max_capacitance 0.27137 -> 0.26399 (x 0.9728)",
+   "source: B2.5 open build",
+   "X max_capacitance 0.27137 -> 0.26269 (x 0.9680)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__and2b_1": [
-   "source: this build",
+   "source: B2.4 open build",
    "X max_capacitance 0.07386 -> 0.0641 (x 0.8678)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__and2b_2": [
-   "source: this build",
+   "source: B2.4 open build",
    "X max_capacitance 0.11516 -> 0.11518 (x 1.0002)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__and2b_4": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: terminal currents balance only to 1.08e-02 (relative)",
    "X max_capacitance 0.24735 -> 0.24008 (x 0.9706)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__and3_1": [
-   "source: this build",
+   "source: B2.4 open build",
    "X max_capacitance 0.06901 -> 0.06476 (x 0.9385)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__and3_2": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: terminal currents balance only to 1.60e-02 (relative)",
    "X max_capacitance 0.13504 -> 0.12474 (x 0.9237)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__and3_4": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A': 1, 'B': 0, 'C': 0}: gmin 1e-18 gave 1.87e-07 W, gmin 1e-15 value 1.1e-12 W used",
    "leakage: terminal currents balance only to 1.31e-02 (relative)",
    "X max_capacitance 0.2461 -> 0.23901 (x 0.9712)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__and3b_1": [
-   "source: this build",
+   "source: B2.4 open build",
    "X max_capacitance 0.07443 -> 0.06253 (x 0.8401)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__and3b_2": [
-   "source: this build",
+   "source: B2.4 open build",
    "X max_capacitance 0.12406 -> 0.11466 (x 0.9242)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__and3b_4": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A_N': 0, 'B': 0, 'C': 0}: gmin 1e-18 gave -2.11e-07 W, gmin 1e-15 value 1.11e-12 W used",
    "leakage: terminal currents balance only to 1.28e-02 (relative)",
    "X max_capacitance 0.23715 -> 0.23801 (x 1.0036)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__and4_1": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: terminal currents balance only to 1.60e-02 (relative)",
    "X max_capacitance 0.07401 -> 0.06226 (x 0.8412)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__and4_2": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: terminal currents balance only to 1.43e-02 (relative)",
    "X max_capacitance 0.11891 -> 0.11455 (x 0.9633)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__and4_4": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A': 1, 'B': 0, 'C': 0, 'D': 0}: gmin 1e-18 gave -2.31e-07 W, gmin 1e-15 value 1.1e-12 W used",
    "leakage: state {'A': 1, 'B': 0, 'C': 0, 'D': 1}: gmin 1e-18 gave -2.21e-07 W, gmin 1e-15 value 1.1e-12 W used",
    "leakage: state {'A': 1, 'B': 0, 'C': 1, 'D': 0}: gmin 1e-18 gave -2.25e-07 W, gmin 1e-15 value 1.1e-12 W used",
@@ -776,18 +776,18 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__and4b_1": [
-   "source: this build",
+   "source: B2.4 open build",
    "X max_capacitance 0.07396 -> 0.06258 (x 0.8462)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__and4b_2": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: terminal currents balance only to 1.64e-02 (relative)",
    "X max_capacitance 0.11461 -> 0.11462 (x 1.0001)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__and4b_4": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A_N': 0, 'B': 0, 'C': 0, 'D': 0}: gmin 1e-18 gave 1.64e-07 W, gmin 1e-15 value 1.06e-12 W used",
    "leakage: state {'A_N': 0, 'B': 0, 'C': 0, 'D': 1}: gmin 1e-18 gave 1.67e-07 W, gmin 1e-15 value 1.06e-12 W used",
    "leakage: state {'A_N': 0, 'B': 0, 'C': 1, 'D': 0}: gmin 1e-18 gave -1.69e-07 W, gmin 1e-15 value 1.07e-12 W used",
@@ -799,19 +799,19 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__and4bb_1": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: terminal currents balance only to 1.40e-02 (relative)",
    "X max_capacitance 0.06755 -> 0.05813 (x 0.8605)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__and4bb_2": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: terminal currents balance only to 1.18e-02 (relative)",
    "X max_capacitance 0.12011 -> 0.12426 (x 1.0346)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__and4bb_4": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A_N': 0, 'B_N': 0, 'C': 0, 'D': 0}: gmin 1e-18 gave -2.86e-07 W, gmin 1e-15 value 1.13e-12 W used",
    "leakage: state {'A_N': 0, 'B_N': 0, 'C': 1, 'D': 0}: gmin 1e-18 gave 2.9e-07 W, gmin 1e-15 value 1.14e-12 W used",
    "leakage: state {'A_N': 0, 'B_N': 1, 'C': 0, 'D': 0}: gmin 1e-18 gave 2.8e-07 W, gmin 1e-15 value 1.46e-12 W used",
@@ -821,116 +821,116 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__buf_16": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: terminal currents balance only to 3.36e-02 (relative)",
    "X max_capacitance 0.88728 -> 0.96702 (x 1.0899)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__buf_1": [
-   "source: this build",
+   "source: B2.4 open build",
    "X max_capacitance 0.07831 -> 0.06287 (x 0.8028)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__buf_2": [
-   "source: this build",
+   "source: B2.4 open build",
    "X max_capacitance 0.12325 -> 0.12073 (x 0.9795)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__buf_4": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: terminal currents balance only to 1.36e-02 (relative)",
    "X max_capacitance 0.25227 -> 0.24239 (x 0.9608)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__buf_8": [
-   "source: this build",
+   "source: B2.4 open build",
    "X max_capacitance 0.45217 -> 0.46866 (x 1.0365)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__bufbuf_16": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: terminal currents balance only to 1.17e-02 (relative)",
    "X max_capacitance 0.88174 -> 0.96384 (x 1.0931)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__bufbuf_8": [
-   "source: this build",
+   "source: B2.4 open build",
    "X max_capacitance 0.41827 -> 0.47085 (x 1.1257)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__bufinv_16": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: terminal currents balance only to 2.85e-02 (relative)",
    "Y max_capacitance 0.88527 -> 0.97145 (x 1.0974)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__bufinv_8": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: terminal currents balance only to 1.40e-02 (relative)",
    "Y max_capacitance 0.39389 -> 0.42 (x 1.0663)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__clkbuf_16": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: terminal currents balance only to 1.79e-02 (relative)",
    "X max_capacitance 0.89779 -> 0.97577 (x 1.0869)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__clkbuf_1": [
-   "source: this build",
+   "source: B2.4 open build",
    "X max_capacitance 0.07557 -> 0.06314 (x 0.8355)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__clkbuf_2": [
-   "source: this build",
+   "source: B2.4 open build",
    "X max_capacitance 0.12808 -> 0.1153 (x 0.9002)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__clkbuf_4": [
-   "source: this build",
+   "source: B2.4 open build",
    "X max_capacitance 0.25212 -> 0.24218 (x 0.9606)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__clkbuf_8": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: terminal currents balance only to 1.01e-02 (relative)",
    "X max_capacitance 0.44659 -> 0.47528 (x 1.0643)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__clkinv_16": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: terminal currents balance only to 2.13e-02 (relative)",
    "Y max_capacitance 1.35461 -> 1.46274 (x 1.0798)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__clkinv_1": [
-   "source: this build",
+   "source: B2.4 open build",
    "Y max_capacitance 0.11237 -> 0.09764 (x 0.8689)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__clkinv_2": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: terminal currents balance only to 1.23e-02 (relative)",
    "Y max_capacitance 0.20365 -> 0.18174 (x 0.8924)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__clkinv_4": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: terminal currents balance only to 1.01e-02 (relative)",
    "Y max_capacitance 0.3665 -> 0.35964 (x 0.9813)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__clkinv_8": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: terminal currents balance only to 2.22e-02 (relative)",
    "Y max_capacitance 0.66117 -> 0.69205 (x 1.0467)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__conb_1": [
-   "source: this build"
+   "source: B2.4 open build"
   ],
   "sky130_fd_sc_hs__dfxbp_2": [
-   "source: this build",
+   "source: B2.4 open build",
    "CLK min_pulse_width_high: not measured, shipped 0.33307 kept",
    "CLK min_pulse_width_low: not measured, shipped 0.33307 kept",
    "Q max_capacitance 0.12717 -> 0.11548 (x 0.9080)",
@@ -938,7 +938,7 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__dfxtp_1": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: terminal currents balance only to 1.16e-02 (relative)",
    "CLK min_pulse_width_high: not measured, shipped 0.34479 kept",
    "CLK min_pulse_width_low: not measured, shipped 0.34479 kept",
@@ -946,38 +946,38 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__dfxtp_2": [
-   "source: this build",
-   "leakage: terminal currents balance only to 1.64e-02 (relative)",
+   "source: B2.5 open build",
+   "leakage: terminal currents balance only to 1.77e-02 (relative)",
    "CLK min_pulse_width_high: not measured, shipped 0.25752 kept",
    "CLK min_pulse_width_low: not measured, shipped 0.31476 kept",
-   "Q max_capacitance 0.15281 -> 0.13718 (x 0.8977)",
+   "Q max_capacitance 0.15281 -> 0.13719 (x 0.8978)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__dfxtp_4": [
-   "source: this build",
-   "leakage: terminal currents balance only to 2.16e-02 (relative)",
+   "source: B2.5 open build",
+   "leakage: terminal currents balance only to 2.04e-02 (relative)",
    "CLK min_pulse_width_high: not measured, shipped 0.30723 kept",
    "CLK min_pulse_width_low: not measured, shipped 0.36506 kept",
-   "Q max_capacitance 0.27244 -> 0.26628 (x 0.9774)",
+   "Q max_capacitance 0.27244 -> 0.26637 (x 0.9777)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__dlygate4sd1_1": [
-   "source: this build",
+   "source: B2.4 open build",
    "X max_capacitance 0.07602 -> 0.06294 (x 0.8279)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__dlygate4sd2_1": [
-   "source: this build",
+   "source: B2.4 open build",
    "X max_capacitance 0.07601 -> 0.0629 (x 0.8275)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__dlygate4sd3_1": [
-   "source: this build",
+   "source: B2.4 open build",
    "X max_capacitance 0.07617 -> 0.06305 (x 0.8277)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__fa_1": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A': 1, 'B': 0, 'CIN': 1}: gmin 1e-18 gave 1.8e-07 W, gmin 1e-15 value 6.46e-13 W used",
    "leakage: state {'A': 1, 'B': 1, 'CIN': 1}: gmin 1e-18 gave 1.71e-07 W, gmin 1e-15 value 1.05e-12 W used",
    "leakage: terminal currents balance only to 1.57e-02 (relative)",
@@ -986,7 +986,7 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__fa_2": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A': 1, 'B': 0, 'CIN': 1}: gmin 1e-18 gave -1.56e-07 W, gmin 1e-15 value 9.1e-13 W used",
    "leakage: state {'A': 1, 'B': 1, 'CIN': 1}: gmin 1e-18 gave 1.42e-07 W, gmin 1e-15 value 1.06e-12 W used",
    "COUT max_capacitance 0.10777 -> 0.1148 (x 1.0652)",
@@ -994,26 +994,26 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__fa_4": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A': 1, 'B': 1, 'CIN': 1}: gmin 1e-18 gave -2.09e-07 W, gmin 1e-15 value 1.07e-12 W used",
    "COUT max_capacitance 0.23876 -> 0.23923 (x 1.0020)",
    "SUM max_capacitance 0.21633 -> 0.23918 (x 1.1056)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__ha_1": [
-   "source: this build",
+   "source: B2.4 open build",
    "COUT max_capacitance 0.07457 -> 0.0628 (x 0.8421)",
    "SUM max_capacitance 0.06831 -> 0.05914 (x 0.8657)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__ha_2": [
-   "source: this build",
+   "source: B2.4 open build",
    "COUT max_capacitance 0.12048 -> 0.1144 (x 0.9495)",
    "SUM max_capacitance 0.10928 -> 0.11883 (x 1.0873)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__ha_4": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A': 1, 'B': 1}: gmin 1e-18 gave 2.76e-07 W, gmin 1e-15 value 1.36e-12 W used",
    "leakage: terminal currents balance only to 1.61e-02 (relative)",
    "COUT max_capacitance 0.20292 -> 0.21705 (x 1.0696)",
@@ -1021,44 +1021,44 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__inv_16": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: terminal currents balance only to 2.31e-02 (relative)",
    "Y max_capacitance 0.92472 -> 0.98245 (x 1.0624)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__inv_1": [
-   "source: this build",
+   "source: B2.4 open build",
    "Y max_capacitance 0.0857 -> 0.06575 (x 0.7673)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__inv_2": [
-   "source: this build",
+   "source: B2.5 open build",
    "Y max_capacitance 0.16876 -> 0.13933 (x 0.8256)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__inv_4": [
-   "source: this build",
+   "source: B2.4 open build",
    "Y max_capacitance 0.29386 -> 0.26929 (x 0.9164)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__inv_8": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: terminal currents balance only to 1.49e-02 (relative)",
    "Y max_capacitance 0.47177 -> 0.48002 (x 1.0175)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__maj3_1": [
-   "source: this build",
+   "source: B2.4 open build",
    "X max_capacitance 0.07223 -> 0.06393 (x 0.8851)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__maj3_2": [
-   "source: this build",
+   "source: B2.4 open build",
    "X max_capacitance 0.13523 -> 0.12787 (x 0.9456)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__maj3_4": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A': 0, 'B': 1, 'C': 0}: gmin 1e-18 gave 2.46e-07 W, gmin 1e-15 value 1.14e-12 W used",
    "leakage: state {'A': 0, 'B': 1, 'C': 1}: gmin 1e-18 gave 2.42e-07 W, gmin 1e-15 value 2.07e-12 W used",
    "leakage: state {'A': 1, 'B': 0, 'C': 1}: gmin 1e-18 gave -2.39e-07 W, gmin 1e-15 value 7.3e-13 W used",
@@ -1069,12 +1069,12 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__mux2_1": [
-   "source: this build",
+   "source: B2.4 open build",
    "X max_capacitance 0.07258 -> 0.06397 (x 0.8813)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__mux2_2": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A0': 0, 'A1': 1, 'S': 0}: gmin 1e-18 gave 9.52e-08 W, gmin 1e-15 value 5.73e-13 W used",
    "leakage: state {'A0': 1, 'A1': 0, 'S': 1}: gmin 1e-18 gave -8.3e-08 W, default gmin 1e-12 value 1.72e-11 W used",
    "leakage: state {'A0': 1, 'A1': 1, 'S': 0}: gmin 1e-18 gave -8.73e-08 W, gmin 1e-15 value 5.54e-13 W used",
@@ -1083,7 +1083,7 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__mux2_4": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A0': 0, 'A1': 1, 'S': 0}: gmin 1e-18 gave -1.58e-07 W, gmin 1e-15 value 1.11e-12 W used",
    "leakage: state {'A0': 1, 'A1': 0, 'S': 1}: gmin 1e-18 gave 1.48e-07 W, gmin 1e-15 value 1.44e-12 W used",
    "leakage: state {'A0': 1, 'A1': 1, 'S': 1}: gmin 1e-18 gave 1.3e-07 W, gmin 1e-15 value 1.71e-12 W used",
@@ -1091,7 +1091,7 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__mux2i_1": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A0': 0, 'A1': 1, 'S': 0}: gmin 1e-18 gave 1.02e-07 W, gmin 1e-15 value 1.9e-14 W used",
    "leakage: state {'A0': 1, 'A1': 0, 'S': 1}: gmin 1e-18 gave -9e-08 W, gmin 1e-15 value 3.13e-13 W used",
    "leakage: state {'A0': 1, 'A1': 1, 'S': 0}: gmin 1e-18 gave 9.32e-08 W, gmin 1e-15 value 3.83e-13 W used",
@@ -1100,71 +1100,70 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__mux2i_2": [
-   "source: this build",
+   "source: B2.5 open build",
    "Y max_capacitance 0.06238 -> 0.05932 (x 0.9510)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__mux2i_4": [
-   "source: this build",
+   "source: B2.5 open build",
    "leakage: terminal currents balance only to 2.44e-02 (relative)",
    "Y max_capacitance 0.11334 -> 0.11181 (x 0.9865)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__mux4_2": [
-   "source: this build",
-   "leakage: state {'A0': 0, 'A1': 0, 'A2': 0, 'A3': 0, 'S0': 0, 'S1': 0}: gmin 1e-18 gave -2.6e-07 W, default gmin 1e-12 value 5.19e-11 W used",
+   "source: B2.5 open build",
+   "leakage: state {'A0': 0, 'A1': 0, 'A2': 0, 'A3': 0, 'S0': 0, 'S1': 0}: gmin 1e-18 gave -2.61e-07 W, default gmin 1e-12 value 5.19e-11 W used",
    "leakage: state {'A0': 0, 'A1': 0, 'A2': 0, 'A3': 0, 'S0': 0, 'S1': 1}: gmin 1e-18 gave 2.69e-07 W, default gmin 1e-12 value 5.21e-11 W used",
    "leakage: state {'A0': 0, 'A1': 0, 'A2': 0, 'A3': 0, 'S0': 1, 'S1': 0}: gmin 1e-18 gave 2.73e-07 W, default gmin 1e-12 value 5.25e-11 W used",
    "leakage: state {'A0': 0, 'A1': 0, 'A2': 0, 'A3': 0, 'S0': 1, 'S1': 1}: gmin 1e-18 gave 2.73e-07 W, default gmin 1e-12 value 5.27e-11 W used",
-   "leakage: state {'A0': 0, 'A1': 0, 'A2': 0, 'A3': 1, 'S0': 0, 'S1': 0}: gmin 1e-18 gave -2.62e-07 W, default gmin 1e-12 value 5.26e-11 W used",
+   "leakage: state {'A0': 0, 'A1': 0, 'A2': 0, 'A3': 1, 'S0': 0, 'S1': 0}: gmin 1e-18 gave -2.63e-07 W, default gmin 1e-12 value 5.26e-11 W used",
    "leakage: state {'A0': 0, 'A1': 0, 'A2': 0, 'A3': 1, 'S0': 0, 'S1': 1}: gmin 1e-18 gave 2.7e-07 W, default gmin 1e-12 value 5.27e-11 W used",
    "leakage: state {'A0': 0, 'A1': 0, 'A2': 0, 'A3': 1, 'S0': 1, 'S1': 0}: gmin 1e-18 gave 2.76e-07 W, default gmin 1e-12 value 5.23e-11 W used",
    "leakage: state {'A0': 0, 'A1': 0, 'A2': 0, 'A3': 1, 'S0': 1, 'S1': 1}: gmin 1e-18 gave -2.75e-07 W, default gmin 1e-12 value 5.27e-11 W used",
-   "leakage: state {'A0': 0, 'A1': 0, 'A2': 1, 'A3': 0, 'S0': 0, 'S1': 0}: gmin 1e-18 gave -2.74e-07 W, gmin 1e-15 value 5.58e-13 W used",
-   "leakage: state {'A0': 0, 'A1': 0, 'A2': 1, 'A3': 0, 'S0': 0, 'S1': 1}: gmin 1e-18 gave -2.68e-07 W, gmin 1e-15 value 8.88e-13 W used",
+   "leakage: state {'A0': 0, 'A1': 0, 'A2': 1, 'A3': 0, 'S0': 0, 'S1': 0}: gmin 1e-18 gave -2.75e-07 W, default gmin 1e-12 value 5.17e-11 W used",
+   "leakage: state {'A0': 0, 'A1': 0, 'A2': 1, 'A3': 0, 'S0': 0, 'S1': 1}: gmin 1e-18 gave -2.69e-07 W, gmin 1e-15 value 8.88e-13 W used",
    "leakage: state {'A0': 0, 'A1': 0, 'A2': 1, 'A3': 0, 'S0': 1, 'S1': 0}: gmin 1e-18 gave 2.72e-07 W, default gmin 1e-12 value 5.32e-11 W used",
    "leakage: state {'A0': 0, 'A1': 0, 'A2': 1, 'A3': 0, 'S0': 1, 'S1': 1}: gmin 1e-18 gave 2.73e-07 W, default gmin 1e-12 value 5.34e-11 W used",
-   "leakage: state {'A0': 0, 'A1': 0, 'A2': 1, 'A3': 1, 'S0': 0, 'S1': 0}: gmin 1e-18 gave -2.75e-07 W, gmin 1e-15 value 1.21e-12 W used",
+   "leakage: state {'A0': 0, 'A1': 0, 'A2': 1, 'A3': 1, 'S0': 0, 'S1': 0}: gmin 1e-18 gave -2.75e-07 W, default gmin 1e-12 value 5.24e-11 W used",
    "leakage: state {'A0': 0, 'A1': 0, 'A2': 1, 'A3': 1, 'S0': 0, 'S1': 1}: gmin 1e-18 gave -2.69e-07 W, default gmin 1e-12 value 5.27e-11 W used",
    "leakage: state {'A0': 0, 'A1': 0, 'A2': 1, 'A3': 1, 'S0': 1, 'S1': 0}: gmin 1e-18 gave 2.77e-07 W, default gmin 1e-12 value 5.3e-11 W used",
-   "leakage: state {'A0': 0, 'A1': 0, 'A2': 1, 'A3': 1, 'S0': 1, 'S1': 1}: gmin 1e-18 gave -2.75e-07 W, gmin 1e-15 value 2.18e-12 W used",
+   "leakage: state {'A0': 0, 'A1': 0, 'A2': 1, 'A3': 1, 'S0': 1, 'S1': 1}: gmin 1e-18 gave -2.75e-07 W, default gmin 1e-12 value 5.33e-11 W used",
    "leakage: state {'A0': 0, 'A1': 1, 'A2': 0, 'A3': 0, 'S0': 0, 'S1': 0}: gmin 1e-18 gave -2.56e-07 W, default gmin 1e-12 value 5.26e-11 W used",
    "leakage: state {'A0': 0, 'A1': 1, 'A2': 0, 'A3': 0, 'S0': 0, 'S1': 1}: gmin 1e-18 gave 2.7e-07 W, default gmin 1e-12 value 5.28e-11 W used",
    "leakage: state {'A0': 0, 'A1': 1, 'A2': 0, 'A3': 0, 'S0': 1, 'S1': 0}: gmin 1e-18 gave -2.73e-07 W, default gmin 1e-12 value 5.25e-11 W used",
    "leakage: state {'A0': 0, 'A1': 1, 'A2': 0, 'A3': 0, 'S0': 1, 'S1': 1}: gmin 1e-18 gave -2.75e-07 W, default gmin 1e-12 value 5.26e-11 W used",
    "leakage: state {'A0': 0, 'A1': 1, 'A2': 0, 'A3': 1, 'S0': 0, 'S1': 0}: gmin 1e-18 gave -2.56e-07 W, default gmin 1e-12 value 5.32e-11 W used",
-   "leakage: state {'A0': 0, 'A1': 1, 'A2': 0, 'A3': 1, 'S0': 0, 'S1': 1}: gmin 1e-18 gave 2.7e-07 W, default gmin 1e-12 value 5.34e-11 W used",
-   "leakage: state {'A0': 0, 'A1': 1, 'A2': 0, 'A3': 1, 'S0': 1, 'S1': 0}: gmin 1e-18 gave 2.74e-07 W, gmin 1e-15 value 1.66e-12 W used",
+   "leakage: state {'A0': 0, 'A1': 1, 'A2': 0, 'A3': 1, 'S0': 0, 'S1': 1}: gmin 1e-18 gave 2.71e-07 W, default gmin 1e-12 value 5.34e-11 W used",
+   "leakage: state {'A0': 0, 'A1': 1, 'A2': 0, 'A3': 1, 'S0': 1, 'S1': 0}: gmin 1e-18 gave 2.74e-07 W, default gmin 1e-12 value 5.23e-11 W used",
    "leakage: state {'A0': 0, 'A1': 1, 'A2': 0, 'A3': 1, 'S0': 1, 'S1': 1}: gmin 1e-18 gave -2.74e-07 W, gmin 1e-15 value 1.86e-12 W used",
    "leakage: state {'A0': 0, 'A1': 1, 'A2': 1, 'A3': 0, 'S0': 0, 'S1': 0}: gmin 1e-18 gave -2.68e-07 W, default gmin 1e-12 value 5.24e-11 W used",
-   "leakage: state {'A0': 0, 'A1': 1, 'A2': 1, 'A3': 0, 'S0': 0, 'S1': 1}: gmin 1e-18 gave -2.69e-07 W, gmin 1e-15 value 1.54e-12 W used",
+   "leakage: state {'A0': 0, 'A1': 1, 'A2': 1, 'A3': 0, 'S0': 0, 'S1': 1}: gmin 1e-18 gave -2.7e-07 W, default gmin 1e-12 value 5.27e-11 W used",
    "leakage: state {'A0': 0, 'A1': 1, 'A2': 1, 'A3': 0, 'S0': 1, 'S1': 0}: gmin 1e-18 gave -2.72e-07 W, default gmin 1e-12 value 5.31e-11 W used",
-   "leakage: state {'A0': 0, 'A1': 1, 'A2': 1, 'A3': 0, 'S0': 1, 'S1': 1}: gmin 1e-18 gave -2.75e-07 W, gmin 1e-15 value 2.07e-12 W used",
+   "leakage: state {'A0': 0, 'A1': 1, 'A2': 1, 'A3': 0, 'S0': 1, 'S1': 1}: gmin 1e-18 gave -2.75e-07 W, default gmin 1e-12 value 5.32e-11 W used",
    "leakage: state {'A0': 0, 'A1': 1, 'A2': 1, 'A3': 1, 'S0': 0, 'S1': 0}: gmin 1e-18 gave -2.66e-07 W, default gmin 1e-12 value 5.3e-11 W used",
-   "leakage: state {'A0': 0, 'A1': 1, 'A2': 1, 'A3': 1, 'S0': 0, 'S1': 1}: gmin 1e-18 gave -2.69e-07 W, default gmin 1e-12 value 5.33e-11 W used",
-   "leakage: state {'A0': 0, 'A1': 1, 'A2': 1, 'A3': 1, 'S0': 1, 'S1': 0}: gmin 1e-18 gave 2.74e-07 W, gmin 1e-15 value 2.31e-12 W used",
-   "leakage: state {'A0': 0, 'A1': 1, 'A2': 1, 'A3': 1, 'S0': 1, 'S1': 1}: gmin 1e-18 gave -2.74e-07 W, gmin 1e-15 value 2.52e-12 W used",
+   "leakage: state {'A0': 0, 'A1': 1, 'A2': 1, 'A3': 1, 'S0': 0, 'S1': 1}: gmin 1e-18 gave -2.7e-07 W, default gmin 1e-12 value 5.33e-11 W used",
+   "leakage: state {'A0': 0, 'A1': 1, 'A2': 1, 'A3': 1, 'S0': 1, 'S1': 0}: gmin 1e-18 gave 2.74e-07 W, default gmin 1e-12 value 5.29e-11 W used",
    "leakage: state {'A0': 1, 'A1': 0, 'A2': 0, 'A3': 0, 'S0': 0, 'S1': 0}: gmin 1e-18 gave 2.69e-07 W, default gmin 1e-12 value 5.18e-11 W used",
-   "leakage: state {'A0': 1, 'A1': 0, 'A2': 0, 'A3': 0, 'S0': 0, 'S1': 1}: gmin 1e-18 gave -2.69e-07 W, default gmin 1e-12 value 5.19e-11 W used",
+   "leakage: state {'A0': 1, 'A1': 0, 'A2': 0, 'A3': 0, 'S0': 0, 'S1': 1}: gmin 1e-18 gave -2.7e-07 W, default gmin 1e-12 value 5.19e-11 W used",
    "leakage: state {'A0': 1, 'A1': 0, 'A2': 0, 'A3': 0, 'S0': 1, 'S1': 0}: gmin 1e-18 gave 2.73e-07 W, default gmin 1e-12 value 5.32e-11 W used",
    "leakage: state {'A0': 1, 'A1': 0, 'A2': 0, 'A3': 0, 'S0': 1, 'S1': 1}: gmin 1e-18 gave 2.72e-07 W, default gmin 1e-12 value 5.34e-11 W used",
-   "leakage: state {'A0': 1, 'A1': 0, 'A2': 0, 'A3': 1, 'S0': 0, 'S1': 0}: gmin 1e-18 gave 2.69e-07 W, default gmin 1e-12 value 5.25e-11 W used",
-   "leakage: state {'A0': 1, 'A1': 0, 'A2': 0, 'A3': 1, 'S0': 0, 'S1': 1}: gmin 1e-18 gave -2.7e-07 W, default gmin 1e-12 value 5.26e-11 W used",
+   "leakage: state {'A0': 1, 'A1': 0, 'A2': 0, 'A3': 1, 'S0': 0, 'S1': 0}: gmin 1e-18 gave 2.69e-07 W, gmin 1e-15 value 1.33e-12 W used",
+   "leakage: state {'A0': 1, 'A1': 0, 'A2': 0, 'A3': 1, 'S0': 0, 'S1': 1}: gmin 1e-18 gave -2.71e-07 W, gmin 1e-15 value 1.42e-12 W used",
    "leakage: state {'A0': 1, 'A1': 0, 'A2': 0, 'A3': 1, 'S0': 1, 'S1': 0}: gmin 1e-18 gave 2.77e-07 W, default gmin 1e-12 value 5.3e-11 W used",
    "leakage: state {'A0': 1, 'A1': 0, 'A2': 0, 'A3': 1, 'S0': 1, 'S1': 1}: gmin 1e-18 gave -2.75e-07 W, default gmin 1e-12 value 5.33e-11 W used",
-   "leakage: state {'A0': 1, 'A1': 0, 'A2': 1, 'A3': 0, 'S0': 0, 'S1': 0}: gmin 1e-18 gave -2.68e-07 W, gmin 1e-15 value 1.01e-12 W used",
-   "leakage: state {'A0': 1, 'A1': 0, 'A2': 1, 'A3': 0, 'S0': 0, 'S1': 1}: gmin 1e-18 gave -2.64e-07 W, gmin 1e-15 value 1.22e-12 W used",
-   "leakage: state {'A0': 1, 'A1': 0, 'A2': 1, 'A3': 0, 'S0': 1, 'S1': 0}: gmin 1e-18 gave 2.73e-07 W, default gmin 1e-12 value 5.38e-11 W used",
+   "leakage: state {'A0': 1, 'A1': 0, 'A2': 1, 'A3': 0, 'S0': 0, 'S1': 0}: gmin 1e-18 gave -2.68e-07 W, default gmin 1e-12 value 5.16e-11 W used",
+   "leakage: state {'A0': 1, 'A1': 0, 'A2': 1, 'A3': 0, 'S0': 0, 'S1': 1}: gmin 1e-18 gave -2.64e-07 W, default gmin 1e-12 value 5.18e-11 W used",
+   "leakage: state {'A0': 1, 'A1': 0, 'A2': 1, 'A3': 0, 'S0': 1, 'S1': 0}: gmin 1e-18 gave 2.73e-07 W, default gmin 1e-12 value 5.39e-11 W used",
    "leakage: state {'A0': 1, 'A1': 0, 'A2': 1, 'A3': 0, 'S0': 1, 'S1': 1}: gmin 1e-18 gave 2.73e-07 W, default gmin 1e-12 value 5.41e-11 W used",
-   "leakage: state {'A0': 1, 'A1': 0, 'A2': 1, 'A3': 1, 'S0': 0, 'S1': 1}: gmin 1e-18 gave -2.64e-07 W, gmin 1e-15 value 1.87e-12 W used",
+   "leakage: state {'A0': 1, 'A1': 0, 'A2': 1, 'A3': 1, 'S0': 0, 'S1': 0}: gmin 1e-18 gave -2.68e-07 W, gmin 1e-15 value 1.66e-12 W used",
    "leakage: state {'A0': 1, 'A1': 0, 'A2': 1, 'A3': 1, 'S0': 1, 'S1': 0}: gmin 1e-18 gave 2.79e-07 W, default gmin 1e-12 value 5.37e-11 W used",
    "leakage: state {'A0': 1, 'A1': 0, 'A2': 1, 'A3': 1, 'S0': 1, 'S1': 1}: gmin 1e-18 gave -2.75e-07 W, default gmin 1e-12 value 5.4e-11 W used",
    "leakage: state {'A0': 1, 'A1': 1, 'A2': 0, 'A3': 0, 'S0': 0, 'S1': 0}: gmin 1e-18 gave 2.7e-07 W, default gmin 1e-12 value 5.25e-11 W used",
    "leakage: state {'A0': 1, 'A1': 1, 'A2': 0, 'A3': 0, 'S0': 0, 'S1': 1}: gmin 1e-18 gave -2.72e-07 W, default gmin 1e-12 value 5.26e-11 W used",
    "leakage: state {'A0': 1, 'A1': 1, 'A2': 0, 'A3': 0, 'S0': 1, 'S1': 0}: gmin 1e-18 gave -2.72e-07 W, default gmin 1e-12 value 5.31e-11 W used",
    "leakage: state {'A0': 1, 'A1': 1, 'A2': 0, 'A3': 0, 'S0': 1, 'S1': 1}: gmin 1e-18 gave -2.74e-07 W, default gmin 1e-12 value 5.32e-11 W used",
-   "leakage: state {'A0': 1, 'A1': 1, 'A2': 0, 'A3': 1, 'S0': 0, 'S1': 0}: gmin 1e-18 gave 2.69e-07 W, default gmin 1e-12 value 5.31e-11 W used",
-   "leakage: state {'A0': 1, 'A1': 1, 'A2': 0, 'A3': 1, 'S0': 0, 'S1': 1}: gmin 1e-18 gave -2.72e-07 W, default gmin 1e-12 value 5.32e-11 W used",
+   "leakage: state {'A0': 1, 'A1': 1, 'A2': 0, 'A3': 1, 'S0': 0, 'S1': 0}: gmin 1e-18 gave 2.7e-07 W, default gmin 1e-12 value 5.31e-11 W used",
+   "leakage: state {'A0': 1, 'A1': 1, 'A2': 0, 'A3': 1, 'S0': 0, 'S1': 1}: gmin 1e-18 gave -2.73e-07 W, default gmin 1e-12 value 5.32e-11 W used",
    "leakage: state {'A0': 1, 'A1': 1, 'A2': 0, 'A3': 1, 'S0': 1, 'S1': 0}: gmin 1e-18 gave -2.73e-07 W, gmin 1e-15 value 2.31e-12 W used",
    "leakage: state {'A0': 1, 'A1': 1, 'A2': 0, 'A3': 1, 'S0': 1, 'S1': 1}: gmin 1e-18 gave -2.74e-07 W, default gmin 1e-12 value 5.31e-11 W used",
    "leakage: state {'A0': 1, 'A1': 1, 'A2': 1, 'A3': 0, 'S0': 0, 'S1': 0}: gmin 1e-18 gave -2.68e-07 W, gmin 1e-15 value 1.66e-12 W used",
@@ -1172,108 +1171,109 @@
    "leakage: state {'A0': 1, 'A1': 1, 'A2': 1, 'A3': 0, 'S0': 1, 'S1': 0}: gmin 1e-18 gave -2.73e-07 W, default gmin 1e-12 value 5.38e-11 W used",
    "leakage: state {'A0': 1, 'A1': 1, 'A2': 1, 'A3': 0, 'S0': 1, 'S1': 1}: gmin 1e-18 gave -2.76e-07 W, default gmin 1e-12 value 5.39e-11 W used",
    "leakage: state {'A0': 1, 'A1': 1, 'A2': 1, 'A3': 1, 'S0': 0, 'S1': 0}: gmin 1e-18 gave -2.69e-07 W, default gmin 1e-12 value 5.29e-11 W used",
+   "leakage: state {'A0': 1, 'A1': 1, 'A2': 1, 'A3': 1, 'S0': 0, 'S1': 1}: gmin 1e-18 gave -2.9e-07 W, gmin 1e-15 value 2.52e-12 W used",
    "leakage: state {'A0': 1, 'A1': 1, 'A2': 1, 'A3': 1, 'S0': 1, 'S1': 0}: gmin 1e-18 gave -2.75e-07 W, gmin 1e-15 value 2.97e-12 W used",
    "leakage: state {'A0': 1, 'A1': 1, 'A2': 1, 'A3': 1, 'S0': 1, 'S1': 1}: gmin 1e-18 gave 3.06e-07 W, default gmin 1e-12 value 5.38e-11 W used",
-   "leakage: terminal currents balance only to 1.47e-02 (relative)",
+   "leakage: terminal currents balance only to 1.21e-02 (relative)",
    "X max_capacitance 0.1517 -> 0.13716 (x 0.9041)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__nand2_1": [
-   "source: this build",
-   "Y max_capacitance 0.083 -> 0.06772 (x 0.8159)",
+   "source: B2.5 open build",
+   "Y max_capacitance 0.083 -> 0.06775 (x 0.8163)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__nand2_2": [
-   "source: this build",
-   "Y max_capacitance 0.14857 -> 0.136 (x 0.9154)",
+   "source: B2.5 open build",
+   "Y max_capacitance 0.14857 -> 0.13599 (x 0.9154)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__nand2_4": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: terminal currents balance only to 1.09e-02 (relative)",
    "Y max_capacitance 0.12387 -> 0.11633 (x 0.9391)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__nand2_8": [
-   "source: this build",
+   "source: B2.5 open build",
    "Y max_capacitance 0.2441 kept (1 ns not reached on the grid)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__nand2_12": [
-   "source: this build",
+   "source: B2.5 open build",
    "leakage: terminal currents balance only to 3.02e-02 (relative)",
    "Y max_capacitance 0.34871 kept (1 ns not reached on the grid)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__nand2_16": [
-   "source: this build",
+   "source: B2.5 open build",
    "leakage: terminal currents balance only to 2.58e-02 (relative)",
    "Y max_capacitance 0.4882 kept (1 ns not reached on the grid)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__nand2b_1": [
-   "source: this build",
+   "source: B2.4 open build",
    "Y max_capacitance 0.06008 -> 0.05986 (x 0.9964)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__nand2b_2": [
-   "source: this build",
+   "source: B2.4 open build",
    "Y max_capacitance 0.11391 -> 0.10919 (x 0.9586)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__nand2b_4": [
-   "source: this build",
+   "source: B2.4 open build",
    "Y max_capacitance 0.11909 -> 0.11865 (x 0.9963)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__nand3_1": [
-   "source: this build",
+   "source: B2.4 open build",
    "Y max_capacitance 0.06364 -> 0.06075 (x 0.9546)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__nand3_2": [
-   "source: this build",
-   "leakage: terminal currents balance only to 1.06e-02 (relative)",
-   "Y max_capacitance 0.13063 -> 0.13257 (x 1.0149)",
+   "source: B2.5 open build",
+   "leakage: terminal currents balance only to 1.09e-02 (relative)",
+   "Y max_capacitance 0.13063 -> 0.13238 (x 1.0134)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__nand3_4": [
-   "source: this build",
+   "source: B2.4 open build",
    "Y max_capacitance 0.10715 -> 0.11549 (x 1.0778)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__nand3b_1": [
-   "source: this build",
+   "source: B2.4 open build",
    "Y max_capacitance 0.06198 -> 0.06005 (x 0.9689)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__nand3b_2": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A_N': 0, 'B': 0, 'C': 0}: gmin 1e-18 gave -1.3e-07 W, gmin 1e-15 value 3.27e-14 W used",
    "leakage: terminal currents balance only to 1.31e-02 (relative)",
    "Y max_capacitance 0.11356 -> 0.11753 (x 1.0349)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__nand3b_4": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A_N': 0, 'B': 0, 'C': 0}: gmin 1e-18 gave 1.24e-07 W, gmin 1e-15 value 3.71e-14 W used",
    "Y max_capacitance 0.09991 -> 0.10631 (x 1.0641)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__nand4_1": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: terminal currents balance only to 1.17e-02 (relative)",
    "Y max_capacitance 0.05682 -> 0.05803 (x 1.0213)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__nand4_2": [
-   "source: this build",
-   "leakage: terminal currents balance only to 2.52e-02 (relative)",
-   "Y max_capacitance 0.11767 -> 0.12244 (x 1.0405)",
+   "source: B2.5 open build",
+   "leakage: terminal currents balance only to 2.18e-02 (relative)",
+   "Y max_capacitance 0.11767 -> 0.12236 (x 1.0398)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__nand4_4": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A': 1, 'B': 0, 'C': 0, 'D': 1}: gmin 1e-18 gave -2.13e-07 W, gmin 1e-15 value 1.9e-14 W used",
    "leakage: state {'A': 1, 'B': 0, 'C': 1, 'D': 0}: gmin 1e-18 gave 2.23e-07 W, gmin 1e-15 value 2.03e-14 W used",
    "leakage: state {'A': 1, 'B': 1, 'C': 0, 'D': 0}: gmin 1e-18 gave -2.21e-07 W, gmin 1e-15 value 3.64e-14 W used",
@@ -1282,13 +1282,13 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__nand4b_1": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: terminal currents balance only to 1.79e-02 (relative)",
    "Y max_capacitance 0.05525 -> 0.05824 (x 1.0542)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__nand4b_2": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A_N': 0, 'B': 0, 'C': 0, 'D': 0}: gmin 1e-18 gave 1.66e-07 W, gmin 1e-15 value 6.72e-15 W used",
    "leakage: state {'A_N': 0, 'B': 0, 'C': 0, 'D': 1}: gmin 1e-18 gave 1.59e-07 W, gmin 1e-15 value 3.57e-15 W used",
    "leakage: state {'A_N': 0, 'B': 0, 'C': 1, 'D': 0}: gmin 1e-18 gave 1.63e-07 W, gmin 1e-15 value 5.61e-15 W used",
@@ -1299,7 +1299,7 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__nand4b_4": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A_N': 0, 'B': 0, 'C': 0, 'D': 0}: gmin 1e-18 gave 2.63e-07 W, gmin 1e-15 value 3.48e-14 W used",
    "leakage: state {'A_N': 0, 'B': 0, 'C': 1, 'D': 0}: gmin 1e-18 gave -2.61e-07 W, gmin 1e-15 value 4e-14 W used",
    "leakage: state {'A_N': 0, 'B': 1, 'C': 0, 'D': 0}: gmin 1e-18 gave 2.61e-07 W, gmin 1e-15 value 5.12e-14 W used",
@@ -1309,13 +1309,13 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__nand4bb_1": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: terminal currents balance only to 1.65e-02 (relative)",
    "Y max_capacitance 0.0565 -> 0.05504 (x 0.9742)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__nand4bb_2": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A_N': 0, 'B_N': 0, 'C': 0, 'D': 0}: gmin 1e-18 gave -1.93e-07 W, gmin 1e-15 value 9.31e-15 W used",
    "leakage: state {'A_N': 0, 'B_N': 0, 'C': 1, 'D': 0}: gmin 1e-18 gave -1.75e-07 W, gmin 1e-15 value 1.13e-14 W used",
    "leakage: state {'A_N': 0, 'B_N': 1, 'C': 0, 'D': 0}: gmin 1e-18 gave 1.92e-07 W, gmin 1e-15 value 3.33e-13 W used",
@@ -1326,7 +1326,7 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__nand4bb_4": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A_N': 0, 'B_N': 0, 'C': 0, 'D': 0}: gmin 1e-18 gave -2.4e-07 W, gmin 1e-15 value 7.82e-14 W used",
    "leakage: state {'A_N': 0, 'B_N': 0, 'C': 1, 'D': 0}: gmin 1e-18 gave -2.4e-07 W, gmin 1e-15 value 9.52e-14 W used",
    "leakage: state {'A_N': 0, 'B_N': 1, 'C': 0, 'D': 0}: gmin 1e-18 gave -2.18e-07 W, gmin 1e-15 value 1.88e-13 W used",
@@ -1337,55 +1337,55 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__nor2_1": [
-   "source: this build",
+   "source: B2.4 open build",
    "Y max_capacitance 0.03723 -> 0.02943 (x 0.7904)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__nor2_2": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: terminal currents balance only to 1.03e-02 (relative)",
    "Y max_capacitance 0.06213 -> 0.05626 (x 0.9055)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__nor2_4": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A': 1, 'B': 1}: gmin 1e-18 gave 9.44e-08 W, gmin 1e-15 value 1.07e-12 W used",
    "Y max_capacitance 0.10528 -> 0.10549 (x 1.0020)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__nor2_8": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A': 1, 'B': 1}: gmin 1e-18 gave -1.63e-07 W, gmin 1e-15 value 2.12e-12 W used",
    "leakage: terminal currents balance only to 2.72e-02 (relative)",
    "Y max_capacitance 0.18724 -> 0.19687 (x 1.0514)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__nor2b_1": [
-   "source: this build",
+   "source: B2.4 open build",
    "Y max_capacitance 0.03172 -> 0.029 (x 0.9144)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__nor2b_2": [
-   "source: this build",
+   "source: B2.4 open build",
    "Y max_capacitance 0.06096 -> 0.05432 (x 0.8911)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__nor2b_4": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A': 1, 'B_N': 0}: gmin 1e-18 gave -1.04e-07 W, gmin 1e-15 value 1.07e-12 W used",
    "leakage: terminal currents balance only to 1.88e-02 (relative)",
    "Y max_capacitance 0.10457 -> 0.11068 (x 1.0584)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__nor3_1": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A': 1, 'B': 0, 'C': 1}: gmin 1e-18 gave -4.28e-08 W, gmin 1e-15 value 2.5e-13 W used",
    "leakage: terminal currents balance only to 1.38e-02 (relative)",
    "Y max_capacitance 0.02083 -> 0.01675 (x 0.8042)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__nor3_2": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A': 1, 'B': 0, 'C': 1}: gmin 1e-18 gave 7.77e-08 W, gmin 1e-15 value 5.34e-13 W used",
    "leakage: state {'A': 1, 'B': 1, 'C': 0}: gmin 1e-18 gave -6.33e-08 W, default gmin 1e-12 value 1.15e-11 W used",
    "leakage: state {'A': 1, 'B': 1, 'C': 1}: gmin 1e-18 gave -6e-08 W, gmin 1e-15 value 5.34e-13 W used",
@@ -1393,7 +1393,7 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__nor3_4": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A': 0, 'B': 1, 'C': 1}: gmin 1e-18 gave 8.8e-08 W, gmin 1e-15 value 1.06e-12 W used",
    "leakage: state {'A': 1, 'B': 0, 'C': 1}: gmin 1e-18 gave -1.09e-07 W, gmin 1e-15 value 1.06e-12 W used",
    "leakage: state {'A': 1, 'B': 1, 'C': 0}: gmin 1e-18 gave 9.87e-08 W, gmin 1e-15 value 2.42e-14 W used",
@@ -1403,20 +1403,20 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__nor3b_1": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A': 1, 'B': 0, 'C_N': 0}: gmin 1e-18 gave 4.6e-08 W, gmin 1e-15 value 2.69e-13 W used",
    "Y max_capacitance 0.01946 -> 0.01665 (x 0.8554)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__nor3b_2": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A': 1, 'B': 0, 'C_N': 0}: gmin 1e-18 gave -1.52e-07 W, default gmin 1e-12 value 8.2e-12 W used",
    "leakage: terminal currents balance only to 1.56e-02 (relative)",
    "Y max_capacitance 0.03655 -> 0.03106 (x 0.8498)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__nor3b_4": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A': 0, 'B': 1, 'C_N': 0}: gmin 1e-18 gave -1.73e-07 W, gmin 1e-15 value 1.08e-12 W used",
    "leakage: state {'A': 1, 'B': 0, 'C_N': 0}: gmin 1e-18 gave 1.98e-07 W, gmin 1e-15 value 1.08e-12 W used",
    "leakage: state {'A': 1, 'B': 1, 'C_N': 0}: gmin 1e-18 gave 1.86e-07 W, gmin 1e-15 value 1.08e-12 W used",
@@ -1425,7 +1425,7 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__nor4_1": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A': 0, 'B': 1, 'C': 0, 'D': 1}: gmin 1e-18 gave 3.12e-08 W, gmin 1e-15 value 2.79e-13 W used",
    "leakage: state {'A': 1, 'B': 0, 'C': 0, 'D': 1}: gmin 1e-18 gave -4.6e-08 W, gmin 1e-15 value 2.79e-13 W used",
    "leakage: state {'A': 1, 'B': 0, 'C': 1, 'D': 0}: gmin 1e-18 gave -5.2e-08 W, gmin 1e-15 value 1.04e-14 W used",
@@ -1435,7 +1435,7 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__nor4_2": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A': 0, 'B': 0, 'C': 1, 'D': 1}: gmin 1e-18 gave 7.66e-08 W, gmin 1e-15 value 5.25e-13 W used",
    "leakage: state {'A': 0, 'B': 1, 'C': 0, 'D': 1}: gmin 1e-18 gave 7.02e-08 W, gmin 1e-15 value 5.19e-13 W used",
    "leakage: state {'A': 0, 'B': 1, 'C': 1, 'D': 1}: gmin 1e-18 gave 5.83e-08 W, gmin 1e-15 value 5.19e-13 W used",
@@ -1451,7 +1451,7 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__nor4_4": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A': 0, 'B': 0, 'C': 1, 'D': 1}: gmin 1e-18 gave 1.63e-07 W, gmin 1e-15 value 1.04e-12 W used",
    "leakage: state {'A': 0, 'B': 1, 'C': 0, 'D': 1}: gmin 1e-18 gave 1.62e-07 W, gmin 1e-15 value 1.04e-12 W used",
    "leakage: state {'A': 0, 'B': 1, 'C': 1, 'D': 1}: gmin 1e-18 gave 1.5e-07 W, gmin 1e-15 value 1.04e-12 W used",
@@ -1466,7 +1466,7 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__nor4b_1": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A': 0, 'B': 1, 'C': 0, 'D_N': 0}: gmin 1e-18 gave 3.82e-08 W, gmin 1e-15 value 2.88e-13 W used",
    "leakage: state {'A': 1, 'B': 0, 'C': 0, 'D_N': 0}: gmin 1e-18 gave 4.71e-08 W, gmin 1e-15 value 2.88e-13 W used",
    "leakage: state {'A': 1, 'B': 0, 'C': 1, 'D_N': 0}: gmin 1e-18 gave 5.36e-08 W, gmin 1e-15 value 2.88e-13 W used",
@@ -1476,7 +1476,7 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__nor4b_2": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A': 0, 'B': 0, 'C': 1, 'D_N': 0}: gmin 1e-18 gave 1.64e-07 W, gmin 1e-15 value 5.63e-13 W used",
    "leakage: state {'A': 0, 'B': 1, 'C': 0, 'D_N': 0}: gmin 1e-18 gave 1.46e-07 W, default gmin 1e-12 value 8.24e-12 W used",
    "leakage: state {'A': 0, 'B': 1, 'C': 1, 'D_N': 0}: gmin 1e-18 gave 1.55e-07 W, default gmin 1e-12 value 8.24e-12 W used",
@@ -1493,7 +1493,7 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__nor4b_4": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A': 0, 'B': 0, 'C': 1, 'D_N': 0}: gmin 1e-18 gave 2.45e-07 W, gmin 1e-15 value 1.07e-12 W used",
    "leakage: state {'A': 0, 'B': 1, 'C': 0, 'D_N': 0}: gmin 1e-18 gave -2.27e-07 W, gmin 1e-15 value 1.08e-12 W used",
    "leakage: state {'A': 0, 'B': 1, 'C': 1, 'D_N': 0}: gmin 1e-18 gave -2.36e-07 W, gmin 1e-15 value 1.08e-12 W used",
@@ -1509,19 +1509,19 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__o2111a_1": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: terminal currents balance only to 1.22e-02 (relative)",
    "X max_capacitance 0.06976 -> 0.06243 (x 0.8950)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__o2111a_2": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: terminal currents balance only to 1.35e-02 (relative)",
    "X max_capacitance 0.132 -> 0.12625 (x 0.9564)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__o2111a_4": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A1': 0, 'A2': 0, 'B1': 0, 'C1': 0, 'D1': 1}: gmin 1e-18 gave -2.09e-07 W, gmin 1e-15 value 1.06e-12 W used",
    "leakage: state {'A1': 0, 'A2': 0, 'B1': 0, 'C1': 1, 'D1': 1}: gmin 1e-18 gave 2.11e-07 W, gmin 1e-15 value 1.07e-12 W used",
    "leakage: state {'A1': 0, 'A2': 0, 'B1': 1, 'C1': 0, 'D1': 1}: gmin 1e-18 gave 2.17e-07 W, gmin 1e-15 value 1.06e-12 W used",
@@ -1540,12 +1540,12 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__o2111ai_1": [
-   "source: this build",
+   "source: B2.4 open build",
    "Y max_capacitance 0.02764 -> 0.0232 (x 0.8395)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__o2111ai_2": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A1': 0, 'A2': 0, 'B1': 0, 'C1': 0, 'D1': 1}: gmin 1e-18 gave -1.87e-07 W, gmin 1e-15 value 0 W used",
    "leakage: state {'A1': 0, 'A2': 0, 'B1': 0, 'C1': 1, 'D1': 1}: gmin 1e-18 gave 1.88e-07 W, gmin 1e-15 value 0 W used",
    "leakage: state {'A1': 0, 'A2': 1, 'B1': 0, 'C1': 1, 'D1': 1}: gmin 1e-18 gave -1.82e-07 W, gmin 1e-15 value 0 W used",
@@ -1562,7 +1562,7 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__o2111ai_4": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A1': 0, 'A2': 0, 'B1': 0, 'C1': 0, 'D1': 1}: gmin 1e-18 gave -2.76e-07 W, gmin 1e-15 value 1.39e-14 W used",
    "leakage: state {'A1': 0, 'A2': 0, 'B1': 1, 'C1': 0, 'D1': 1}: gmin 1e-18 gave -2.67e-07 W, gmin 1e-15 value 1.25e-14 W used",
    "leakage: state {'A1': 0, 'A2': 0, 'B1': 1, 'C1': 1, 'D1': 1}: gmin 1e-18 gave -2.54e-07 W, gmin 1e-15 value 6.2e-14 W used",
@@ -1582,19 +1582,19 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__o211a_1": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: terminal currents balance only to 1.25e-02 (relative)",
    "X max_capacitance 0.07397 -> 0.06552 (x 0.8858)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__o211a_2": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: terminal currents balance only to 1.37e-02 (relative)",
    "X max_capacitance 0.13321 -> 0.12689 (x 0.9525)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__o211a_4": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A1': 0, 'A2': 0, 'B1': 0, 'C1': 1}: gmin 1e-18 gave -2.3e-07 W, gmin 1e-15 value 1.09e-12 W used",
    "leakage: state {'A1': 1, 'A2': 1, 'B1': 0, 'C1': 0}: gmin 1e-18 gave -2.56e-07 W, gmin 1e-15 value 1.08e-12 W used",
    "leakage: state {'A1': 1, 'A2': 1, 'B1': 0, 'C1': 1}: gmin 1e-18 gave 2.59e-07 W, gmin 1e-15 value 1.09e-12 W used",
@@ -1604,13 +1604,13 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__o211ai_1": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: terminal currents balance only to 1.42e-02 (relative)",
    "Y max_capacitance 0.02885 -> 0.02473 (x 0.8571)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__o211ai_2": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A1': 0, 'A2': 0, 'B1': 0, 'C1': 1}: gmin 1e-18 gave -1.7e-07 W, gmin 1e-15 value 5.72e-15 W used",
    "leakage: state {'A1': 1, 'A2': 1, 'B1': 0, 'C1': 0}: gmin 1e-18 gave 1.56e-07 W, gmin 1e-15 value 0 W used",
    "leakage: state {'A1': 1, 'A2': 1, 'B1': 0, 'C1': 1}: gmin 1e-18 gave -1.59e-07 W, gmin 1e-15 value 5.72e-15 W used",
@@ -1620,7 +1620,7 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__o211ai_4": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A1': 0, 'A2': 0, 'B1': 0, 'C1': 1}: gmin 1e-18 gave -2.32e-07 W, gmin 1e-15 value 2.33e-14 W used",
    "leakage: state {'A1': 1, 'A2': 1, 'B1': 0, 'C1': 0}: gmin 1e-18 gave 2.07e-07 W, gmin 1e-15 value 8.47e-15 W used",
    "leakage: state {'A1': 1, 'A2': 1, 'B1': 0, 'C1': 1}: gmin 1e-18 gave 2.02e-07 W, gmin 1e-15 value 2.77e-14 W used",
@@ -1631,19 +1631,19 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__o21a_1": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: terminal currents balance only to 1.24e-02 (relative)",
    "X max_capacitance 0.06898 -> 0.06411 (x 0.9293)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__o21a_2": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: terminal currents balance only to 1.21e-02 (relative)",
    "X max_capacitance 0.13219 -> 0.12522 (x 0.9473)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__o21a_4": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A1': 1, 'A2': 1, 'B1': 0}: gmin 1e-18 gave 2.2e-07 W, gmin 1e-15 value 1.07e-12 W used",
    "leakage: state {'A1': 1, 'A2': 1, 'B1': 1}: gmin 1e-18 gave -1.97e-07 W, gmin 1e-15 value 8.19e-13 W used",
    "leakage: terminal currents balance only to 1.10e-02 (relative)",
@@ -1651,13 +1651,13 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__o21ai_1": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: terminal currents balance only to 1.02e-02 (relative)",
    "Y max_capacitance 0.03295 -> 0.02973 (x 0.9022)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__o21ai_2": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A1': 1, 'A2': 1, 'B1': 0}: gmin 1e-18 gave 9.41e-08 W, gmin 1e-15 value 0 W used",
    "leakage: state {'A1': 1, 'A2': 1, 'B1': 1}: gmin 1e-18 gave 9.23e-08 W, gmin 1e-15 value 7.63e-13 W used",
    "leakage: terminal currents balance only to 1.15e-02 (relative)",
@@ -1665,7 +1665,7 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__o21ai_4": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A1': 1, 'A2': 1, 'B1': 0}: gmin 1e-18 gave -1.47e-07 W, gmin 1e-15 value 3.64e-14 W used",
    "leakage: state {'A1': 1, 'A2': 1, 'B1': 1}: gmin 1e-18 gave 1.55e-07 W, gmin 1e-15 value 1.61e-12 W used",
    "leakage: terminal currents balance only to 1.55e-02 (relative)",
@@ -1673,57 +1673,57 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__o21ba_1": [
-   "source: this build",
+   "source: B2.4 open build",
    "X max_capacitance 0.07123 -> 0.059 (x 0.8283)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__o21ba_2": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: terminal currents balance only to 1.77e-02 (relative)",
    "X max_capacitance 0.11431 -> 0.11804 (x 1.0326)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__o21ba_4": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: terminal currents balance only to 1.29e-02 (relative)",
    "X max_capacitance 0.21351 -> 0.22105 (x 1.0353)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__o21bai_1": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: terminal currents balance only to 1.43e-02 (relative)",
    "Y max_capacitance 0.03102 -> 0.02734 (x 0.8813)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__o21bai_2": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A1': 1, 'A2': 1, 'B1_N': 0}: gmin 1e-18 gave -1.17e-07 W, default gmin 1e-12 value 1.39e-11 W used",
    "leakage: state {'A1': 1, 'A2': 1, 'B1_N': 1}: gmin 1e-18 gave -1.1e-07 W, gmin 1e-15 value 3.5e-13 W used",
    "Y max_capacitance 0.05545 -> 0.05313 (x 0.9582)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__o21bai_4": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A1': 1, 'A2': 1, 'B1_N': 0}: gmin 1e-18 gave 2.09e-07 W, gmin 1e-15 value 1.63e-12 W used",
    "leakage: state {'A1': 1, 'A2': 1, 'B1_N': 1}: gmin 1e-18 gave 1.8e-07 W, gmin 1e-15 value 1.6e-13 W used",
    "Y max_capacitance 0.1006 -> 0.09797 (x 0.9739)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__o221a_1": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A1': 0, 'A2': 0, 'B1': 0, 'B2': 0, 'C1': 1}: gmin 1e-18 gave -8.93e-08 W, gmin 1e-15 value 2.7e-13 W used",
    "leakage: terminal currents balance only to 1.21e-02 (relative)",
    "X max_capacitance 0.07175 -> 0.06226 (x 0.8677)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__o221a_2": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A1': 0, 'A2': 0, 'B1': 0, 'B2': 1, 'C1': 1}: gmin 1e-18 gave -1.08e-07 W, gmin 1e-15 value 5.61e-13 W used",
    "X max_capacitance 0.13359 -> 0.12424 (x 0.9300)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__o221a_4": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A1': 0, 'A2': 0, 'B1': 1, 'B2': 1, 'C1': 0}: gmin 1e-18 gave 2.78e-07 W, gmin 1e-15 value 1.09e-12 W used",
    "leakage: state {'A1': 0, 'A2': 0, 'B1': 1, 'B2': 1, 'C1': 1}: gmin 1e-18 gave -2.84e-07 W, gmin 1e-15 value 1.12e-12 W used",
    "leakage: state {'A1': 0, 'A2': 1, 'B1': 1, 'B2': 1, 'C1': 0}: gmin 1e-18 gave -2.67e-07 W, gmin 1e-15 value 1.1e-12 W used",
@@ -1736,7 +1736,7 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__o221ai_1": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A1': 0, 'A2': 0, 'B1': 0, 'B2': 0, 'C1': 1}: gmin 1e-18 gave 9.72e-08 W, gmin 1e-15 value 1.63e-14 W used",
    "leakage: state {'A1': 0, 'A2': 0, 'B1': 0, 'B2': 1, 'C1': 1}: gmin 1e-18 gave 8.83e-08 W, gmin 1e-15 value 2.71e-14 W used",
    "leakage: state {'A1': 0, 'A2': 0, 'B1': 1, 'B2': 1, 'C1': 1}: gmin 1e-18 gave -6.66e-08 W, gmin 1e-15 value 2.71e-14 W used",
@@ -1744,7 +1744,7 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__o221ai_2": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A1': 0, 'A2': 0, 'B1': 0, 'B2': 1, 'C1': 1}: gmin 1e-18 gave -1.53e-07 W, gmin 1e-15 value 1.92e-14 W used",
    "leakage: state {'A1': 0, 'A2': 0, 'B1': 1, 'B2': 0, 'C1': 1}: gmin 1e-18 gave -1.36e-07 W, gmin 1e-15 value 1.14e-14 W used",
    "leakage: state {'A1': 0, 'A2': 0, 'B1': 1, 'B2': 1, 'C1': 0}: gmin 1e-18 gave -1.45e-07 W, gmin 1e-15 value 0 W used",
@@ -1766,7 +1766,7 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__o221ai_4": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A1': 0, 'A2': 0, 'B1': 1, 'B2': 0, 'C1': 1}: gmin 1e-18 gave -2.32e-07 W, gmin 1e-15 value 1.21e-13 W used",
    "leakage: state {'A1': 0, 'A2': 0, 'B1': 1, 'B2': 1, 'C1': 0}: gmin 1e-18 gave -2.2e-07 W, gmin 1e-15 value 5.7e-14 W used",
    "leakage: state {'A1': 0, 'A2': 0, 'B1': 1, 'B2': 1, 'C1': 1}: gmin 1e-18 gave 2.29e-07 W, gmin 1e-15 value 1.23e-13 W used",
@@ -1781,18 +1781,18 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__o22a_1": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: terminal currents balance only to 1.90e-02 (relative)",
    "X max_capacitance 0.07431 -> 0.06615 (x 0.8902)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__o22a_2": [
-   "source: this build",
+   "source: B2.4 open build",
    "X max_capacitance 0.13289 -> 0.12727 (x 0.9577)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__o22a_4": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A1': 0, 'A2': 0, 'B1': 1, 'B2': 1}: gmin 1e-18 gave 2.55e-07 W, gmin 1e-15 value 1.1e-12 W used",
    "leakage: state {'A1': 0, 'A2': 1, 'B1': 1, 'B2': 1}: gmin 1e-18 gave -2.27e-07 W, gmin 1e-15 value 1.36e-12 W used",
    "leakage: state {'A1': 1, 'A2': 0, 'B1': 1, 'B2': 1}: gmin 1e-18 gave 2.31e-07 W, gmin 1e-15 value 7.08e-13 W used",
@@ -1802,13 +1802,13 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__o22ai_1": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: terminal currents balance only to 1.45e-02 (relative)",
    "Y max_capacitance 0.03124 -> 0.02691 (x 0.8613)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__o22ai_2": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A1': 0, 'A2': 0, 'B1': 1, 'B2': 1}: gmin 1e-18 gave 1.19e-07 W, gmin 1e-15 value 5.15e-14 W used",
    "leakage: state {'A1': 0, 'A2': 1, 'B1': 1, 'B2': 1}: gmin 1e-18 gave 1.14e-07 W, default gmin 1e-12 value 1.1e-11 W used",
    "leakage: state {'A1': 1, 'A2': 0, 'B1': 1, 'B2': 1}: gmin 1e-18 gave -1.09e-07 W, default gmin 1e-12 value 1.69e-11 W used",
@@ -1821,7 +1821,7 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__o22ai_4": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A1': 0, 'A2': 0, 'B1': 1, 'B2': 1}: gmin 1e-18 gave -1.96e-07 W, gmin 1e-15 value 4.13e-14 W used",
    "leakage: state {'A1': 0, 'A2': 1, 'B1': 1, 'B2': 1}: gmin 1e-18 gave 1.86e-07 W, gmin 1e-15 value 2.15e-12 W used",
    "leakage: state {'A1': 1, 'A2': 0, 'B1': 1, 'B2': 1}: gmin 1e-18 gave -1.91e-07 W, default gmin 1e-12 value 3.43e-11 W used",
@@ -1834,18 +1834,18 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__o2bb2a_1": [
-   "source: this build",
+   "source: B2.4 open build",
    "X max_capacitance 0.07366 -> 0.06405 (x 0.8696)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__o2bb2a_2": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: terminal currents balance only to 1.11e-02 (relative)",
    "X max_capacitance 0.13349 -> 0.12231 (x 0.9162)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__o2bb2a_4": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A1_N': 0, 'A2_N': 0, 'B1': 1, 'B2': 1}: gmin 1e-18 gave 2.01e-07 W, default gmin 1e-12 value 2.39e-11 W used",
    "leakage: state {'A1_N': 0, 'A2_N': 1, 'B1': 1, 'B2': 1}: gmin 1e-18 gave -1.97e-07 W, default gmin 1e-12 value 2.75e-11 W used",
    "leakage: state {'A1_N': 1, 'A2_N': 0, 'B1': 1, 'B2': 1}: gmin 1e-18 gave -1.94e-07 W, gmin 1e-15 value 8.38e-13 W used",
@@ -1853,12 +1853,12 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__o2bb2ai_1": [
-   "source: this build",
+   "source: B2.4 open build",
    "Y max_capacitance 0.03058 -> 0.02734 (x 0.8942)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__o2bb2ai_2": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A1_N': 0, 'A2_N': 0, 'B1': 1, 'B2': 1}: gmin 1e-18 gave 1.79e-07 W, gmin 1e-15 value 1.08e-12 W used",
    "leakage: state {'A1_N': 0, 'A2_N': 1, 'B1': 0, 'B2': 0}: gmin 1e-18 gave 2.01e-07 W, gmin 1e-15 value 3.42e-14 W used",
    "leakage: state {'A1_N': 0, 'A2_N': 1, 'B1': 1, 'B2': 1}: gmin 1e-18 gave -1.89e-07 W, default gmin 1e-12 value 2.37e-11 W used",
@@ -1868,7 +1868,7 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__o2bb2ai_4": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A1_N': 0, 'A2_N': 0, 'B1': 1, 'B2': 1}: gmin 1e-18 gave -2.38e-07 W, gmin 1e-15 value 2.12e-12 W used",
    "leakage: state {'A1_N': 0, 'A2_N': 1, 'B1': 1, 'B2': 1}: gmin 1e-18 gave -2.43e-07 W, gmin 1e-15 value 2.14e-12 W used",
    "leakage: state {'A1_N': 1, 'A2_N': 0, 'B1': 1, 'B2': 1}: gmin 1e-18 gave 2.34e-07 W, gmin 1e-15 value 2.12e-12 W used",
@@ -1878,7 +1878,7 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__o311a_1": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A1': 1, 'A2': 0, 'A3': 1, 'B1': 0, 'C1': 0}: gmin 1e-18 gave 6.59e-08 W, gmin 1e-15 value 2.86e-13 W used",
    "leakage: state {'A1': 1, 'A2': 0, 'A3': 1, 'B1': 0, 'C1': 1}: gmin 1e-18 gave 1.12e-07 W, gmin 1e-15 value 2.86e-13 W used",
    "leakage: state {'A1': 1, 'A2': 0, 'A3': 1, 'B1': 1, 'C1': 0}: gmin 1e-18 gave -7e-08 W, gmin 1e-15 value 2.89e-13 W used",
@@ -1886,7 +1886,7 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__o311a_2": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A1': 1, 'A2': 0, 'A3': 1, 'B1': 0, 'C1': 0}: gmin 1e-18 gave -8.15e-08 W, gmin 1e-15 value 5.6e-13 W used",
    "leakage: state {'A1': 1, 'A2': 0, 'A3': 1, 'B1': 0, 'C1': 1}: gmin 1e-18 gave -8.61e-08 W, gmin 1e-15 value 5.66e-13 W used",
    "leakage: state {'A1': 1, 'A2': 0, 'A3': 1, 'B1': 1, 'C1': 0}: gmin 1e-18 gave -7.14e-08 W, gmin 1e-15 value 5.6e-13 W used",
@@ -1896,7 +1896,7 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__o311a_4": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A1': 0, 'A2': 1, 'A3': 1, 'B1': 0, 'C1': 0}: gmin 1e-18 gave -2.67e-07 W, default gmin 1e-12 value 1.64e-11 W used",
    "leakage: state {'A1': 0, 'A2': 1, 'A3': 1, 'B1': 0, 'C1': 1}: gmin 1e-18 gave 2.62e-07 W, default gmin 1e-12 value 2.37e-11 W used",
    "leakage: state {'A1': 0, 'A2': 1, 'A3': 1, 'B1': 1, 'C1': 0}: gmin 1e-18 gave -2.48e-07 W, default gmin 1e-12 value 1.65e-11 W used",
@@ -1918,7 +1918,7 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__o311ai_1": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A1': 1, 'A2': 0, 'A3': 1, 'B1': 0, 'C1': 0}: gmin 1e-18 gave 8.49e-08 W, gmin 1e-15 value 0 W used",
    "leakage: state {'A1': 1, 'A2': 0, 'A3': 1, 'B1': 1, 'C1': 0}: gmin 1e-18 gave 4.61e-08 W, gmin 1e-15 value 0 W used",
    "leakage: state {'A1': 1, 'A2': 0, 'A3': 1, 'B1': 1, 'C1': 1}: gmin 1e-18 gave -6.58e-08 W, gmin 1e-15 value 7.92e-13 W used",
@@ -1927,7 +1927,7 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__o311ai_2": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A1': 0, 'A2': 1, 'A3': 1, 'B1': 0, 'C1': 0}: gmin 1e-18 gave 1.66e-07 W, gmin 1e-15 value 0 W used",
    "leakage: state {'A1': 0, 'A2': 1, 'A3': 1, 'B1': 0, 'C1': 1}: gmin 1e-18 gave -1.71e-07 W, gmin 1e-15 value 2.6e-15 W used",
    "leakage: state {'A1': 0, 'A2': 1, 'A3': 1, 'B1': 1, 'C1': 0}: gmin 1e-18 gave -1.64e-07 W, gmin 1e-15 value 0 W used",
@@ -1949,7 +1949,7 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__o311ai_4": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A1': 1, 'A2': 0, 'A3': 1, 'B1': 0, 'C1': 0}: gmin 1e-18 gave 3.04e-07 W, gmin 1e-15 value 5.6e-14 W used",
    "leakage: state {'A1': 1, 'A2': 0, 'A3': 1, 'B1': 0, 'C1': 1}: gmin 1e-18 gave 3.02e-07 W, gmin 1e-15 value 7.44e-14 W used",
    "leakage: state {'A1': 1, 'A2': 0, 'A3': 1, 'B1': 1, 'C1': 0}: gmin 1e-18 gave -2.83e-07 W, gmin 1e-15 value 6.34e-14 W used",
@@ -1967,21 +1967,21 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__o31a_1": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A1': 1, 'A2': 0, 'A3': 1, 'B1': 0}: gmin 1e-18 gave 7.03e-08 W, gmin 1e-15 value 2.72e-13 W used",
    "leakage: state {'A1': 1, 'A2': 0, 'A3': 1, 'B1': 1}: gmin 1e-18 gave -5.28e-08 W, gmin 1e-15 value 4.17e-13 W used",
    "X max_capacitance 0.07236 -> 0.06272 (x 0.8667)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__o31a_2": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A1': 1, 'A2': 0, 'A3': 1, 'B1': 0}: gmin 1e-18 gave 5.36e-08 W, gmin 1e-15 value 5.35e-13 W used",
    "leakage: state {'A1': 1, 'A2': 0, 'A3': 1, 'B1': 1}: gmin 1e-18 gave -4.51e-08 W, gmin 1e-15 value 6.84e-13 W used",
    "X max_capacitance 0.12254 -> 0.11467 (x 0.9358)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__o31a_4": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A1': 0, 'A2': 1, 'A3': 1, 'B1': 0}: gmin 1e-18 gave -1.9e-07 W, gmin 1e-15 value 1.1e-12 W used",
    "leakage: state {'A1': 0, 'A2': 1, 'A3': 1, 'B1': 1}: gmin 1e-18 gave 1.76e-07 W, gmin 1e-15 value 1.39e-12 W used",
    "leakage: state {'A1': 1, 'A2': 0, 'A3': 1, 'B1': 0}: gmin 1e-18 gave -2.03e-07 W, default gmin 1e-12 value 1.64e-11 W used",
@@ -1995,14 +1995,14 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__o31ai_1": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A1': 1, 'A2': 0, 'A3': 1, 'B1': 0}: gmin 1e-18 gave 4.8e-08 W, gmin 1e-15 value 1.3e-14 W used",
    "leakage: state {'A1': 1, 'A2': 0, 'A3': 1, 'B1': 1}: gmin 1e-18 gave 5.42e-08 W, gmin 1e-15 value 5.39e-13 W used",
    "Y max_capacitance 0.01752 -> 0.01487 (x 0.8489)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__o31ai_2": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A1': 1, 'A2': 0, 'A3': 1, 'B1': 0}: gmin 1e-18 gave 1.31e-07 W, gmin 1e-15 value 0 W used",
    "leakage: state {'A1': 1, 'A2': 0, 'A3': 1, 'B1': 1}: gmin 1e-18 gave 1.19e-07 W, gmin 1e-15 value 1.06e-12 W used",
    "leakage: state {'A1': 1, 'A2': 1, 'A3': 0, 'B1': 0}: gmin 1e-18 gave 1.27e-07 W, gmin 1e-15 value 0 W used",
@@ -2014,7 +2014,7 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__o31ai_4": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A1': 0, 'A2': 1, 'A3': 1, 'B1': 0}: gmin 1e-18 gave -1.83e-07 W, gmin 1e-15 value 3.15e-14 W used",
    "leakage: state {'A1': 0, 'A2': 1, 'A3': 1, 'B1': 1}: gmin 1e-18 gave 1.72e-07 W, gmin 1e-15 value 1.62e-12 W used",
    "leakage: state {'A1': 1, 'A2': 0, 'A3': 1, 'B1': 0}: gmin 1e-18 gave -1.83e-07 W, gmin 1e-15 value 3.15e-14 W used",
@@ -2027,7 +2027,7 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__o32a_1": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A1': 1, 'A2': 0, 'A3': 1, 'B1': 0, 'B2': 1}: gmin 1e-18 gave 5.4e-08 W, gmin 1e-15 value 6.9e-13 W used",
    "leakage: state {'A1': 1, 'A2': 0, 'A3': 1, 'B1': 1, 'B2': 0}: gmin 1e-18 gave -5.69e-08 W, gmin 1e-15 value 3.55e-13 W used",
    "leakage: state {'A1': 1, 'A2': 0, 'A3': 1, 'B1': 1, 'B2': 1}: gmin 1e-18 gave 5.75e-08 W, gmin 1e-15 value 6.87e-13 W used",
@@ -2036,7 +2036,7 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__o32a_2": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A1': 1, 'A2': 0, 'A3': 1, 'B1': 0, 'B2': 0}: gmin 1e-18 gave 7.31e-08 W, gmin 1e-15 value 5.62e-13 W used",
    "leakage: state {'A1': 1, 'A2': 0, 'A3': 1, 'B1': 0, 'B2': 1}: gmin 1e-18 gave -6.2e-08 W, gmin 1e-15 value 6.98e-13 W used",
    "leakage: state {'A1': 1, 'A2': 0, 'A3': 1, 'B1': 1, 'B2': 0}: gmin 1e-18 gave -6.66e-08 W, gmin 1e-15 value 3.63e-13 W used",
@@ -2046,7 +2046,7 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__o32a_4": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A1': 0, 'A2': 0, 'A3': 0, 'B1': 1, 'B2': 1}: gmin 1e-18 gave -1.69e-07 W, default gmin 1e-12 value 3.97e-11 W used",
    "leakage: state {'A1': 0, 'A2': 0, 'A3': 1, 'B1': 1, 'B2': 1}: gmin 1e-18 gave -1.65e-07 W, gmin 1e-15 value 1.38e-12 W used",
    "leakage: state {'A1': 0, 'A2': 1, 'A3': 0, 'B1': 1, 'B2': 1}: gmin 1e-18 gave -1.44e-07 W, gmin 1e-15 value 7.22e-13 W used",
@@ -2069,7 +2069,7 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__o32ai_1": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A1': 1, 'A2': 0, 'A3': 1, 'B1': 0, 'B2': 0}: gmin 1e-18 gave 4.64e-08 W, gmin 1e-15 value 1.43e-14 W used",
    "leakage: state {'A1': 1, 'A2': 0, 'A3': 1, 'B1': 0, 'B2': 1}: gmin 1e-18 gave -3.95e-08 W, gmin 1e-15 value 5.41e-13 W used",
    "leakage: state {'A1': 1, 'A2': 0, 'A3': 1, 'B1': 1, 'B2': 0}: gmin 1e-18 gave 5.89e-08 W, gmin 1e-15 value 2.73e-13 W used",
@@ -2078,7 +2078,7 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__o32ai_2": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A1': 0, 'A2': 0, 'A3': 0, 'B1': 1, 'B2': 1}: gmin 1e-18 gave -1.51e-07 W, gmin 1e-15 value 0 W used",
    "leakage: state {'A1': 0, 'A2': 0, 'A3': 1, 'B1': 1, 'B2': 1}: gmin 1e-18 gave 1.39e-07 W, gmin 1e-15 value 1.04e-12 W used",
    "leakage: state {'A1': 0, 'A2': 1, 'A3': 0, 'B1': 1, 'B2': 1}: gmin 1e-18 gave -1.38e-07 W, gmin 1e-15 value 5.27e-13 W used",
@@ -2103,7 +2103,7 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__o32ai_4": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A1': 0, 'A2': 0, 'A3': 0, 'B1': 1, 'B2': 1}: gmin 1e-18 gave -2.42e-07 W, gmin 1e-15 value 5.75e-14 W used",
    "leakage: state {'A1': 1, 'A2': 0, 'A3': 1, 'B1': 0, 'B2': 0}: gmin 1e-18 gave 2.61e-07 W, gmin 1e-15 value 1.14e-14 W used",
    "leakage: state {'A1': 1, 'A2': 0, 'A3': 1, 'B1': 0, 'B2': 1}: gmin 1e-18 gave 2.43e-07 W, gmin 1e-15 value 2.14e-12 W used",
@@ -2115,7 +2115,7 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__o41ai_1": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A1': 0, 'A2': 1, 'A3': 0, 'A4': 1, 'B1': 0}: gmin 1e-18 gave -4.57e-08 W, gmin 1e-15 value 1.02e-14 W used",
    "leakage: state {'A1': 0, 'A2': 1, 'A3': 0, 'A4': 1, 'B1': 1}: gmin 1e-18 gave -4.91e-08 W, default gmin 1e-12 value 5.67e-12 W used",
    "leakage: state {'A1': 1, 'A2': 0, 'A3': 0, 'A4': 1, 'B1': 0}: gmin 1e-18 gave -4.06e-08 W, gmin 1e-15 value 1.02e-14 W used",
@@ -2130,7 +2130,7 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__o41ai_2": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A1': 0, 'A2': 0, 'A3': 1, 'A4': 1, 'B1': 1}: gmin 1e-18 gave 1.72e-07 W, gmin 1e-15 value 1.09e-12 W used",
    "leakage: state {'A1': 0, 'A2': 1, 'A3': 0, 'A4': 1, 'B1': 0}: gmin 1e-18 gave 1.86e-07 W, gmin 1e-15 value 4.96e-15 W used",
    "leakage: state {'A1': 0, 'A2': 1, 'A3': 0, 'A4': 1, 'B1': 1}: gmin 1e-18 gave 1.73e-07 W, gmin 1e-15 value 1.08e-12 W used",
@@ -2156,7 +2156,7 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__o41ai_4": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A1': 0, 'A2': 1, 'A3': 0, 'A4': 1, 'B1': 0}: gmin 1e-18 gave -2.75e-07 W, gmin 1e-15 value 0 W used",
    "leakage: state {'A1': 0, 'A2': 1, 'A3': 0, 'A4': 1, 'B1': 1}: gmin 1e-18 gave 2.61e-07 W, gmin 1e-15 value 1.59e-12 W used",
    "leakage: state {'A1': 0, 'A2': 1, 'A3': 1, 'A4': 1, 'B1': 1}: gmin 1e-18 gave 2.46e-07 W, gmin 1e-15 value 1.59e-12 W used",
@@ -2174,53 +2174,53 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__or2_1": [
-   "source: this build",
+   "source: B2.4 open build",
    "X max_capacitance 0.06896 -> 0.06427 (x 0.9320)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__or2_2": [
-   "source: this build",
+   "source: B2.4 open build",
    "X max_capacitance 0.12637 -> 0.11522 (x 0.9118)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__or2_4": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A': 1, 'B': 1}: gmin 1e-18 gave -1.06e-07 W, gmin 1e-15 value 6.79e-13 W used",
    "leakage: terminal currents balance only to 1.01e-02 (relative)",
    "X max_capacitance 0.24258 -> 0.23889 (x 0.9848)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__or2b_1": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: terminal currents balance only to 1.00e-02 (relative)",
    "X max_capacitance 0.0758 -> 0.06408 (x 0.8454)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__or2b_2": [
-   "source: this build",
+   "source: B2.4 open build",
    "X max_capacitance 0.11614 -> 0.11474 (x 0.9880)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__or2b_4": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A': 1, 'B_N': 0}: gmin 1e-18 gave -1.84e-07 W, gmin 1e-15 value 6.89e-13 W used",
    "leakage: terminal currents balance only to 1.01e-02 (relative)",
    "X max_capacitance 0.25015 -> 0.24264 (x 0.9700)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__or3_1": [
-   "source: this build",
+   "source: B2.4 open build",
    "X max_capacitance 0.07328 -> 0.06485 (x 0.8850)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__or3_2": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A': 1, 'B': 0, 'C': 1}: gmin 1e-18 gave 4.6e-08 W, gmin 1e-15 value 3.43e-13 W used",
    "X max_capacitance 0.13414 -> 0.12602 (x 0.9394)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__or3_4": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A': 0, 'B': 1, 'C': 1}: gmin 1e-18 gave -1.45e-07 W, gmin 1e-15 value 6.87e-13 W used",
    "leakage: state {'A': 1, 'B': 0, 'C': 1}: gmin 1e-18 gave -1.49e-07 W, gmin 1e-15 value 6.9e-13 W used",
    "leakage: state {'A': 1, 'B': 1, 'C': 0}: gmin 1e-18 gave 1.28e-07 W, default gmin 1e-12 value 2.19e-11 W used",
@@ -2229,19 +2229,19 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__or3b_1": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A': 1, 'B': 0, 'C_N': 0}: gmin 1e-18 gave -9.6e-08 W, gmin 1e-15 value 3.52e-13 W used",
    "X max_capacitance 0.07461 -> 0.06395 (x 0.8571)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__or3b_2": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A': 1, 'B': 0, 'C_N': 0}: gmin 1e-18 gave 4.62e-08 W, gmin 1e-15 value 3.57e-13 W used",
    "X max_capacitance 0.11554 -> 0.1154 (x 0.9987)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__or3b_4": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A': 0, 'B': 1, 'C_N': 0}: gmin 1e-18 gave 1.58e-07 W, gmin 1e-15 value 6.95e-13 W used",
    "leakage: state {'A': 1, 'B': 0, 'C_N': 0}: gmin 1e-18 gave 1.66e-07 W, gmin 1e-15 value 7e-13 W used",
    "leakage: state {'A': 1, 'B': 1, 'C_N': 0}: gmin 1e-18 gave 1.56e-07 W, gmin 1e-15 value 7.02e-13 W used",
@@ -2250,7 +2250,7 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__or4_1": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A': 1, 'B': 0, 'C': 0, 'D': 1}: gmin 1e-18 gave 3.98e-08 W, gmin 1e-15 value 3.53e-13 W used",
    "leakage: state {'A': 1, 'B': 0, 'C': 1, 'D': 0}: gmin 1e-18 gave -3.84e-08 W, gmin 1e-15 value 1.7e-14 W used",
    "leakage: state {'A': 1, 'B': 0, 'C': 1, 'D': 1}: gmin 1e-18 gave 4.47e-08 W, gmin 1e-15 value 3.53e-13 W used",
@@ -2260,7 +2260,7 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__or4_2": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A': 0, 'B': 1, 'C': 0, 'D': 1}: gmin 1e-18 gave 5.38e-08 W, gmin 1e-15 value 3.64e-13 W used",
    "leakage: state {'A': 1, 'B': 0, 'C': 0, 'D': 1}: gmin 1e-18 gave 5.09e-08 W, gmin 1e-15 value 3.64e-13 W used",
    "leakage: state {'A': 1, 'B': 0, 'C': 1, 'D': 0}: gmin 1e-18 gave 6.02e-08 W, gmin 1e-15 value 2.65e-14 W used",
@@ -2271,7 +2271,7 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__or4_4": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A': 0, 'B': 0, 'C': 1, 'D': 1}: gmin 1e-18 gave -1.53e-07 W, gmin 1e-15 value 6.6e-13 W used",
    "leakage: state {'A': 0, 'B': 1, 'C': 0, 'D': 1}: gmin 1e-18 gave -1.63e-07 W, gmin 1e-15 value 6.6e-13 W used",
    "leakage: state {'A': 0, 'B': 1, 'C': 1, 'D': 1}: gmin 1e-18 gave -1.45e-07 W, gmin 1e-15 value 6.62e-13 W used",
@@ -2287,7 +2287,7 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__or4b_1": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A': 1, 'B': 0, 'C': 0, 'D_N': 0}: gmin 1e-18 gave 5.74e-08 W, gmin 1e-15 value 3.23e-13 W used",
    "leakage: state {'A': 1, 'B': 0, 'C': 1, 'D_N': 0}: gmin 1e-18 gave -6.21e-08 W, gmin 1e-15 value 3.26e-13 W used",
    "leakage: state {'A': 1, 'B': 0, 'C': 1, 'D_N': 1}: gmin 1e-18 gave -6.49e-08 W, gmin 1e-15 value 7.18e-14 W used",
@@ -2296,7 +2296,7 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__or4b_2": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A': 0, 'B': 1, 'C': 0, 'D_N': 0}: gmin 1e-18 gave -5.13e-08 W, gmin 1e-15 value 3.4e-13 W used",
    "leakage: state {'A': 1, 'B': 0, 'C': 0, 'D_N': 0}: gmin 1e-18 gave 5.69e-08 W, gmin 1e-15 value 3.4e-13 W used",
    "leakage: state {'A': 1, 'B': 0, 'C': 1, 'D_N': 0}: gmin 1e-18 gave 5.65e-08 W, gmin 1e-15 value 3.37e-13 W used",
@@ -2306,7 +2306,7 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__or4b_4": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A': 0, 'B': 0, 'C': 1, 'D_N': 0}: gmin 1e-18 gave -1.9e-07 W, gmin 1e-15 value 7.28e-13 W used",
    "leakage: state {'A': 0, 'B': 1, 'C': 0, 'D_N': 0}: gmin 1e-18 gave -1.91e-07 W, gmin 1e-15 value 7.23e-13 W used",
    "leakage: state {'A': 0, 'B': 1, 'C': 1, 'D_N': 0}: gmin 1e-18 gave -1.79e-07 W, gmin 1e-15 value 7.21e-13 W used",
@@ -2321,7 +2321,7 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__xnor2_1": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: terminal currents balance only to 1.06e-02 (relative)",
    "internal_power A related None when None: no qualifying state for power arc A -> None; written as 0 (the switching arcs carry the energy)",
    "internal_power A related None when None: no qualifying state for power arc A -> None; written as 0 (the switching arcs carry the energy)",
@@ -2331,7 +2331,7 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__xnor2_2": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A': 1, 'B': 1}: gmin 1e-18 gave 7.4e-08 W, default gmin 1e-12 value 1.09e-11 W used",
    "leakage: terminal currents balance only to 1.02e-02 (relative)",
    "internal_power A related None when None: no qualifying state for power arc A -> None; written as 0 (the switching arcs carry the energy)",
@@ -2342,7 +2342,7 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__xnor2_4": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: state {'A': 1, 'B': 1}: gmin 1e-18 gave -1.43e-07 W, gmin 1e-15 value 2.92e-13 W used",
    "internal_power A related None when None: no qualifying state for power arc A -> None; written as 0 (the switching arcs carry the energy)",
    "internal_power A related None when None: no qualifying state for power arc A -> None; written as 0 (the switching arcs carry the energy)",
@@ -2352,7 +2352,7 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__xnor3_1": [
-   "source: this build",
+   "source: B2.4 open build",
    "internal_power A related None when None: no qualifying state for power arc A -> None; written as 0 (the switching arcs carry the energy)",
    "internal_power A related None when None: no qualifying state for power arc A -> None; written as 0 (the switching arcs carry the energy)",
    "internal_power B related None when None: no qualifying state for power arc B -> None; written as 0 (the switching arcs carry the energy)",
@@ -2363,7 +2363,7 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__xnor3_2": [
-   "source: this build",
+   "source: B2.4 open build",
    "internal_power A related None when None: no qualifying state for power arc A -> None; written as 0 (the switching arcs carry the energy)",
    "internal_power A related None when None: no qualifying state for power arc A -> None; written as 0 (the switching arcs carry the energy)",
    "internal_power B related None when None: no qualifying state for power arc B -> None; written as 0 (the switching arcs carry the energy)",
@@ -2374,7 +2374,7 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__xnor3_4": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: terminal currents balance only to 1.31e-02 (relative)",
    "internal_power A related None when None: no qualifying state for power arc A -> None; written as 0 (the switching arcs carry the energy)",
    "internal_power A related None when None: no qualifying state for power arc A -> None; written as 0 (the switching arcs carry the energy)",
@@ -2386,7 +2386,7 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__xor2_1": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: terminal currents balance only to 1.27e-02 (relative)",
    "internal_power A related None when None: no qualifying state for power arc A -> None; written as 0 (the switching arcs carry the energy)",
    "internal_power A related None when None: no qualifying state for power arc A -> None; written as 0 (the switching arcs carry the energy)",
@@ -2396,28 +2396,28 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__xor2_2": [
-   "source: this build",
+   "source: B2.5 open build",
    "leakage: terminal currents balance only to 3.25e-02 (relative)",
    "internal_power A related None when None: no qualifying state for power arc A -> None; written as 0 (the switching arcs carry the energy)",
    "internal_power A related None when None: no qualifying state for power arc A -> None; written as 0 (the switching arcs carry the energy)",
    "internal_power B related None when None: no qualifying state for power arc B -> None; written as 0 (the switching arcs carry the energy)",
    "internal_power B related None when None: no qualifying state for power arc B -> None; written as 0 (the switching arcs carry the energy)",
-   "X max_capacitance 0.06114 -> 0.06036 (x 0.9872)",
+   "X max_capacitance 0.06114 -> 0.06036 (x 0.9873)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__xor2_4": [
-   "source: this build",
-   "leakage: state {'A': 1, 'B': 1}: gmin 1e-18 gave 2.14e-07 W, default gmin 1e-12 value 3.7e-11 W used",
+   "source: B2.5 open build",
+   "leakage: state {'A': 1, 'B': 1}: gmin 1e-18 gave 2.15e-07 W, default gmin 1e-12 value 3.7e-11 W used",
    "leakage: terminal currents balance only to 2.50e-02 (relative)",
    "internal_power A related None when None: no qualifying state for power arc A -> None; written as 0 (the switching arcs carry the energy)",
    "internal_power A related None when None: no qualifying state for power arc A -> None; written as 0 (the switching arcs carry the energy)",
    "internal_power B related None when None: no qualifying state for power arc B -> None; written as 0 (the switching arcs carry the energy)",
    "internal_power B related None when None: no qualifying state for power arc B -> None; written as 0 (the switching arcs carry the energy)",
-   "X max_capacitance 0.11425 -> 0.11461 (x 1.0032)",
+   "X max_capacitance 0.11425 -> 0.11462 (x 1.0032)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__xor3_1": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: terminal currents balance only to 1.12e-02 (relative)",
    "internal_power A related None when None: no qualifying state for power arc A -> None; written as 0 (the switching arcs carry the energy)",
    "internal_power A related None when None: no qualifying state for power arc A -> None; written as 0 (the switching arcs carry the energy)",
@@ -2429,7 +2429,7 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__xor3_2": [
-   "source: this build",
+   "source: B2.4 open build",
    "leakage: terminal currents balance only to 1.28e-02 (relative)",
    "internal_power A related None when None: no qualifying state for power arc A -> None; written as 0 (the switching arcs carry the energy)",
    "internal_power A related None when None: no qualifying state for power arc A -> None; written as 0 (the switching arcs carry the energy)",
@@ -2441,7 +2441,7 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__xor3_4": [
-   "source: this build",
+   "source: B2.4 open build",
    "internal_power A related None when None: no qualifying state for power arc A -> None; written as 0 (the switching arcs carry the energy)",
    "internal_power A related None when None: no qualifying state for power arc A -> None; written as 0 (the switching arcs carry the energy)",
    "internal_power B related None when None: no qualifying state for power arc B -> None; written as 0 (the switching arcs carry the energy)",
@@ -2452,7 +2452,7 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__diode_2": [
-   "source: this build",
+   "source: B2.4 open build",
    "generated group (not in the structure Liberty)"
   ]
  }

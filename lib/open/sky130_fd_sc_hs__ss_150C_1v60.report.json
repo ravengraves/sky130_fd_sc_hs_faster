@@ -364,13 +364,13 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__and2_2": [
-   "source: B2 open build (same code and settings, byte-identical extracted netlist)",
-   "X max_capacitance 0.19886 -> 0.1876 (x 0.9434)",
+   "source: B2.5 open build",
+   "X max_capacitance 0.19886 -> 0.18498 (x 0.9302)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__and2_4": [
-   "source: this build",
-   "X max_capacitance 0.3721 -> 0.36218 (x 0.9733)",
+   "source: B2.5 open build",
+   "X max_capacitance 0.3721 -> 0.35722 (x 0.9600)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__and2b_1": [
@@ -577,17 +577,17 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__dfxtp_2": [
-   "source: this build",
+   "source: B2.5 open build",
    "CLK min_pulse_width_high: not measured, shipped 0.22387 kept",
    "CLK min_pulse_width_low: not measured, shipped 0.26656 kept",
-   "Q max_capacitance 0.20384 -> 0.18968 (x 0.9305)",
+   "Q max_capacitance 0.20384 -> 0.1897 (x 0.9306)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__dfxtp_4": [
-   "source: this build",
+   "source: B2.5 open build",
    "CLK min_pulse_width_high: not measured, shipped 0.24049 kept",
    "CLK min_pulse_width_low: not measured, shipped 0.29914 kept",
-   "Q max_capacitance 0.37119 -> 0.3663 (x 0.9868)",
+   "Q max_capacitance 0.37119 -> 0.36616 (x 0.9864)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__dlygate4sd1_1": [
@@ -652,8 +652,8 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__inv_2": [
-   "source: B2 open build (same code and settings, byte-identical extracted netlist)",
-   "Y max_capacitance 0.21462 -> 0.19448 (x 0.9061)",
+   "source: B2.5 open build",
+   "Y max_capacitance 0.21462 -> 0.19441 (x 0.9058)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__inv_4": [
@@ -702,27 +702,27 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__mux2i_2": [
-   "source: B2 open build (same code and settings, byte-identical extracted netlist)",
+   "source: B2.5 open build",
    "Y max_capacitance 0.09477 -> 0.09223 (x 0.9732)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__mux2i_4": [
-   "source: B2 open build (same code and settings, byte-identical extracted netlist)",
+   "source: B2.5 open build",
    "Y max_capacitance 0.17643 -> 0.1729 (x 0.9800)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__mux4_2": [
-   "source: this build",
+   "source: B2.5 open build",
    "X max_capacitance 0.19584 -> 0.18208 (x 0.9298)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__nand2_1": [
-   "source: B2 open build (same code and settings, byte-identical extracted netlist)",
-   "Y max_capacitance 0.09785 -> 0.08885 (x 0.9080)",
+   "source: B2.5 open build",
+   "Y max_capacitance 0.09785 -> 0.0889 (x 0.9085)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__nand2_2": [
-   "source: this build",
+   "source: B2.5 open build",
    "Y max_capacitance 0.19487 -> 0.1864 (x 0.9565)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
@@ -732,18 +732,18 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__nand2_8": [
-   "source: B2 open build (same code and settings, byte-identical extracted netlist)",
-   "Y max_capacitance 0.46062 -> 0.43371 (x 0.9416)",
+   "source: B2.5 open build",
+   "Y max_capacitance 0.46062 -> 0.43367 (x 0.9415)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__nand2_12": [
-   "source: B2 open build (same code and settings, byte-identical extracted netlist)",
-   "Y max_capacitance 0.65479 -> 0.62009 (x 0.9470)",
+   "source: B2.5 open build",
+   "Y max_capacitance 0.65479 -> 0.62007 (x 0.9470)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__nand2_16": [
-   "source: B2 open build (same code and settings, byte-identical extracted netlist)",
-   "Y max_capacitance 0.90911 -> 0.86583 (x 0.9524)",
+   "source: B2.5 open build",
+   "Y max_capacitance 0.90911 -> 0.86579 (x 0.9524)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__nand2b_1": [
@@ -767,8 +767,8 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__nand3_2": [
-   "source: B2 open build (same code and settings, byte-identical extracted netlist)",
-   "Y max_capacitance 0.13765 -> 0.13344 (x 0.9694)",
+   "source: B2.5 open build",
+   "Y max_capacitance 0.13765 -> 0.1338 (x 0.9720)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__nand3_4": [
@@ -797,8 +797,8 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__nand4_2": [
-   "source: this build",
-   "Y max_capacitance 0.12151 -> 0.11428 (x 0.9405)",
+   "source: B2.5 open build",
+   "Y max_capacitance 0.12151 -> 0.11476 (x 0.9444)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__nand4_4": [
@@ -1406,21 +1406,21 @@
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__xor2_2": [
-   "source: B2 open build (same code and settings, byte-identical extracted netlist)",
+   "source: B2.5 open build",
    "internal_power A related None when None: no qualifying state for power arc A -> None; written as 0 (the switching arcs carry the energy)",
    "internal_power A related None when None: no qualifying state for power arc A -> None; written as 0 (the switching arcs carry the energy)",
    "internal_power B related None when None: no qualifying state for power arc B -> None; written as 0 (the switching arcs carry the energy)",
    "internal_power B related None when None: no qualifying state for power arc B -> None; written as 0 (the switching arcs carry the energy)",
-   "X max_capacitance 0.09208 -> 0.08995 (x 0.9768)",
+   "X max_capacitance 0.09208 -> 0.08937 (x 0.9706)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__xor2_4": [
-   "source: this build",
+   "source: B2.5 open build",
    "internal_power A related None when None: no qualifying state for power arc A -> None; written as 0 (the switching arcs carry the energy)",
    "internal_power A related None when None: no qualifying state for power arc A -> None; written as 0 (the switching arcs carry the energy)",
    "internal_power B related None when None: no qualifying state for power arc B -> None; written as 0 (the switching arcs carry the energy)",
    "internal_power B related None when None: no qualifying state for power arc B -> None; written as 0 (the switching arcs carry the energy)",
-   "X max_capacitance 0.16877 -> 0.16856 (x 0.9988)",
+   "X max_capacitance 0.16877 -> 0.16857 (x 0.9988)",
    "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
   ],
   "sky130_fd_sc_hs__xor3_1": [

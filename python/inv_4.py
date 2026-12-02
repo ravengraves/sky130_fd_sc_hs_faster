@@ -1,7 +1,20 @@
-"""sky130_fd_sc_hs__inv_4 of sky130_faster B2.4: hand-drawn layout in place of SkyWater's.
+"""sky130_fd_sc_hs__inv_4 of sky130_faster B2.5: hand-drawn layout in place of SkyWater's (the B2.4 drawing).
 
 Drawn from scratch by the generator below; same name, pins, logic function and footprint as SkyWater's
 cell (5 sites, 2.4 x 3.33 um), so it abuts every library cell.
+B2.5 keeps the B2.4 drawing (the default, = `build(**B24)`). A B2.5 drawing with the gate contact in the middle
+of the plate (`build(**B25_TRIAL)`) was 0.3 to 0.6 % faster in context and simpler (130 -> 126 on the vertex
+count), but leaves pin A one on-grid landing instead of two; the user decided that pin access is worth more
+(2026-12-02). The trial, for the record:
+  * The poly contact sits on the plate in the middle of the cell (x = 1200, y = 1465), between the two
+    output columns, instead of on a poly tab left of the first column: the four gates are fed from the
+    centre (the two outer columns are 0.65 um of plate away instead of up to 1.46 um).
+  * Pin A is a 340 x 340 nm li1 rectangle over that contact, on the met2 track x = 1200 with a landing on
+    the met1 track y = 1295 (B2.4: a 330 x 590 nm pad at x = 240 with two landings).
+  * The li1 bar that joins the two output columns is 170 nm tall, above the A pad (B2.4: 460 nm tall,
+    lying on the poly plate).
+  * Measured (DESIGN_NOTES.md): a third p-row drain contact or a second n-row one costs delay at the cell's
+    loads (21 / 38 fF).
 
 Against SkyWater: 8 transistors (stock 8), total W 7.58 um (stock 7.44 um).
 
@@ -78,9 +91,14 @@ def spread(lo, hi, count, pitch=340):
     return [int(round((lo + (hi - lo) * i / (count - 1)) / 5)) * 5 for i in range(count)]
 
 
+B24 = dict(a_mid=0, bar=(1190, 1650), a_pad=None, a_y=None, band=False)    # the B2.4 drawing: build(**B24)
+# the B2.5 trial that the user declined (pin A: one on-grid landing): build(**B25_TRIAL)
+B25_TRIAL = dict(a_mid=1, bar=(1720, 1890), a_pad=(1030, 1210, 1370, 1550), a_y=1465, band=True)
+
+
 def build(name="sky130_fd_sc_hs__inv_4", *, wn=640, wp=1255, end=260, gd=350, p_drain=2, n_drain=1,
           p_src=3, n_src=2, plate=(1150, 1765), bar=(1190, 1650), y_pin="bar", ystrip=170,
-          a_pad=None, supply_met1=0, strap_p=140, strap_n=0, a_mid=0, a_y=None):
+          a_pad=None, supply_met1=0, strap_p=140, strap_n=0, a_mid=0, a_y=None, band=False):
     """Four-finger inverter. Sizes in nm.
 
     wn, wp     NMOS and PMOS finger widths
@@ -127,7 +145,7 @@ def build(name="sky130_fd_sc_hs__inv_4", *, wn=640, wp=1255, end=260, gd=350, p_
         b.fet(f"MN{i}", "nfet_01v8_lvt", nets_n[i + 1], "A", nets_n[i], "VNB", x=x, y=N_BOTTOM, w=wn,
               sd=sd, poly=(130, plate[1] - n_top))
     b.rect("lvtn", 190, 190, WIDTH - 190, n_top + 190)
-    b.rect("npc", 0, 1230, WIDTH, 1700)
+    b.rect("npc", 0, min(1230, a_y - 185) if band and a_mid else 1230, WIDTH, 1700)
     half = ystrip // 2
     if a_mid:
         a_y = n_top + 190 + 85 if a_y is None else a_y
@@ -137,8 +155,9 @@ def build(name="sky130_fd_sc_hs__inv_4", *, wn=640, wp=1255, end=260, gd=350, p_
         cxs = spread(a_pad[0] + 85 + 80, a_pad[2] - 85 - 80, a_mid)
         b.rect("poly", xs[0], plate[0], xs[3] + LENGTH, plate[1])
         for cx in cxs:
-            b.rect("poly", cx - 165, a_y - 135, cx + 165, a_y + 135)
-            b.rect("npc", cx - 185, a_y - 185, cx + 185, 1230)
+            if not band:           # B2.5 (band): the contact sits on the plate under one npc band, no extra shapes
+                b.rect("poly", cx - 165, a_y - 135, cx + 165, a_y + 135)
+                b.rect("npc", cx - 185, a_y - 185, cx + 185, 1230)
             b.cut("licon", cx, a_y)
         b.rect("li1", *a_pad)
         xm = cxs[len(cxs) // 2]
@@ -157,7 +176,8 @@ def build(name="sky130_fd_sc_hs__inv_4", *, wn=640, wp=1255, end=260, gd=350, p_
     n_lo, n_hi = N_BOTTOM + 60 + 85, n_top - 60 - 85
     p_lo, p_hi = p_bottom + 60 + 85, P_TOP - 60 - 85
     # supply straps stop 170 nm short of the A pad (left end) and of the output bar
-    p_low_a = max(p_lo, (bar[1] if a_mid else a_pad[3]) + 170 + 165)
+    # (with the contact in the middle and band=True the end straps are clear of the bar and run full height)
+    p_low_a = p_lo if (a_mid and band) else max(p_lo, (bar[1] if a_mid else a_pad[3]) + 170 + 165)
     p_low_bar = max(p_lo, bar[1] + 170 + 165)
     n_high_bar = min(n_hi, bar[0] - 170 - 165)
     for k in (0, 2, 4):
@@ -166,7 +186,7 @@ def build(name="sky130_fd_sc_hs__inv_4", *, wn=640, wp=1255, end=260, gd=350, p_
         lim0 = jx[k - 1] + half + 170 if k else x0
         lim1 = jx[k + 1] - half - 170 if k < 4 else x1
         wide = {e: (max(lim0, min(x0, x - 85 - e)), min(lim1, max(x1, x + 85 + e))) for e in (strap_p, strap_n)}
-        pys = spread(p_low_a if k == 0 else p_low_bar, p_hi, p_src)
+        pys = spread(p_low_a if (k == 0 or (k == 4 and a_mid and band)) else p_low_bar, p_hi, p_src)
         under_pad = (k == 0) != bool(a_mid)       # the A pad lies over the n strap of this junction
         nys = spread(n_lo, min(n_high_bar, a_pad[1] - 170 - 165) if under_pad else n_high_bar, n_src)
         b.cuts("licon", [(x, y) for y in nys + pys])

@@ -1,4 +1,19 @@
-"""sky130_fd_sc_hs__dfxtp_4 of sky130_faster B2.4: hand-drawn layout in place of SkyWater's, CLK and D re-drawn in B2.4 for router pin access.
+"""sky130_fd_sc_hs__dfxtp_4 of sky130_faster B2.5: hand-drawn layout in place of SkyWater's, CLK and D re-drawn in B2.4 for router pin access, gate plates and plain met1 legs in B2.5.
+
+B2.5 (the default; `build(**B24)` rebuilds the B2.4 cell, checked against the release GDS):
+  * The poly that joins the four Q-driver gates and the poly that joins the two slave-inverter gates are plates
+    from the contact pad's lower edge (y = 1350) up to 75 nm below the PMOS row (B2.4: 170 nm bars): the far
+    columns are fed through fewer squares of poly. CLK to Q is 0.2 to 0.4 % faster in context.
+  * The met1 legs of the nodes m, s, mb and c are as wide as their contact pads (230 nm): plain rectangles
+    instead of 140 nm legs with pads at the ends (549 -> 517 on the vertex count; with the legs CLK to Q is
+    still 0.1 to 0.4 % faster). The mb leg is then 170 nm from the pad of the master-inverter gate contact
+    (B2.4: 215 nm; the rule is 140 nm).
+  * Bends of poly + li1 are unchanged (105), so this is not "simpler" by the strict gate of the first pass; the
+    user adopted it on 2026-12-02.
+  * Cleanup: the CLK pin is 5 nm wider on the left and the D pin 5 nm wider on the right, which puts the met2
+    tracks x = 240 and x = 2160 inside them, and the li1 bar that joins the two Q strips sits on the met1 track
+    y = 1665 (B2.4: 100 nm higher). Each pin now has one on-grid via landing (B2.4: none; Q also 1,467 via
+    positions instead of 557). No measurable delay change. Transistors and everything else are B2.4's.
 
 Drawn from scratch by the generator below; same name, pins, logic function and footprint as SkyWater's
 cell (20 sites, 9.6 x 3.33 um), so it abuts every library cell.
@@ -60,11 +75,21 @@ keeps every hold time within 20 ps of the stock cell and the D pin charge within
 from _dfxtp import build_flop
 
 
+# B2.5 (the user's decision of 2026-12-02): plates on the Q-driver and slave-inverter gates, and the met1 legs of the
+# nodes m, s, mb and c as wide as their contact pads (plain rectangles)
+# Phase 2 cleanup on top: the CLK and D pins 5 nm wider and the li1 bar between the Q strips on the met1 track
+# y = 1665, so that each pin has an on-grid via landing (B2.4: none).
+B25 = dict(o_plate=(1350, 1765), s_plate=(1350, 1765), strap=("m", "s", "mb", "c"), clk_dx=5, d_dx=5,
+           q_bar=(1580, 1750))
+# the B2.4 drawing: build(**B24)
+B24 = dict(o_plate=None, s_plate=None, strap=(), mf_riser=False, clk_dx=0, d_dx=0, q_bar=(1680, 1850), q_pad=None)
+
+
 def build(name=None, *, conservative=False, **options):
     if conservative:
-        options = {"wp_d": 460, "og": 90, **options}
+        options = {"wp_d": 460, "og": 90, **B24, **options}
     name = name or ("hand_dfxtp_4_hold" if conservative else "sky130_fd_sc_hs__dfxtp_4")
-    return build_flop(name, 9600, outputs=4, slave=2, **{"og": 70, "wp_cb": 1000, **options})
+    return build_flop(name, 9600, outputs=4, slave=2, **{"og": 70, "wp_cb": 1000, **B25, **options})
 
 
 RELEASED = {}  # the options that give the cell in the release

@@ -2,8 +2,160 @@
 
 sky130_faster is SkyWater's `sky130_fd_sc_hs` library for Cadence (built on the `sky130_fd_sc_hs` Cadence kit,
 release 2026.11.27) with 32 cells replaced by faster designs and two new cells. B2.3 was its first public release;
-B2.4 re-draws seven of the cells for router pin access. The versions before B2.3 (B2, B2.1, B2.2) were internal; their
-changes are summarized here because B2.3 and B2.4 contain them.
+B2.4 re-draws seven of the cells for router pin access; B2.5 re-draws seventeen with simpler layouts. The versions
+before B2.3 (B2, B2.1, B2.2) were internal; their changes are summarized here because the later releases contain them.
+
+## sky130_faster 2026.12.02-B2.5: seventeen cells re-drawn with simpler layouts
+
+**What changed against B2.4.** Seventeen of the eighteen hand-drawn cells of this project are re-drawn with simpler
+layouts: inv_2, nand2_1, nand2_2, nand2_8, nand3_2, nand4_2, and2_2, and2_4, xor2_2, xor2_4, mux2i_2, mux2i_4, mux4_2,
+dfxtp_2, dfxtp_4, nand2_12 and nand2_16. inv_4 and the sixteen resized SkyWater layouts are unchanged. New in each of
+the seventeen cells:
+
+- the cell GDS (`gds/cells/`) and its structure in `gds/sky130_fd_sc_hs.gds`;
+- the LEF macro (`lef/sky130_fd_sc_hs_cells.lef`; Abstract Generator, then the B2.3 post-processing);
+- the OA layout view (`cadence/oa/sky130_fd_sc_hs/<cell>/layout/`);
+- the extracted netlist (`spice/extracted/`, conventional Quantus rc_coupled at 150 C);
+- the cell group in all eight Liberty files: timing re-characterized by the method of the cell's B2 tables (mux2i_2,
+  mux2i_4, mux4_2: each output edge from the DC state; nand2_12, nand2_16: this release's nand2_8 table at equal
+  electrical effort), referenced to SkyWater's shipped tables; power by the B2.3 physical method;
+- the generator (`python/<cell>.py` and the shared modules): the defaults draw the B2.5 cell and `build(**B24)` the
+  B2.4 cell (nand2_8, nand2_12, nand2_16: `build(**{**RELEASED, **B24})`), checked against the B2.4 GDS.
+
+Transistors (count, W, L and nets), pin names, pin layers and footprints are as in B2.4: the CDL, `spice/netlists/` and
+the Verilog models are unchanged. Every other cell is unchanged in every view (Liberty: `tests/check_release.py
+digest`).
+
+**Why, and the two rules.** The user asked for the hand cells to be re-drawn simpler and faster, and then for cleanups
+that cost little speed. A re-draw was adopted under one of two rules, measured with SolfEDA's extraction and ngspice
+at TT, SS -40 C, SS 100 C, SS 150 C and FF -40 C, in context: a real driver, the wire to the cell, the cell, and the
+median and 90th-percentile loads that maf32's netlists put on it.
+
+- **Simpler and faster:** no more transistors, no new layer, fewer polygons plus vertices on the drawn layers, fewer
+  bends of poly and li1, no longer poly and li1 wiring, and the slowest arc and the mean over all arcs faster at every
+  corner. inv_2, nand2_1, nand3_2, nand4_2, and2_2, and2_4 and xor2_2 passed; dfxtp_4 was taken by the user's
+  decision (0.2 to 0.4 % faster and fewer vertices, but not fewer bends).
+- **Cleanup at minimal loss:** a simpler or more robust drawing (pins on the routing grid, flush contact pads, poly
+  plates, a second ground contact, more poly-to-diffusion slack) whose slowest arc and mean lose at most 0.3 % at any
+  corner, with pin landings and DRC margin not lower. nand2_2, nand2_8, nand2_12, nand2_16, xor2_4, mux2i_2, mux2i_4,
+  mux4_2 and dfxtp_2 were adopted this way, and the second pass of and2_2, and2_4, xor2_2 and dfxtp_4.
+
+**What changed in the layouts:**
+
+| Cell | Change |
+|---|---|
+| inv_2 | Y is one plain li1 strip (the landing pad between the rows, which gave off-grid positions only, is gone); pin A is one rectangle over two met1 tracks |
+| nand2_1 | A and B are plain pads over two met1 tracks each (two on-grid landings instead of one); a plain strip on the Y junction; the poly contacts 65 nm higher |
+| nand2_2 | A and B are plain U-shaped inputs on the routing grid (three on-grid landings each instead of one); a second VGND contact |
+| nand2_8, nand2_12, nand2_16 | the poly contact pads are flush with their columns (an L instead of a cross), except single columns that stay centred |
+| nand3_2 | two contacts instead of three on each p-row Y junction; the A bar 80 nm higher and the C bar on a met1 track; plain n-row strips |
+| nand4_2 | two contacts instead of three on each of the four p-row Y junctions; flush contact pads on A, B and C |
+| and2_2 | a plain X strip; a 450 nm poly plate between the inverter gates (a 170 nm bar before); two contacts instead of three on the p junctions of M and X; more poly-to-diffusion slack |
+| and2_4 | a poly plate under the PMOS row joins the four inverter gates; two contacts on the p junctions of M and X; M routed between the rows; flush B pads |
+| xor2_2 | poly plates on G and B; two contacts on the p junctions of G and X |
+| xor2_4 | poly plates as tall as the pads |
+| mux2i_2, mux2i_4 | the S pin on the routing grid (one on-grid landing, none before) |
+| mux4_2 | the A0, A2 and S0 pins on the routing grid |
+| dfxtp_2, dfxtp_4 | poly plates on the Q driver and the slave gates; plain met1 legs; pin landings. dfxtp_4 also has a wide met1 leg on the mb node: there the met1 spacing is 170 nm instead of 215 nm (rule 140 nm) |
+
+Two contacts instead of three on a p-row junction between two gates: one P+ contact is about 600 ohm, but each
+contact also adds about 0.1 fF to the junction, most of it towards the two gates beside it; on these cells the
+capacitance costs more than the resistance gives. A junction that carries the output current in series keeps three.
+
+**Legal via positions** (`python/pinaccess.py` on the LEF, as in B2.4: an mcon with a met1 landing at least 0.14 um from all other met1, on a 10 nm grid; the pins whose count changed):
+
+| Cell | Pin | SkyWater | B2.4 | B2.5 |
+|---|---|---:|---:|---:|
+| inv_2 | A | 544 | 544 | **456** |
+| inv_2 | Y | 3,071 | 707 | **204** |
+| nand2_1 | A | 357 | 340 | **342** |
+| nand2_1 | B | 357 | 340 | **342** |
+| nand2_1 | Y | 1,849 | 259 | **539** |
+| nand2_2 | A | 459 | 644 | **1,260** |
+| nand2_2 | B | 1,485 | 1,013 | **985** |
+| nand2_8 | A | 7,046 | 463 | **457** |
+| and2_2 | A | 544 | 774 | **736** |
+| and2_2 | X | 1,344 | 1,584 | **160** |
+| and2_4 | B | 918 | 178 | **184** |
+| mux2i_2 | S | 3,744 | 294 | **987** |
+| mux2i_4 | S | 4,460 | 294 | **1,086** |
+| mux4_2 | A0 | 357 | 816 | **720** |
+| mux4_2 | A2 | 1,188 | 816 | **720** |
+| mux4_2 | S0 | 3,650 | 1,476 | **1,804** |
+| dfxtp_2 | Q | 2,536 | 233 | **247** |
+
+inv_2 Y and and2_2 X lost the landing pads that gave off-grid positions only (li1 over the gate poly); every pin keeps its on-grid landings, and inv_2 A and nand2_1 A / B now cover two met1 tracks each. The inputs moved onto the routing grid gained (nand2_2 A, mux2i S, mux4_2 S0). The other pins are unchanged. Every li1 signal pin of the 34 cells still has at least 126 positions (mux2i_2 Y).
+
+**Checks** (Cadence kit 2026.11.27): Pegasus DRC in a tapped row 0 of 127, LVS MATCH at -40, 25, 100 and 150 C
+(the extractions), antenna 0 of 13, for every re-drawn cell; LEF pin shapes equal the GDS pin shapes, li1 / mcon /
+met1 fully covered, gate antenna areas equal to the CDL; OA `strmin` without errors.
+
+**Timing against the B2.4 cells** (Spectre, 60 ps input, 5 and 20 fF, Quantus field-solver extraction; worst delay
+over every arc and both loads, flip-flops CLK to Q; the input charge of the pin that changed most, mean of rise and
+fall):
+
+| Cell | Worst delay SS -40 / SS 150 / TT / FF -40 | Input charge, largest pin change |
+|---|---|---|
+| inv_2 | &minus;0.11 % / &minus;0.11 % / &minus;0.08 % / &minus;0.08 % | &minus;0.35 % (A) |
+| nand2_1 | &minus;0.14 % / &minus;0.14 % / &minus;0.16 % / &minus;0.18 % | &minus;0.40 % (A) |
+| nand2_2 | 0.00 % / &minus;0.67 % / &minus;0.03 % / &minus;0.05 % | +0.90 % (B) |
+| nand2_8 | +0.03 % / +0.02 % / +0.04 % / +0.03 % | +0.34 % (B) |
+| nand3_2 | &minus;0.96 % / &minus;1.23 % / &minus;0.56 % / &minus;0.41 % | &minus;2.71 % (A) |
+| nand4_2 | &minus;1.00 % / &minus;1.37 % / &minus;0.60 % / &minus;0.35 % | &minus;2.86 % (A) |
+| and2_2 | &minus;1.38 % / &minus;1.25 % / &minus;1.12 % / &minus;0.89 % | &minus;2.07 % (B) |
+| and2_4 | &minus;2.00 % / &minus;1.86 % / &minus;1.79 % / &minus;1.73 % | &minus;2.44 % (A) |
+| xor2_2 | &minus;1.56 % / &minus;1.51 % / &minus;1.43 % / &minus;1.28 % | &minus;2.42 % (B) |
+| xor2_4 | &minus;0.14 % / &minus;0.08 % / &minus;0.09 % / &minus;0.11 % | +0.05 % (B) |
+| mux2i_2 | &minus;0.02 % / &minus;0.02 % / &minus;0.01 % / &minus;0.01 % | +0.17 % (S) |
+| mux2i_4 | +0.03 % / +0.03 % / +0.04 % / +0.05 % | +0.13 % (S) |
+| mux4_2 | 0.00 % / 0.00 % / 0.00 % / 0.00 % | &minus;0.14 % (A0) |
+| dfxtp_2 | +0.13 % / +0.10 % / +0.09 % / +0.07 % | +0.06 % (CLK) |
+| dfxtp_4 | &minus;0.07 % / &minus;0.15 % / &minus;0.22 % / &minus;0.32 % | +0.18 % (CLK) |
+| nand2_12 | &minus;0.04 % / &minus;0.06 % / &minus;0.03 % / &minus;0.04 % | +0.24 % (B) |
+| nand2_16 | &minus;0.09 % / &minus;0.11 % / &minus;0.07 % / &minus;0.07 % | +0.24 % (B) |
+
+**Liberty against B2.4** (re-characterized; delay mean over the table entries and the change of the largest delay
+inside max_transition; pin capacitance of the TT file, written in steps of 0.01 fF, so changes under about 0.4 % do
+not show):
+
+| Cell | Delay mean SS -40 / SS 150 / TT / FF -40 | Largest delay, change (SS -40 / TT) | Pin capacitance (TT) |
+|---|---|---|---|
+| inv_2 | &minus;0.10 % / &minus;0.14 % / &minus;0.10 % / &minus;0.09 % | &minus;0.01 % / &minus;0.01 % | A &minus;0.38 % |
+| nand2_1 | &minus;0.07 % / &minus;0.13 % / &minus;0.09 % / &minus;0.08 % | &minus;0.06 % / &minus;0.08 % | A 0.00 %, B 0.00 % |
+| nand2_2 | &minus;0.40 % / &minus;0.33 % / &minus;0.50 % / &minus;0.62 % | 0.00 % / 0.00 % | A +0.39 %, B +0.80 % |
+| nand2_8 | +0.01 % / +0.01 % / +0.01 % / +0.01 % | 0.00 % / 0.00 % | A +0.13 %, B +0.07 % |
+| nand3_2 | &minus;0.68 % / &minus;0.95 % / &minus;0.59 % / &minus;0.37 % | +0.01 % / +0.25 % | A &minus;2.41 %, B &minus;2.48 %, C &minus;1.49 % |
+| nand4_2 | &minus;0.81 % / &minus;1.21 % / &minus;0.70 % / &minus;0.59 % | &minus;0.02 % / +0.20 % | A &minus;2.17 %, B &minus;2.44 %, C &minus;1.82 %, D &minus;1.80 % |
+| and2_2 | &minus;0.90 % / &minus;0.92 % / &minus;0.66 % / &minus;0.46 % | &minus;0.14 % / +0.58 % | A &minus;1.60 %, B &minus;1.87 % |
+| and2_4 | &minus;1.32 % / &minus;1.30 % / &minus;1.06 % / &minus;0.90 % | &minus;0.24 % / +0.39 % | A &minus;2.33 %, B &minus;1.79 % |
+| xor2_2 | &minus;1.05 % / &minus;1.17 % / &minus;0.87 % / &minus;0.82 % | &minus;0.08 % / +0.21 % | A 0.00 %, B &minus;1.89 % |
+| xor2_4 | &minus;0.04 % / &minus;0.05 % / &minus;0.05 % / &minus;0.05 % | &minus;0.01 % / &minus;0.01 % | A 0.00 %, B 0.00 % |
+| mux2i_2 | 0.00 % / 0.00 % / 0.00 % / 0.00 % | 0.00 % / 0.00 % | A0 0.00 %, A1 0.00 %, S +0.10 % |
+| mux2i_4 | +0.01 % / +0.01 % / +0.01 % / +0.01 % | 0.00 % / 0.00 % | A0 0.00 %, A1 0.00 %, S +0.12 % |
+| mux4_2 | 0.00 % / 0.00 % / 0.00 % / 0.00 % | 0.00 % / 0.00 % | A0 0.00 %, A1 0.00 %, A2 0.00 %, A3 0.00 %, S0 +0.10 %, S1 0.00 % |
+| dfxtp_2 | +0.08 % / +0.06 % / +0.04 % / +0.03 % | +0.02 % / 0.00 % | CLK 0.00 %, D 0.00 % |
+| dfxtp_4 | &minus;0.05 % / &minus;0.10 % / &minus;0.19 % / &minus;0.32 % | &minus;0.03 % / &minus;0.04 % | CLK 0.00 %, D 0.00 % |
+| nand2_12 | &minus;0.02 % / &minus;0.03 % / &minus;0.01 % / &minus;0.02 % | &minus;0.02 % / 0.00 % | A &minus;0.04 %, B +0.18 % |
+| nand2_16 | &minus;0.04 % / &minus;0.05 % / &minus;0.04 % / &minus;0.03 % | 0.00 % / 0.00 % | A &minus;0.09 %, B +0.10 % |
+
+With two contacts instead of three on a junction, the resistance there grows; it matters where the load is largest.
+The largest entry of each table (slowest input, largest load) is up to +0.6 % at TT and +1.3 % at FF -40 C (and2_2,
+and2_4), while the entries near maf32's loads (5 and 20 fF above) are faster. Flip-flop setup and hold tables: of
+4,000 entries (two cells, five corners), 22 change by more than 3 ps against B2.4, all at a clock or data slew of 0.75
+ns or more, where the tables step between settling modes (largest: hold &minus;11.7 ps, dfxtp_2 at SS -40 C, 1 ns data
+slew). Minimum clock pulse widths (min_pulse_width_high / _low): equal to B2.4's or one 0.7 ps step of the search longer, at every corner.
+
+**and2_2 leakage.** B2.3 measured the re-drawn and2_2 with Spectre's default gmin (1e-12 S), not the 1e-18 S of every
+other cell; that put a floor of a few pA under its leakage. B2.5 measures it like the others: &minus;10 % at TT, and
+0.0176 -> 0.00038 nW at SS -40 C, where the floor dominated.
+
+**Open Liberty** (`lib/open/`, library names now `_solfeda_B25`): the 17 cells are characterized again by the same
+SolfEDA extraction and ngspice method at TT, SS -40 C, SS 150 C and FF -40 C, and their groups replace B2.4's; the
+other 259 groups are byte-identical to the B2.4 files. Before reuse, each result was checked to come from the
+released GDS with the B2.4 build's measurement subsets, and the same machine's B2.4 results of the 18 hand-drawn cells
+reproduce the B2.4 groups byte for byte. Open B2.5 against open B2.4: delay means -1.3 to +0.07 % per corner, pin
+capacitance -1.6 to +1.0 %, the largest table entry of and2_2 and and2_4 up to +1.4 % at FF -40 C: the same pattern
+as `lib/`. Details: [lib/open/README.md](../lib/open/README.md).
 
 ## sky130_faster 2026.12.01-B2.4: seven cells re-drawn for router pin access; nand4_2 faster than stock at every arc
 

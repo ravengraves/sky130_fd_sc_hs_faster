@@ -12117,14 +12117,23 @@
 }
 },
 "recharacterized_since": {
-"and2_2": "timing and power re-characterized after B2.2",
-"and2_4": "B2.4: re-drawn for pin access; timing and power re-characterized",
-"dfxtp_2": "B2.4: re-drawn for pin access; timing and power re-characterized",
-"dfxtp_4": "B2.4: re-drawn for pin access; timing and power re-characterized",
-"mux4_2": "B2.4: re-drawn for pin access; timing and power re-characterized",
-"nand2_2": "B2.4: re-drawn for pin access; timing and power re-characterized",
-"nand4_2": "B2.4: re-drawn for pin access; timing and power re-characterized",
-"xor2_4": "B2.4: re-drawn for pin access; timing and power re-characterized"
+"and2_2": "timing and power re-characterized after B2.2; B2.5: re-drawn again, re-characterized",
+"and2_4": "B2.4: re-drawn for pin access; timing and power re-characterized; B2.5: re-drawn again, re-characterized",
+"dfxtp_2": "B2.4: re-drawn for pin access; timing and power re-characterized; B2.5: re-drawn again, re-characterized",
+"dfxtp_4": "B2.4: re-drawn for pin access; timing and power re-characterized; B2.5: re-drawn again, re-characterized",
+"inv_2": "B2.5: re-drawn (simpler layout); timing and power re-characterized",
+"mux2i_2": "B2.5: re-drawn (simpler layout); timing and power re-characterized",
+"mux2i_4": "B2.5: re-drawn (simpler layout); timing and power re-characterized",
+"mux4_2": "B2.4: re-drawn for pin access; timing and power re-characterized; B2.5: re-drawn again, re-characterized",
+"nand2_1": "B2.5: re-drawn (simpler layout); timing and power re-characterized",
+"nand2_12": "B2.5: re-drawn (simpler layout); timing and power re-characterized",
+"nand2_16": "B2.5: re-drawn (simpler layout); timing and power re-characterized",
+"nand2_2": "B2.4: re-drawn for pin access; timing and power re-characterized; B2.5: re-drawn again, re-characterized",
+"nand2_8": "B2.5: re-drawn (simpler layout); timing and power re-characterized",
+"nand3_2": "B2.5: re-drawn (simpler layout); timing and power re-characterized",
+"nand4_2": "B2.4: re-drawn for pin access; timing and power re-characterized; B2.5: re-drawn again, re-characterized",
+"xor2_2": "B2.5: re-drawn (simpler layout); timing and power re-characterized",
+"xor2_4": "B2.4: re-drawn for pin access; timing and power re-characterized; B2.5: re-drawn again, re-characterized"
 },
 "source": "release 2026.11.29-B2.2"
 }

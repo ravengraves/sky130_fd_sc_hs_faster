@@ -1,4 +1,14 @@
-"""sky130_fd_sc_hs__nand4_2 of sky130_faster B2.4: a hand-drawn layout on SkyWater's 10 sites, re-drawn in B2.4.
+"""sky130_fd_sc_hs__nand4_2 of sky130_faster B2.5: a hand-drawn layout on SkyWater's 10 sites, re-drawn in B2.4.
+
+B2.5 (`RELEASED`; `build(**B24)` rebuilds the B2.4 cell, checked against the release GDS):
+  * Two contacts instead of three on each of the four p-row Y junctions. Every one lies between two gates, and
+    the cell's typical load is 10 fF over four junctions: a contact there costs more in gate-to-output
+    capacitance than its 100 ohm saves. Measured in context (nand2_8 driver, 9.9 / 19.1 fF): slowest arc -0.3 to
+    -1.2 %, mean -0.7 to -1.0 %, every arc faster. One contact per junction (`y_cuts=1`, as the NAND2 cells have)
+    is -0.8 to -3.5 % but leaves four single-cut junctions; B2.5 keeps the pair.
+  * The six contact pads of A, B and C are flush with the edge of their column that faces the cell centre (an L
+    instead of a cross: 24 poly corners fewer); the A met1 bar ends 60 nm farther from the Y legs.
+  * Everything else (transistors, the 10-site footprint, the two-column supply junction, the pins) is B2.4's.
 
 Two mirrored four-high stacks on 10 sites (4.80 x 3.33 um, SkyWater's footprint). Same name, pins and logic
 function. B2.4 re-draws the B2.3 cell (9 sites, 4.32 um) in two ways:
@@ -82,7 +92,7 @@ def centre_x(c, inputs, cols):
     return [left + 50 + 85, right - 50 - 85]
 
 def draw(inputs=3, name=None, *, wn=870, wp=1255, balanced=False, n0=N_BOTTOM, width=None, pitch=480, gaps=None, a_inset=0,
-         pin_access=False, centre_cols=1, centre_cols_n=None):
+         pin_access=False, centre_cols=1, centre_cols_n=None, pad_dx=0, y_cuts=3):
     if balanced and inputs != 3:
         raise ValueError("the balanced column order needs one met1 track per input: NAND3 only")
     pins = "ABCD"[:inputs]
@@ -129,6 +139,8 @@ def draw(inputs=3, name=None, *, wn=870, wp=1255, balanced=False, n0=N_BOTTOM, w
             c.strip("n", inputs, [N_CUT, min(1015, n0 + wn - 145)], rail=True, x=x)
     for k in range(count + 1):
         ys = p_ys[1:] if k == inputs and not balanced else p_ys
+        if k % 2 and y_cuts < 3:       # (B2.5) fewer contacts on the p-row Y junctions, which sit between two gates
+            ys = [p_ys[1]] if y_cuts == 1 else [p_ys[0], p_ys[2]]
         for x in (centre_x(c, inputs, centre_cols) if k == inputs and not balanced else [c.sx(k)]):
             c.strip("p", k, ys, rail=k % 2 == 0, x=x)
         if k % 2:
@@ -166,7 +178,8 @@ def draw(inputs=3, name=None, *, wn=870, wp=1255, balanced=False, n0=N_BOTTOM, w
     # other inputs: a contact on each column and one met1 bar per input
     for pair, (first, second, track) in enumerate(pairs):
         y = tracks[track]
-        pads = [c.pad(first), c.pad(second)]
+        # (B2.5, pad_dx = 60) each pad flush with the outer edge of its column, towards the cell centre
+        pads = [c.pad(first, dx=pad_dx), c.pad(second, dx=-pad_dx)]
         ends, lands = [], []
         for pad, column in zip(pads, (first, second)):
             x = (pad[0] + pad[2]) // 2
@@ -191,7 +204,9 @@ def draw(inputs=3, name=None, *, wn=870, wp=1255, balanced=False, n0=N_BOTTOM, w
     return b.build()
 
 
-RELEASED = {'sites': 10, 'gaps': '3:760', 'a_inset': 0, 'centre_cols': 2, 'centre_cols_n': 1}  # the released cell (B2.4)
+B24 = dict(sites=10, gaps="3:760", a_inset=0, centre_cols=2, centre_cols_n=1, pad_dx=0, y_cuts=3)   # the B2.4 drawing
+# B2.5: contact pads flush with their columns, two contacts per p-row Y junction ('y_cuts': 1 is 2 % faster still, with single cuts)
+RELEASED = {'sites': 10, 'gaps': '3:760', 'a_inset': 0, 'centre_cols': 2, 'centre_cols_n': 1, 'pad_dx': 60, 'y_cuts': 2}
 
 if __name__ == "__main__":
     from _cells import main

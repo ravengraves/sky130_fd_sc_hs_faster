@@ -51,7 +51,7 @@ grows up to 170 nm below the supply contacts of the D inverter (D_TOP). CLK and 
 instead of 17.
 `pin_access=False` draws the cell of Libraries B1 to B2.3.
 
-Used by dfxtp_2.py and dfxtp_4.py (sky130_faster B2.4).
+Used by dfxtp_2.py and dfxtp_4.py (sky130_faster B2.5).
 """
 from solfeda import CellBuilder
 from solfeda import Mos
@@ -87,7 +87,8 @@ WF = 420                       # feedback devices and n pass gates
 
 
 def build_flop(name, width, *, outputs=2, slave=1, shift=None, og=130, sg=150, ig=130, mg=400, mb_cuts=1, sb_cuts=2,
-               pin_access=True, **sizes):
+               pin_access=True, o_plate=None, s_plate=None, strap=(), mf_riser=False, clk_dx=0, d_dx=0,
+               q_bar=(1680, 1850), q_pad=None, **sizes):
     """Spacings in nm: `og` gate to contact in the Q driver, `sg` slave inverter gate to its sb
     contacts, `ig` master and slave inverter gates to their supply contacts, `mg` master inverter
     gate to the slave pass gate (the mb contacts sit against the pass gate). `mb_cuts` and
@@ -272,12 +273,14 @@ def build_flop(name, width, *, outputs=2, slave=1, shift=None, og=130, sg=150, i
     gate_contact(cb + 15, B_Y, (cb - 120, B_Y - 165, cb + 150, B_Y + 165))
 
     # ---- CLK and D pins -----------------------------------------------------------------
+    # (B2.5 cleanup: `clk_dx` nm more on the left of the CLK pin and `d_dx` nm more on the right of the D pin put a
+    # met2 track inside the pin, so that a stacked via lands on the routing grid; B2.4: 0)
     gate_contact(ck - 100, B_Y, (ck - 235, B_Y - 165, ck + 150, B_Y + 165))
-    b.pin("CLK", "li1", (ck - 265, B_Y - 85, ck + 65, B_Y + 85))
+    b.pin("CLK", "li1", (ck - 265 - clk_dx, B_Y - 85, ck + 65, B_Y + 85))
     gate_contact(d + 105, B_Y, (d - 30, B_Y - 165, d + 240, B_Y + 165))
-    b.pin("D", "li1", (d - 60, B_Y - 85, d + 270, B_Y + 85))
+    b.pin("D", "li1", (d - 60, B_Y - 85, d + 270 + d_dx, B_Y + 85))
     if pin_access:
-        for box in ((ck - 265, CLK_Y[0], ck + 65, CLK_Y[1]), (d - 60, B_Y - 85, d + 270, D_TOP)):
+        for box in ((ck - 265 - clk_dx, CLK_Y[0], ck + 65, CLK_Y[1]), (d - 60, B_Y - 85, d + 270 + d_dx, D_TOP)):
             rect("li1", *box)
             rect((67, 16), *box)
 
@@ -290,7 +293,8 @@ def build_flop(name, width, *, outputs=2, slave=1, shift=None, og=130, sg=150, i
     if pin_access:     # the p drain to the n drain and the c rail on met1, over the cb wire between them
         for y in C_MCON:
             mcon(x_c, y)
-        rect("met1", x_c - 70, C_MCON[0], x_c + 70, C_MCON[1])
+        half = 115 if "c" in strap else 70
+        rect("met1", x_c - half, C_MCON[0], x_c + half, C_MCON[1])
     else:              # the p drain to the master pass gate on li1, under the p row above the D pad
         rect("li1", x_c - 85, HC[0], t1 + 160, HC[1])
     gate_contact(t1 + 75, CM, (t1 - 90, CM - 135, t1 + 240, CM + 135),
@@ -303,7 +307,7 @@ def build_flop(name, width, *, outputs=2, slave=1, shift=None, og=130, sg=150, i
     gate_contact(x_r, CS, (f2, CS - 135, f2 + 410, CS + 135))
 
     # ---- storage nodes: one n and one p junction each, joined on met1 across the c rail ---
-    def node(x, p_ys, p_mcon, *, p_y0=None, p_y1=None, leg=0):
+    def node(x, p_ys, p_mcon, *, p_y0=None, p_y1=None, leg=0, tag=None):
         """`leg` nm moves the met1 leg to the right of the two contacts; a 140 nm bar along the
         inner edge of each contact pad joins it."""
         strip(x, [720])
@@ -311,7 +315,9 @@ def build_flop(name, width, *, outputs=2, slave=1, shift=None, og=130, sg=150, i
         mcon(x, 720)
         mcon(x, p_mcon)
         if not leg:
-            rect("met1", x - 70, 720, x + 70, p_mcon)
+            # (B2.5, `strap`: the leg as wide as its two contact pads, one rectangle; B2.4: a 140 nm leg between them)
+            half = 115 if tag in strap else 70
+            rect("met1", x - half, 720, x + half, p_mcon)
             return
         rect("met1", x - 115, 725, x + leg + 70, 865)
         rect("met1", x - 115, p_mcon - 145, x + leg + 70, p_mcon - 5)
@@ -323,11 +329,11 @@ def build_flop(name, width, *, outputs=2, slave=1, shift=None, og=130, sg=150, i
     # spacing is 140 nm. With the leg over its contacts no position on the pin was legal. Only
     # the fast cells (`low_d`) have the room; the conservative ones keep the leg over the contacts.
     db_leg = (d + 270 - 85) + 145 + 140 + 70 - x_db if low_d else 0
-    node(x_db, [2905], 2620, p_y0=2500, p_y1=3070, leg=db_leg)
-    node(x_m, [2885], 2700, p_y0=2615, p_y1=3050)
+    node(x_db, [2905], 2620, p_y0=2500, p_y1=3070, leg=db_leg, tag="db")
+    node(x_m, [2885], 2700, p_y0=2615, p_y1=3050, tag="m")
     mb_ys = [2225, 2565, 2905][:mb_cuts]
-    node(x_mb, mb_ys, 2225 if mb_cuts == 1 else 2450, p_y0=HC[0], p_y1=max(mb_ys) + 165)
-    node(x_s, [2885], 2700, p_y0=2615, p_y1=3050)
+    node(x_mb, mb_ys, 2225 if mb_cuts == 1 else 2450, p_y0=HC[0], p_y1=max(mb_ys) + 165, tag="mb")
+    node(x_s, [2885], 2700, p_y0=2615, p_y1=3050, tag="s")
 
     # M to the master inverter gate, S to the slave inverter gate: met1 through the contact row
     x_mg = mi + 15
@@ -339,10 +345,13 @@ def build_flop(name, width, *, outputs=2, slave=1, shift=None, og=130, sg=150, i
     mcon(x_sg, B_Y)
     rect("met1", x_s - 70, B_Y - 70, x_sg + 115, B_Y + 70)
     if slave > 1:
-        rect("poly", si[0], B_Y - 85, si[-1] + 150, B_Y + 85)
+        # (B2.5: s_plate = (bottom, top) of this poly; B2.4: a 170 nm bar) the poly that joins the slave inverter gates
+        rect("poly", si[0], *((s_plate[0], si[-1] + 150, s_plate[1]) if s_plate else (B_Y - 85, si[-1] + 150, B_Y + 85)))
 
     # mb to the master feedback gate: li1 under the p row, over the master inverter
-    gate_contact(mf + 75, B_Y, (mf - 60, B_Y - 165, mf + 210, B_Y + 165))
+    # (B2.5, `mf_riser`: the riser passes the contact by 80 nm, as the sb riser does; B2.4: a 330 nm pad under it)
+    gate_contact(mf + 75, B_Y, (mf - 60, B_Y - 165, mf + 210, B_Y + 165),
+                 li=(mf - 10, B_Y - 165, mf + 160, HC[1]) if mf_riser else None)
     rect("li1", mf - 10, B_Y - 85, mf + 160, HC[1])
     rect("li1", mf - 10, HC[0], x_mb + 85, HC[1])
 
@@ -359,7 +368,8 @@ def build_flop(name, width, *, outputs=2, slave=1, shift=None, og=130, sg=150, i
     rect("li1", x_sb - 85, B_Y - 85, x_o + 165, B_Y + 85)
     gate_contact(x_o, B_Y, (x_o - 135, B_Y - 165, so[0] + 150, B_Y + 165))
     if outputs > 1:
-        rect("poly", so[0], B_Y - 85, so[-1] + 150, B_Y + 85)
+        # (B2.5: o_plate = (bottom, top) of this poly; B2.4: a 170 nm bar) the poly that joins the Q driver gates
+        rect("poly", so[0], *((o_plate[0], so[-1] + 150, o_plate[1]) if o_plate else (B_Y - 85, so[-1] + 150, B_Y + 85)))
 
     # ---- Q ------------------------------------------------------------------------------
     pins = []
@@ -371,6 +381,16 @@ def build_flop(name, width, *, outputs=2, slave=1, shift=None, og=130, sg=150, i
         rect("li1", x_q - 85, 2060, x_q + 85, 3070)
         pins.append(x_q)
     if len(pins) > 1:
-        rect("li1", pins[0] - 85, 1680, pins[-1] + 85, 1850)
+        # (B2.5 cleanup: `q_bar` = (bottom, top) of the li1 bar that joins the Q strips; from 1580 it covers the
+        # met1 track y = 1665 where it crosses a met2 track. B2.4: (1680, 1850))
+        rect("li1", pins[0] - 85, q_bar[0], pins[-1] + 85, q_bar[1])
+    if q_pad:
+        # (B2.5 cleanup, `q_pad` = (bottom, top)) the last Q strip is on no met2 track: an li1 pad from the strip
+        # to the next met2 track on its right (x = 240 + 480 k), over one met1 track, so that a stacked via lands
+        # on the routing grid
+        track = 240 + 480 * -(-(pins[-1] - 240) // 480)
+        box = (pins[-1] - 85, q_pad[0], track + 85, q_pad[1])
+        rect("li1", *box)
+        rect((67, 16), *box)
     b.pin("Q", "li1", (pins[-1] - 85, 1800, pins[-1] + 85, 2400))
     return b.build()

@@ -1,4 +1,11 @@
-"""sky130_fd_sc_hs__mux4_2 of sky130_faster B2.4: a transmission-gate multiplexer with gate-only inputs, pins widened in B2.4.
+"""sky130_fd_sc_hs__mux4_2 of sky130_faster B2.5: a transmission-gate multiplexer with gate-only inputs, pins widened in B2.4 and put on the routing grid in B2.5.
+
+B2.5 cleanup (the default; `build(**B24)` rebuilds the B2.4 cell, checked against the release GDS): the li1 pads
+of the outer data pins A0 and A2 are shifted 20 nm outwards and 40 nm narrower on the inside, and the S0 pad
+starts 40 nm earlier. A0 and A2 then hold the met2 tracks x = 240 and 10320 and S0 the track x = 720: on-grid via
+landings A0 2, A2 2, S0 3 (B2.4: none on any pin). Nothing else changes; A1 and A3 cannot reach a track (li1
+spacing to their drain strips). The cell was not redrawn beyond that (6 instances in maf32; the S feed limit
+found in mux2i applies).
 
 A transmission-gate tree behind input inverters, so every input drives transistor gates only; same
 name, pins, logic function and footprint (22 sites) as SkyWater's cell. The release layout is the
@@ -123,6 +130,7 @@ DRAFT_A = dict(wn_d=520, wp_d=1020, wn_s=520, wp_s=1020, wn_t=520, wp_t=1020, wn
                kxn=2, kxp=2,    # n and p licons on each X strip
                riser=0,     # 1: the S0 pin is a poly riser from the middle of the S0 bar, between the second
                             # level and the output, instead of a contact on the left S0 inverter
+               pa_outer=(120, 40),   # growth of the outer data pad to the outside / inside (see PIN_ACCESS below)
                pin_access=0,    # 1 (B2.4): the data pins widened along x and the S0 pin widened and lengthened
                                 # (PIN_ACCESS), for router landing sites: 48 / 20 in B2.3
                tall=0)      # 1: the li1 of the data pins and of the S0 pin is lengthened along y to TALL where
@@ -134,12 +142,16 @@ DRAFT_A = dict(wn_d=520, wp_d=1020, wn_s=520, wp_s=1020, wn_t=520, wp_t=1020, wn
 # The S0 inverter beside the pin is the smaller one: the right pair sees S0 through the bar and is
 # the slow one, so at equal S0 charge 0.42/0.65 um is 20 ps faster than 0.56/0.56.
 SIZES = dict(DRAFT_A, wn_a=640, wn_s=420, wp_s_left=420, wp_s_right=650, wp_s1=920, gd=175, gx=175,
-             kp=1, kt=1, kxn=1, kxp=1, tall=1, pin_access=1)
+             kp=1, kt=1, kxn=1, kxp=1, tall=1, pin_access=1, pa_outer=(140, 0))
 TALL = (1160, 1800)
 # pin_access (nm, in half coordinates): the outer data pad grows 120 to the outside and 40 to the inside, the inner one
 # 140 away from its inverter's drain strip; the S0 pad grows 170 short of the outer data pad and up to S0_TOP, where
 # a landing still clears the met1 line over the p row
 PIN_ACCESS = dict(outer=(120, 40), inner=140, s0_top=2190)
+# B2.5 cleanup, `pa_outer` in SIZES: the outer data pad grows 140 to the outside and 0 to the inside instead. Its
+# outer edge then holds the met2 track x = 240 (10320 in the right half) and the S0 pad, which starts 170 nm from
+# it, holds the track x = 720: A0, A2 and S0 get on-grid via landings (B2.4: none). `pa_outer=(120, 40)` is B2.4.
+B24 = dict(pa_outer=(120, 40))     # the B2.4 drawing: build(**B24)
 NB_A = 370                     # n channel bottom of the outer data inverters when wider than 520 (lvtn from 190)
 N_CUT = 515                    # first n licon of a channel that starts at 370 (licon.5c), as solfeda.process.sky130.columns
 YL = 1410                      # contact row of the pads (190 nm above 1135)
@@ -295,7 +307,7 @@ def half(s, k, sz, *, s1=True, gap_s=400, s0pad=None):
         s.li(xp - 85, lo, xp + 85, hi)
         s.pin(a, "li1", xp - 85, lo, xp + 85, hi)
         if sz["pin_access"]:
-            wide = (xp - 85 - PIN_ACCESS["outer"][0], lo, xp + 85 + PIN_ACCESS["outer"][1], hi)
+            wide = (xp - 85 - sz["pa_outer"][0], lo, xp + 85 + sz["pa_outer"][1], hi)
             s.li(*wide)
             s.rect((67, 16), *wide)
     else:
@@ -309,7 +321,7 @@ def half(s, k, sz, *, s1=True, gap_s=400, s0pad=None):
             s.li(xq - 85, lo, xq + 85, YL + 165)
         s.pin("S0", "li1", xq - 85, lo, xq + 85, YL + 165)
         if sz["pin_access"]:
-            wide = (xp + 85 + PIN_ACCESS["outer"][1] + 170, lo, xq + 85, PIN_ACCESS["s0_top"])
+            wide = (xp + 85 + sz["pa_outer"][1] + 170, lo, xq + 85, PIN_ACCESS["s0_top"])
             s.li(*wide)
             s.rect((67, 16), *wide)
         s.rect("npc", xp + 185, YL - 185, xq - 185, YL + 185)           # one npc over both pads

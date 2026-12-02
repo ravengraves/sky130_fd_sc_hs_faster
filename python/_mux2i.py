@@ -24,7 +24,7 @@ strip of the A1 inverters on a li1 track over the p contacts (2905-3075 nm), the
 every A1-inverter d1 strip on met1 at 760 nm. Data inverter gates are joined by poly bridges at YL and
 contacted once (the pin). Dimensions are integer nm.
 
-Used by mux2i_2.py and mux2i_4.py (sky130_faster B2.4); `mux2i` is the drawing.
+Used by mux2i_2.py and mux2i_4.py (sky130_faster B2.5); `mux2i` is the drawing.
 """
 from _ptl import BAR, L, PT, Row, ladder
 
@@ -42,8 +42,25 @@ PITCH = L + 270              # gate pitch across a contacted junction
 SIZES = dict(wn_s=740, wp_s=1255, wn_i=520, wp_i=1255, wn_t=520, wp_t=1255)
 
 
-def mux2i(name=None, *, m=2, mi=None, ms=None, width=None, ox=None, **sizes):
-    """m transmission-gate fingers per gate, mi data-inverter fingers (default m), ms select fingers (1 or 2)."""
+B24 = dict(s_bar=None, bridge_h=85, s_track=False, m1_plain=False)     # the B2.4 drawing
+
+
+def mux2i(name=None, *, m=2, mi=None, ms=None, width=None, ox=None, s_bar=None, bridge_h=85, s_track=False,
+          m1_plain=False, **sizes):
+    """m transmission-gate fingers per gate, mi data-inverter fingers (default m), ms select fingers (1 or 2).
+
+    s_bar     None: B2.4's S poly bar under the n row, 150 nm (105-255). (top_select, top_rest): the bar is taller,
+              up to `top_select` under the select inverter (its n channel starts at 370: at most 295) and up to
+              `top_rest` under the other islands (their n channels start at 615: at most 540). S reaches the last
+              transmission-gate column through this bar: 27 squares of poly in mux2i_2 at 150 nm.
+    bridge_h  half height of the poly bridges between the data-inverter gate columns: 85 (B2.4) or 165 (as tall
+              as the contact pad: one rectangle less to step around, less resistance)
+    """
+    # (B2.5 cleanup, `m1_plain`) the contact pads of the met1 bars lie along the bars and the bars reach the pads'
+    # ends: plain rectangles instead of bars with pads 30 nm taller. B2.4: pads across the bars.
+    # `m1_plain="tall"`: the bars are as tall as the pads instead (290 nm), pads across them as in B2.4.
+    AL, E = ("x", 145) if m1_plain is True or m1_plain == 1 else ("y", 115)
+    H = 145 if m1_plain == "tall" else 115
     s = {**SIZES, **sizes}
     wn_s, wp_s, wn_i, wp_i, wn_t, wp_t = (s[k] for k in ("wn_s", "wp_s", "wn_i", "wp_i", "wn_t", "wp_t"))
     mi = m if mi is None else mi
@@ -91,13 +108,16 @@ def mux2i(name=None, *, m=2, mi=None, ms=None, width=None, ox=None, **sizes):
             r.strip(X(xj), p_s, y1=3245)
         else:
             r.strip(X(xj), n_s + p_s)
-            r.mcon(X(xj), Y_SB)
+            r.mcon(X(xj), Y_SB, along=AL)
             x_sb = xj
     for c in cs:
         r.poly(X(c), BAR[0], X(c) + L, PT + 130)
     xp = cs[0] - 55                                                    # S pin pad left of the first column
     # S pin li1 grown over the split rail strips (170 nm clear of both) for router access points
     s_li = (X(s0) - 85, n_s[-1] + 165 + 170, X(xp) + 85, p_s[0] - 165 - 170)
+    if s_track:
+        # (B2.5 cleanup) the pad runs on to the met2 track x = 240, between the rail strips: an on-grid via landing
+        s_li = (min(s_li[0], 240 - 85), s_li[1], s_li[2], s_li[3])
     r.pad(X(xp), YL, (X(xp) - 135, YL - 165, X(cs[0]) + L, YL + 165), li=s_li)
     b.pin("S", "li1", s_li)
     # npc out to the left edge and the edge band 1225-1700 (`row.side` in solfeda.process.sky130.periphery), as mux2.py
@@ -116,7 +136,7 @@ def mux2i(name=None, *, m=2, mi=None, ms=None, width=None, ox=None, **sizes):
         for x in c:
             r.poly(X(x), NB1 - 130, X(x) + L, PT + 130)
         for i in range(mi - 1):                                        # poly bridges across the gaps at YL
-            r.poly(X(c[i]) + L, YL - 85, X(c[i + 1]), YL + 85)
+            r.poly(X(c[i]) + L, YL - bridge_h, X(c[i + 1]), YL + bridge_h)
         rails = [k for k, n in enumerate(net) if n == "RAIL"]
         k = rails[len(rails) // 2]                                     # one pad, in a RAIL gap
         if 0 < k < mi:
@@ -165,7 +185,13 @@ def mux2i(name=None, *, m=2, mi=None, ms=None, width=None, ox=None, **sizes):
     for x, g in zip(ct, gate):
         r.poly(X(x), BAR[0] if g == "S" else NB1 - 130, X(x) + L, PT + 130)
     last_s = max(x for x, g in zip(ct, gate) if g == "S")
-    r.poly(X(cs[0]), BAR[0], X(last_s) + L, BAR[1])                    # S bar
+    if s_bar is None:
+        r.poly(X(cs[0]), BAR[0], X(last_s) + L, BAR[1])                # S bar
+    else:
+        split = X(js[-1] + 125) + 75                                   # 75 nm right of the select inverter's n active
+        r.poly(X(cs[0]), BAR[0], X(last_s) + L, s_bar[0])
+        if s_bar[1] > s_bar[0]:
+            r.poly(split, BAR[0], X(last_s) + L, s_bar[1])
 
     pb = PT - wp_t
     p_y = ladder(pb, PT, first=145, top=2735)                          # Y and d0: under the d1 li1 track
@@ -183,9 +209,9 @@ def mux2i(name=None, *, m=2, mi=None, ms=None, width=None, ox=None, **sizes):
             r.strip(X(xj), p_x1, y1=LI_D1[1])
         else:                                                          # n d1 (met1), p d0 (met1)
             r.strip(X(xj), [yn])
-            r.mcon(X(xj), Y_D1)
+            r.mcon(X(xj), Y_D1, along=AL)
             r.strip(X(xj), p_x)
-            r.mcon(X(xj), Y_D0)
+            r.mcon(X(xj), Y_D0, along=AL)
         if k % 4 == 0:                                                 # sb pads at sb-sb gaps and the ends
             left = gate[k - 1] == "sb" if k > 0 else None
             right = gate[k] == "sb" if k < 2 * m else None
@@ -207,7 +233,7 @@ def mux2i(name=None, *, m=2, mi=None, ms=None, width=None, ox=None, **sizes):
         r.li(X(ys[0]) - 85, YH - 85, X(ys[-1]) + 85, YH + 85)
 
     # ---- sb on met1: drain strip -> over the A0 inverters at Y_SB -> down to YL -> the pads ----------
-    r.m1(X(x_sb) - 115, Y_SB - 115, X(pads[0]) + 115, Y_SB + 115)
+    r.m1(X(x_sb) - E, Y_SB - H, X(pads[0]) + 115, Y_SB + H)
     r.m1(X(pads[0]) - 115, YL - 115, X(pads[0]) + 115, Y_SB + 115)
     r.m1(X(pads[0]) - 145, YL - 115, X(pads[-1]) + 145, YL + 115)
 
@@ -217,9 +243,9 @@ def mux2i(name=None, *, m=2, mi=None, ms=None, width=None, ox=None, **sizes):
     a0_last = max(d0_strips.values())
     for xj in d0_strips.values():
         r.strip(X(xj), [yn] + p_full, y0=LI_D0[0] if xj == a0_last else None)
-        r.mcon(X(xj), Y_D0)
+        r.mcon(X(xj), Y_D0, along=AL)
     r.li(X(a0_last) - 85, LI_D0[0], X(d0_n[-1]) + 85, LI_D0[1])
-    r.m1(X(min(d0_strips.values())) - 115, Y_D0 - 115, X(max(d0_p)) + 115, Y_D0 + 115)
+    r.m1(X(min(d0_strips.values())) - E, Y_D0 - H, X(max(d0_p)) + E, Y_D0 + H)
 
     # ---- d1: li1 over the p contacts, met1 at Y_D1 ----------------------------------------------
     d1_p = [xj for k, xj in enumerate(jt) if k % 4 == 0]
@@ -227,9 +253,9 @@ def mux2i(name=None, *, m=2, mi=None, ms=None, width=None, ox=None, **sizes):
     a1_first = min(d1_strips.values())
     for xj in d1_strips.values():
         r.strip(X(xj), [yn] + p_full, y1=LI_D1[1] if xj == a1_first else None)
-        r.mcon(X(xj), Y_D1)
+        r.mcon(X(xj), Y_D1, along=AL)
     r.li(X(d1_p[0]) - 85, LI_D1[0], X(a1_first) + 85, LI_D1[1])
-    r.m1(X(min(d1_n)) - 115, Y_D1 - 115, X(max(d1_strips.values())) + 115, Y_D1 + 115)
+    r.m1(X(min(d1_n)) - E, Y_D1 - H, X(max(d1_strips.values())) + E, Y_D1 + H)
 
     r.implants(n_top=max(NB1 + wn_i, NB1 + wn_t, NB2 + wn_s), n_bottom=NB2)
     return r.build()

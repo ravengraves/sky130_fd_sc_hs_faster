@@ -1,4 +1,11 @@
-"""sky130_fd_sc_hs__nand2_8 of sky130_faster B2.4: a hand-drawn layout on 15 sites instead of 17.
+"""sky130_fd_sc_hs__nand2_8 of sky130_faster B2.5: a hand-drawn layout on 15 sites instead of 17.
+
+B2.5 cleanup (`RELEASED`; with `B24` on top the B2.4 cell, checked against the release GDS): the poly contact
+pads are flush with the inner edge of their columns (an L instead of a cross; `pad_in=0`), except on the first
+column (`pad_keep`), where a flush pad would bring an li1 corner or an input contact nearer to its neighbour.
+395 -> 343 on the vertex count, 92 -> 66 bends of poly + li1; pin access and every rule slack unchanged. The price is
+the pad's overhang over the contacted junction: +0.3 % input capacitance and +0.1 to +0.2 % delay in context at
+every corner. Two VPWR contacts per column instead of three (`nv=2`) were 0.3 to 0.8 % slower and were not taken.
 
 Fourteen alternating A / B columns on 15 sites (7.20 x 3.33 um; SkyWater's nand2_8 has 17 sites).
 Same name, pins and logic function; the Liberty area follows the width (23.976 um2).
@@ -105,7 +112,7 @@ def contact_columns(left, right, *, outer=None, double=True):
 
 
 def alternating(name, *, width, cols, wn, wp, p1=P1, jy=300, jc=None, jb=None, end=None, nv=3, nyn=1,
-                double=1, swap=1, pad_in=None, row_b=ROW_B, bar_b=BAR_B, min_end=280):
+                double=1, swap=1, pad_in=None, pad_keep=(), row_b=ROW_B, bar_b=BAR_B, min_end=280):
     """The hand drawing with `pad_in`, `row_b`, `bar_b` and `min_end` exposed (explained above)."""
     b = CellBuilder(name, width_nm=width, ports=("A", "B", "VGND", "VNB", "VPB", "VPWR", "Y"))
     b.frame(implants=False)
@@ -189,10 +196,12 @@ def alternating(name, *, width, cols, wn, wp, p1=P1, jy=300, jc=None, jb=None, e
     for x in legs:
         b.rect("met1", x - 115, LEG_Y - 145, x + 115, BAR_Y + 115)
 
-    a = max(0, min(60, (jy - 210) // 2 // 5 * 5)) if pad_in is None else pad_in
+    a_all = max(0, min(60, (jy - 210) // 2 // 5 * 5)) if pad_in is None else pad_in
     bars = {"A": [], "B": []}
     for i, gate in enumerate(gates):
         row = row_b if gate == "B" else row_a
+        # (B2.5 cleanup) `pad_keep`: the columns that keep the centred pad (a = 60) when the others are flush
+        a = 60 if i in pad_keep else a_all
         if i % 2 == 0:   # left column of its stack: the pad reaches left
             x0, x1 = xs[i] - (120 - a), xs[i] + 150 + a
             x = x0 + 135
@@ -229,7 +238,8 @@ def build(name="sky130_fd_sc_hs__nand2_8", *, sites=15, cols=14, wn=480, wp=1100
     return alternating(name, width=480 * sites, cols=cols, wn=wn, wp=wp, **sizes)
 
 
-RELEASED = {'sites': 15, 'jy': 300, 'jc': 360, 'jb': 360, 'row_b': 1665, 'bar_b': 1665, 'pad_in': 60, 'wp': 1090, 'wn': 475, 'end': 285}  # the options that give the cell in the release
+RELEASED = {'sites': 15, 'jy': 300, 'jc': 360, 'jb': 360, 'row_b': 1665, 'bar_b': 1665, 'pad_in': 0, 'wp': 1090, 'wn': 475, 'end': 285, 'pad_keep': (0,)}  # B2.5: the options that give the cell (flush contact pads)
+B24 = {'pad_in': 60, 'pad_keep': ()}       # the B2.4 drawing: build(**{**RELEASED, **B24})
 
 if __name__ == "__main__":
     from _cells import main

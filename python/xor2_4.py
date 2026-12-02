@@ -1,4 +1,11 @@
-"""sky130_fd_sc_hs__xor2_4 of sky130_faster B2.4: hand-drawn layout in place of SkyWater's, A wire lowered in B2.4 for router pin access.
+"""sky130_fd_sc_hs__xor2_4 of sky130_faster B2.5: hand-drawn layout in place of SkyWater's, A wire lowered in B2.4 for router pin access, gate plates in B2.5.
+
+B2.5 cleanup (the default; `build(**B24)` rebuilds the B2.4 cell, checked against the release GDS):
+  * The poly that joins each pair of G columns and B's columns 3 and 4 is a plate as tall as its contact pad
+    (y = 1350 to 1680) instead of a 170 nm bar beside the pad: each pad disappears into its plate (503 -> 491 on
+    the vertex count, 124 -> 118 bends of poly + li1, 11 fewer edges at a rule value), as in xor2_2. The plate
+    stays 160 nm below the PMOS row, so the poly-to-diffusion slack of B2.4 is kept.
+  * Speed in context: -0.01 to -0.04 % (unchanged). The cell already has two contacts per p-row strip.
 
 Drawn from scratch by the generator below; same name, pins, logic function and footprint as SkyWater's
 cell (18 sites, 8.64 x 3.33 um), so it abuts every library cell.
@@ -75,7 +82,13 @@ from solfeda.process.sky130.columns import N_CUT, N_CUT2, Columns
 GATES = "BAABBA" + "BBAGGA" * 2
 
 
-def build(name="sky130_fd_sc_hs__xor2_4", *, wn_nor=640, wn=740, wn_g=740, wp=1255, pin_access=True):
+B24 = dict(plate=None)     # the B2.4 drawing: build(**B24)
+
+
+def build(name="sky130_fd_sc_hs__xor2_4", *, wn_nor=640, wn=740, wn_g=740, wp=1255, pin_access=True,
+          plate=(1350, 1680)):
+    """`plate` = (bottom, top): the poly bridges of the G pairs (9-10, 15-16) and of B's columns 3-4 as plates
+    instead of B2.4's 170 nm bars (None)."""
     b = CellBuilder(name, width_nm=8640, ports=("A", "B", "VGND", "VNB", "VPB", "VPWR", "X"))
     b.frame(implants=False)
     gaps = [270] * 17
@@ -140,7 +153,7 @@ def build(name="sky130_fd_sc_hs__xor2_4", *, wn_nor=640, wn=740, wn_g=740, wp=12
         b.rect("met1", c.sx(k) - 115, 1400, c.sx(k) + 115, p_ys[0] + 145)
     for i in (9, 15):
         c.pad(i, tall=False)
-        c.bridge(i, i + 1)
+        c.bridge(i, i + 1, **(dict(y0=plate[0], y1=plate[1]) if plate else {}))
         b.cut("mcon", c.cx(i), 1515)
     b.rect("met1", c.sx(0) - 115, 1400, c.cx(15) + 115, 1630)
     b.rect("met1", c.cx(15) - 115, 1370, c.cx(15) + 115, 1660)   # 60 nm past the last cut
@@ -175,7 +188,7 @@ def build(name="sky130_fd_sc_hs__xor2_4", *, wn_nor=640, wn=740, wn_g=740, wp=12
     # ---- B: li1 below the p row -----------------------------------------------------------
     c.pad(0, dx=c.sx(0) - c.cx(0), tall=False)
     c.pad(3, tall=False)
-    c.bridge(3, 4)
+    c.bridge(3, 4, **(dict(y0=plate[0], y1=plate[1]) if plate else {}))
     c.bridge_pad(6, 7, tall=False)
     c.bridge_pad(12, 13, tall=False)
     b_xs = [c.sx(0), c.cx(3), c.sx(7), c.sx(13)]

@@ -1,7 +1,22 @@
-"""sky130_fd_sc_hs__and2_2 of sky130_faster B2.4: hand-drawn layout in place of SkyWater's, re-drawn in B2.3 for router pin access.
+"""sky130_fd_sc_hs__and2_2 of sky130_faster B2.5: hand-drawn layout in place of SkyWater's, re-drawn in B2.3 for router pin access, simplified in B2.5.
 
 Drawn from scratch by the generator below; same name, pins, logic function and footprint as SkyWater's
 cell (5 sites, 2.4 x 3.33 um), so it abuts every library cell.
+B2.5 (the default; `build(**B24)` rebuilds the B2.4 cell, checked against the release GDS):
+  * X is one plain li1 strip, 170 nm wide, on the met2 track x = 1680, with five on-grid landings. B2.4's
+    two widenings between the inverter gates are gone (off-grid via positions; li1 over the gate poly of
+    the output stage).
+  * The poly that joins the two inverter gate columns is 380 nm tall (110 nm from both rows) instead of a
+    170 nm bar: the far column is fed through 0.8 squares of poly instead of 1.9. (The first B2.5 drawing had it
+    450 nm tall, at the 75 nm poly-to-diffusion limit; the cleanup pass of 2026-12-02 gave B2.4's 110 nm back
+    for 0.1 to 0.15 % of the gain.)
+  * The met1 riser of the internal node at the left edge is as wide as its contact pad (230 nm): a plain
+    rectangle, no minimum-width met1 left in the cell.
+  * Two contacts instead of three on the two p-row junctions that lie between two gates (the internal node M
+    between the A and B gates, and X between the two inverter gates): less gate-to-junction capacitance on a
+    node that carries only the inverter gates, and on an output loaded with 9 to 20 fF; each keeps a redundant
+    contact.
+  * Everything else (transistors, n-row contacts, the met1 route of the internal node, pins A and B) is B2.4's.
 B2.3 re-draws it for router pin access (the `pin_access=True` default): legal via positions
 A 774, B 1272, X 1584 (B2.2: 17, 17, 115; SkyWater's and2_2: 544, 1024, 1344).
 
@@ -49,7 +64,18 @@ from solfeda.process.sky130.columns import N_BOTTOM, N_CUT, N_CUT2, Columns
 LI_PIN = (67, 16)
 
 
-def build(name="sky130_fd_sc_hs__and2_2", *, wn=870, wp=1255, wn_inv=None, wp_inv=None, pin_access=True):
+B24 = dict(x_pads=True, bridge=None, m_cuts=3, x_cuts=3, riser=70)     # the B2.4 drawing: build(**B24)
+
+
+def build(name="sky130_fd_sc_hs__and2_2", *, wn=870, wp=1255, wn_inv=None, wp_inv=None, pin_access=True,
+          x_pads=False, bridge=(1350, 1730), m_cuts=2, x_cuts=2, riser=115):
+    """B2.5 by default; `build(**B24)` gives the B2.4 cell.
+
+    x_pads  True: B2.4's two li1 widenings of the X strip between the inverter gates (off-grid via positions)
+    bridge  (bottom, top) of the poly that joins the two inverter gate columns; None: B2.4's 170 nm bar
+    m_cuts, x_cuts  contacts on the p-row junction of the internal node M (between the A and B gates) and on the
+            p-row junction of X (between the two inverter gates): 2 (B2.5: the outer two) or 3 (B2.4)
+    """
     b = CellBuilder(name, width_nm=2400, ports=("A", "B", "VGND", "VNB", "VPB", "VPWR", "X"))
     b.frame(implants=False)
     c = Columns(b, count=4, pitch=480, n=(N_BOTTOM, wn), p=(3095 - wp, wp))
@@ -92,8 +118,11 @@ def build(name="sky130_fd_sc_hs__and2_2", *, wn=870, wp=1255, wn_inv=None, wp_in
     # line up the left edge, a bar across the p row as low as a landing on B's top row allows
     # (0.14 um above its 0.03 um enclosure) and a drop at the right edge to the gate contact
     c.strip("n", 0, n_ys)
-    c.strip("p", 1, p_ys)
-    c.bridge(2, 3)
+    c.strip("p", 1, p_ys if m_cuts == 3 else [p_ys[0], p_ys[2]], y1=p_ys[-1] + 165)
+    if bridge is None:
+        c.bridge(2, 3)
+    else:
+        c.bridge(2, 3, y0=bridge[0], y1=bridge[1])
     g = c.pad(3, dx=120)
     gm = (g[0], g[1], g[2] + 90, g[3])        # li1 pad widened right: its mcon sits 175 nm from X
     b.rect("li1", *gm)
@@ -102,15 +131,16 @@ def build(name="sky130_fd_sc_hs__and2_2", *, wn=870, wp=1255, wn_inv=None, wp_in
     c.mcon(c.sx(0), 1010, along="y")
     c.mcon(c.sx(1), ym)
     c.mcon(gx, 1515, along="y")
-    b.rect("met1", c.sx(0) - 70, 865, c.sx(0) + 70, ym + 115)      # up from the n drain, 0.2 um inside the edge
+    # up from the n drain, 0.2 um inside the edge (`riser` = half width: 115 makes it as wide as its contact pad)
+    b.rect("met1", c.sx(0) - riser, 865, c.sx(0) + riser, ym + 115)
     b.rect("met1", c.sx(0) - 70, ym - 115, gx + 115, ym + 115)     # across the p row
     b.rect("met1", gx - 115, 1370, gx + 115, ym + 115)             # down the right edge to the gate contact
     # X: one li1 strip from the n drain to the p drain, widened between the inverter gates (off the
     # poly) in the n row and in the p row above the bar, where a landing clears it
     xn = c.strip("n", 3, n_ys, y1=p_ys[0])
-    xp = c.strip("p", 3, p_ys)
+    xp = c.strip("p", 3, p_ys if x_cuts == 3 else [p_ys[0], p_ys[2]], y1=p_ys[-1] + 165)
     left, right = c.xs[2] + c.length, c.xs[3]
-    x_rects = [(left, xn[1], right, 1180), (left, ym + 115 + 70, right, xp[3])]
+    x_rects = [(left, xn[1], right, 1180), (left, ym + 115 + 70, right, xp[3])] if x_pads else []
     # A: its poly contact, widened right and joined to a block over the n row between columns 0
     # and 1, 170 nm from the M and VGND strips; the block's lower part (below 0.7 um) is left out:
     # it adds capacitance but few access points that A needs

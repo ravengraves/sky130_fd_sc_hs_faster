@@ -1,4 +1,11 @@
-"""sky130_fd_sc_hs__nand2_16 of sky130_faster B2.4: a new hand-drawn cell (no SkyWater counterpart).
+"""sky130_fd_sc_hs__nand2_16 of sky130_faster B2.5: a new hand-drawn cell (no SkyWater counterpart).
+
+B2.5 cleanup (`RELEASED`; with `B24` on top the B2.4 cell, checked against the release GDS): the poly contact
+pads are flush with the inner edge of their columns (an L instead of a cross; `pad_in=0`), except on the first and five further
+columns (`pad_keep`), where a flush pad would bring an li1 corner or an input contact nearer to its neighbour.
+737 -> 649 on the vertex count, 184 -> 140 bends of poly + li1; pin access and every rule slack unchanged. The price is
+the pad's overhang over the contacted junction: +0.3 % input capacitance and +0.1 to +0.2 % delay in context at
+every corner. Two VPWR contacts per column instead of three (`nv=2`) were 0.3 to 0.8 % slower and were not taken.
 
 A two-input NAND of drive 16 on 29 sites (13.92 x 3.33 um); its name follows SkyWater's scheme, and its
 footprint, pins and Liberty attributes those of nand2_8. On don't-use in the shipped flow scripts: 13.92 um is wider than the gap between well-tap columns.
@@ -87,7 +94,8 @@ def build(name="sky130_fd_sc_hs__nand2_16", *, sites=29, cols=28, **sizes):
     return wide(name, width=480 * sites, cols=cols, **sizes)
 
 
-RELEASED = {}  # the options that give the cell in the release
+RELEASED = {'pad_in': 0, 'pad_keep': (0, 6, 10, 14, 18, 22)}  # B2.5: the options that give the cell (flush contact pads)
+B24 = {'pad_in': 60, 'pad_keep': ()}       # the B2.4 drawing: build(**{**RELEASED, **B24})
 
 if __name__ == "__main__":
     from _cells import main

@@ -383,8 +383,8 @@
   "ours": {
    "A": {
     "layer": "li1",
-    "points": 774,
-    "solfeda_points": 774
+    "points": 736,
+    "solfeda_points": 736
    },
    "B": {
     "layer": "li1",
@@ -393,8 +393,8 @@
    },
    "X": {
     "layer": "li1",
-    "points": 1584,
-    "solfeda_points": 1584
+    "points": 160,
+    "solfeda_points": 160
    }
   }
  },
@@ -425,8 +425,8 @@
    },
    "B": {
     "layer": "li1",
-    "points": 178,
-    "solfeda_points": 178
+    "points": 184,
+    "solfeda_points": 184
    },
    "X": {
     "layer": "met1",
@@ -467,8 +467,8 @@
    },
    "Q": {
     "layer": "li1",
-    "points": 233,
-    "solfeda_points": 233
+    "points": 247,
+    "solfeda_points": 247
    }
   }
  },
@@ -526,13 +526,13 @@
   "ours": {
    "A": {
     "layer": "li1",
-    "points": 544,
-    "solfeda_points": 544
+    "points": 456,
+    "solfeda_points": 456
    },
    "Y": {
     "layer": "li1",
-    "points": 707,
-    "solfeda_points": 707
+    "points": 204,
+    "solfeda_points": 204
    }
   }
  },
@@ -741,8 +741,8 @@
    },
    "S": {
     "layer": "li1",
-    "points": 294,
-    "solfeda_points": 294
+    "points": 987,
+    "solfeda_points": 987
    },
    "Y": {
     "layer": "li1",
@@ -788,8 +788,8 @@
    },
    "S": {
     "layer": "li1",
-    "points": 294,
-    "solfeda_points": 294
+    "points": 1086,
+    "solfeda_points": 1086
    },
    "Y": {
     "layer": "li1",
@@ -840,8 +840,8 @@
   "ours": {
    "A0": {
     "layer": "li1",
-    "points": 816,
-    "solfeda_points": 816
+    "points": 720,
+    "solfeda_points": 720
    },
    "A1": {
     "layer": "li1",
@@ -850,8 +850,8 @@
    },
    "A2": {
     "layer": "li1",
-    "points": 816,
-    "solfeda_points": 816
+    "points": 720,
+    "solfeda_points": 720
    },
    "A3": {
     "layer": "li1",
@@ -860,8 +860,8 @@
    },
    "S0": {
     "layer": "li1",
-    "points": 1476,
-    "solfeda_points": 1476
+    "points": 1804,
+    "solfeda_points": 1804
    },
    "S1": {
     "layer": "met1",
@@ -897,18 +897,18 @@
   "ours": {
    "A": {
     "layer": "li1",
-    "points": 340,
-    "solfeda_points": 340
+    "points": 342,
+    "solfeda_points": 342
    },
    "B": {
     "layer": "li1",
-    "points": 340,
-    "solfeda_points": 340
+    "points": 342,
+    "solfeda_points": 342
    },
    "Y": {
     "layer": "li1",
-    "points": 259,
-    "solfeda_points": 259
+    "points": 539,
+    "solfeda_points": 539
    }
   }
  },
@@ -1008,13 +1008,13 @@
   "ours": {
    "A": {
     "layer": "li1",
-    "points": 644,
-    "solfeda_points": 644
+    "points": 1260,
+    "solfeda_points": 1260
    },
    "B": {
     "layer": "li1",
-    "points": 1013,
-    "solfeda_points": 1013
+    "points": 985,
+    "solfeda_points": 985
    },
    "Y": {
     "layer": "met1",
@@ -1045,8 +1045,8 @@
   "ours": {
    "A": {
     "layer": "li1",
-    "points": 463,
-    "solfeda_points": 463
+    "points": 457,
+    "solfeda_points": 457
    },
    "B": {
     "layer": "li1",

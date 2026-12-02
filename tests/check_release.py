@@ -17,8 +17,8 @@ links     every relative link and image of every Markdown file in the repository
 digest    the timing groups and all non-power content of every cell in the eight sky130_fd_sc_hs Liberty files
           equal the digests recorded from release 2026.11.29-B2.2 (tests/data/liberty_digest_B2.2.json), except
           the cells listed there as re-characterized since, and the cell set is B2.2's plus the cells listed there as
-          added; i.e. B2.3 changed power data only, and B2.3 / B2.4 the listed cells (and2_2; the seven cells re-drawn
-          for pin access in B2.4)
+          added; i.e. B2.3 changed power data only, and B2.3 to B2.5 the listed cells (and2_2; the seven cells
+          re-drawn for pin access in B2.4; the 17 cells re-drawn in B2.5)
 
   python3 tests/check_release.py --write-digest DIR   writes that digest file from DIR/lib (maintainers)
 

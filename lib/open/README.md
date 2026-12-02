@@ -14,21 +14,24 @@ layouts, or a library made without commercial tools, for example with Yosys and 
 
 | File | Corner | How it was built |
 |---|---|---|
-| `sky130_fd_sc_hs__tt_025C_1v80_ccsnoise.lib.gz` | TT, 1.80 V, 25 C | every cell extracted and characterized in this build |
-| `sky130_fd_sc_hs__ss_n40C_1v60_ccsnoise.lib.gz` | SS, 1.60 V, -40 C | every cell extracted and characterized in this build |
-| `sky130_fd_sc_hs__ss_150C_1v60.lib.gz` | SS, 1.60 V, 150 C | the 7 cells re-drawn in B2.4 characterized in this build; the other 269 from the B2 open build |
-| `sky130_fd_sc_hs__ff_n40C_1v95_ccsnoise.lib.gz` | FF, 1.95 V, -40 C | the 7 cells re-drawn in B2.4 characterized in this build; the other 269 from the B2 open build |
+| `sky130_fd_sc_hs__tt_025C_1v80_ccsnoise.lib.gz` | TT, 1.80 V, 25 C | the 17 cells re-drawn in B2.5 characterized in this build; the other 259 from the B2.4 open build, which built every cell |
+| `sky130_fd_sc_hs__ss_n40C_1v60_ccsnoise.lib.gz` | SS, 1.60 V, -40 C | the 17 cells re-drawn in B2.5 characterized in this build; the other 259 from the B2.4 open build, which built every cell |
+| `sky130_fd_sc_hs__ss_150C_1v60.lib.gz` | SS, 1.60 V, 150 C | the 17 cells re-drawn in B2.5 characterized in this build; the other 259 from the B2 open build |
+| `sky130_fd_sc_hs__ff_n40C_1v95_ccsnoise.lib.gz` | FF, 1.95 V, -40 C | the 17 cells re-drawn in B2.5 characterized in this build; the other 259 from the B2 open build |
 | `sky130_fd_sc_hs__<corner>.report.json` | one per corner | per cell: where the values come from, what was measured, and every flagged value |
 
 - **File names:** they are those of `lib/`, so a flow can switch by pointing at this folder.
   - `_ccsnoise` is part of the corner's name in `lib/`; neither set has CCS data.
   - There is no SS 100 C file.
-- **Library names:** they end in `_solfeda_B24`, for example `sky130_fd_sc_hs__tt_025C_1v80_ccsnoise_solfeda_B24`, so
+- **Library names:** they end in `_solfeda_B25`, for example `sky130_fd_sc_hs__tt_025C_1v80_ccsnoise_solfeda_B25`, so
   both sets can be loaded side by side.
-- **Reused cells at SS 150 C and FF -40 C:** the other 269 cells come from the B2 open build, made with the same
-  SolfEDA code and settings. That is valid because their extracted netlists are byte-identical to this build's at all
-  three temperatures. 159 (SS 150 C) and 148 (FF -40 C) of them were also re-run here, and those re-runs came out
-  bit-identical. Each cell's source is in the report.
+- **Reused cells:** B2.5 re-characterized only the 17 cells it re-drew (inv_2, nand2_1, nand2_2, nand2_8, nand3_2,
+  nand4_2, and2_2, and2_4, xor2_2, xor2_4, mux2i_2, mux2i_4, mux4_2, dfxtp_2, dfxtp_4, nand2_12, nand2_16). The other
+  259 groups are byte-identical to the B2.4 open Liberty's: at TT and SS -40 C from the B2.4 build, which built every
+  cell; at SS 150 C and FF -40 C from the B2 open build, made with the same SolfEDA code and settings. That reuse is
+  valid because those cells' extracted netlists are byte-identical in the three builds at all three temperatures; in
+  B2.4, 159 (SS 150 C) and 148 (FF -40 C) of them were also re-run and came out bit-identical. Each cell's source is in
+  the report.
 
 ## Cells
 
@@ -61,7 +64,9 @@ Physical-only cells (taps, fill and decap) need no Liberty.
 [SolfEDA](../../python/README.md#install-solfeda)'s `solfeda.libchar` package characterizes a whole cell set. It
 writes Liberty by putting the measured values into a structure Liberty: this release's file of the same corner, whose
 units, templates, areas, pins, functions, `when` conditions, index grids and `max_transition` are kept. These files
-were made with SolfEDA's `open-liberty` branch (based on commit `2878629`). The cell generators in
+were made with SolfEDA's `open-liberty` branch (based on commit `2878629`); the B2.5 cells with its `b25-cells`
+worktree on the same commit, whose `libchar` also records the fastest sensitizing state beside each measured point
+(not written to the Liberty) and writes the same values. The cell generators in
 [`python/`](../../python/README.md) use SolfEDA commit `9c13cc4`.
 
 The three steps (CELLS lists the cells; one view per corner: `tt`, `ss_cold`, `ss_hot`, `ff_cold`):
@@ -134,6 +139,10 @@ The machine had 24 cores and 2 GPUs.
 | SS -40 C characterization | 4.6 h, run alongside TT |
 | Writing the Liberty | about 2 min per corner |
 
+B2.5's 17 cells were characterized on a second machine (2 GPUs, 20 threads) with the same settings, several cells and
+views at once: 9.4 to 14.2 h of summed per-cell run time per corner, the longest cell (a flip-flop) 3.8 to 5.3 h.
+Writing their groups into the B2.4 files took about 1 min per corner.
+
 ## Checks
 
 - **Parsing:** each file reads with no errors in Yosys (`read_liberty -lib`) and in OpenSTA (OpenROAD
@@ -164,9 +173,21 @@ The machine had 24 cores and 2 GPUs.
     FF -40 C.
 
   These changes match `lib/`'s B2.4 changes in sign and size.
+- **Reproducibility of the B2.5 build:** the second machine also re-ran the B2.4 layouts of the 18 hand-drawn cells with
+  the same code and settings; written into the B2.4 files, those 72 groups (18 cells x 4 corners) are byte-identical to
+  the B2.4 files. Before reuse, each B2.5 result was checked to come from the released GDS and to have the same
+  measurement subsets as the B2.4 result of the cell.
+- **Effect of the B2.5 re-draws** (open B2.5 against open B2.4):
+  - delay -1.3 to +0.07 % on average per corner (and2_4 -0.9 to -1.3 %, xor2_2 -0.8 to -1.1 %, nand3_2 and nand4_2
+    -0.4 to -1.1 %; the cleanups nand2_8, nand2_12, nand2_16 and dfxtp_2 +0.02 to +0.07 %);
+  - pin capacitance -1.6 to +1.0 % (nand3_2, nand4_2, and2_2, and2_4 and xor2_2 B lower; nand2_2 A / B +0.5 / +1.0 %);
+  - the largest entry of a table (slowest input, largest load) up to +0.6 % at TT and +1.4 % at FF -40 C in and2_2 and
+    and2_4, which have two contacts instead of three on their p-row junctions.
+
+  These changes match `lib/`'s B2.5 changes in sign and size.
 - **In a design:** the same method applied to the B2 and stock layouts (before the B2.4 re-draws) was run through the
   Genus + Innovus maf32 flow. The mean achieved period was 5.957 ns for B2 against 6.540 ns for stock, 8.9 % faster.
-  With `lib/` the same comparison gives 10.1 %. B2.4 has not been run through that flow with these files.
+  With `lib/` the same comparison gives 10.1 %. B2.4 and B2.5 have not been run through that flow with these files.
 
 ## Known limits
 

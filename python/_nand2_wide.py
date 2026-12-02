@@ -37,7 +37,7 @@ faster at 200 fF, 1.3 ps slower at 20 fF, 2.5 % more input charge; `wn` is there
 
 `trunk=0` draws the nand2_8 wiring (li1 pins, a leg at every junction), exactly the nand2_8 drawing. Dimensions are integer nm.
 
-Used by nand2_12.py and nand2_16.py (sky130_faster B2.4).
+Used by nand2_12.py and nand2_16.py (sky130_faster B2.5).
 """
 from solfeda import CellBuilder
 from solfeda.process.sky130.columns import Columns
@@ -77,7 +77,7 @@ def contact_columns(left, right, *, outer=None, double=True):
 
 
 def wide(name, *, width, cols, wn=475, wp=1090, p1=P1, jy=300, jc=360, jb=360, end=285, nv=3, nyn=1,
-         nyp=1, double=1, swap=1, pad_in=60, row_b=ROW_B, bar_b=BAR_B, min_end=280, trunk=1, legs=2,
+         nyp=1, double=1, swap=1, pad_in=60, pad_keep=(), row_b=ROW_B, bar_b=BAR_B, min_end=280, trunk=1, legs=2,
          leg_n=None, trunk_w=230, low_w=140, pin_spot=None):
     """Draw a NAND2 of `cols` alternating columns on a cell `width` nm wide. Sizes in nm.
 
@@ -198,10 +198,12 @@ def wide(name, *, width, cols, wn=475, wp=1090, p1=P1, jy=300, jc=360, jb=360, e
             b.rect(PIN, *box)
 
     # gates: a poly contact on every column, pushed away from its stack partner
-    a = max(0, min(60, (jy - 210) // 2 // 5 * 5)) if pad_in is None else pad_in
+    a_all = max(0, min(60, (jy - 210) // 2 // 5 * 5)) if pad_in is None else pad_in
     bars = {"A": [], "B": []}
     for i, gate in enumerate(gates):
         row = row_b if gate == "B" else row_a
+        # (B2.5 cleanup) `pad_keep`: the columns that keep the centred pad (a = 60) when the others are flush
+        a = 60 if i in pad_keep else a_all
         if i % 2 == 0:   # left column of its stack: the pad reaches left
             x0, x1 = xs[i] - (120 - a), xs[i] + 150 + a
             x = x0 + 135
