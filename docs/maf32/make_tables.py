@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Tables and the summary figure of the maf32 comparison (README.md, "Results") from runs.json.
 
-  python3 docs/maf32/make_tables.py            Markdown tables on stdout (stock against B2.4), docs/maf32/maf32_summary.png
-  python3 docs/maf32/make_tables.py --history  the same tables for the B2.3 runs (stock against B2.3; no figure)
+  python3 docs/maf32/make_tables.py                   Markdown tables on stdout (stock against B2.5), docs/maf32/maf32_summary.png
+  python3 docs/maf32/make_tables.py --history [B24|B2]  the same tables for an earlier release's runs (stock against B2.4
+                                                        (default) or B2.3; no figure)
 
 runs.json holds one record per place-and-route trial (written from the flow's reports): the library, the target
 period, the floorplan utilization, setup WNS / TNS per view, hold WNS, the achieved period (target - worst setup
@@ -16,9 +17,9 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 VIEWS = [('fdsc_cold_view', 'SS 1.60 V -40 C'), ('fdsc_slow_view', 'SS 1.60 V 150 C'), ('fdsc_typ_view', 'TT 1.80 V 25 C')]
-NAMES = {'stock': 'Stock (SkyWater)', 'B2': 'sky130_faster B2.3', 'B24': 'sky130_faster B2.4'}
-LIBS = [('stock', NAMES['stock']), ('B24', NAMES['B24'])]
-HISTORY = [('stock', NAMES['stock']), ('B2', NAMES['B2'])]
+NAMES = {'stock': 'Stock (SkyWater)', 'B2': 'sky130_faster B2.3', 'B24': 'sky130_faster B2.4', 'B25': 'sky130_faster B2.5'}
+LIBS = [('stock', NAMES['stock']), ('B25', NAMES['B25'])]
+HISTORY = {k: [('stock', NAMES['stock']), (k, NAMES[k])] for k in ('B24', 'B2')}
 
 
 def f(x, fmt):
@@ -175,7 +176,8 @@ def main():
     global LIBS
     runs = json.loads((HERE / 'runs.json').read_text())['runs']
     if '--history' in sys.argv:
-        LIBS = HISTORY
+        i = sys.argv.index('--history')
+        LIBS = HISTORY[sys.argv[i + 1] if len(sys.argv) > i + 1 and sys.argv[i + 1] in HISTORY else 'B24']
         sys.argv.append('--no-figure')
     runs = [r for r in runs if r['library'] in dict(LIBS)]
     print('### Summary\n')

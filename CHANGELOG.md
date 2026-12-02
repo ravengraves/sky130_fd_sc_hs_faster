@@ -35,6 +35,12 @@ Full notes, with every measured value: [docs/release_notes.md](docs/release_note
   method at the four corners; the other 259 groups are byte-identical to B2.4's files. Open B2.5 against open B2.4:
   delay means -1.3 to +0.07 %, pin capacitance -1.6 to +1.0 %, the same pattern as `lib/`.
 - Every other cell is unchanged (`tests/check_release.py digest`).
+- **maf32 re-run with B2.5** (README "Results"; B2.4's trials move to `docs/details.md` as history): a new Genus
+  synthesis at 4.9 ns and six Innovus trials, 5 of 6 clean (B2.4: 2 of 6), best 4.840 ns (B2.4: 4.837 ns), mean
+  4.872 ns (B2.4: 4.902 ns). Against stock: best -9.7 %, mean -11.0 %. Cell area and physical energy per cycle are
+  15 % lower than in B2.4's trials, but each library has one synthesis and the two are within 1 % in area; the
+  difference arises in Innovus's optimization after synthesis (B2.4's design grew by about 22 %, B2.5's by about 5 %),
+  not in the cells, which differ from B2.4's by 0 to 2 % in delay.
 
 ## 2026.12.01-B2.4
 

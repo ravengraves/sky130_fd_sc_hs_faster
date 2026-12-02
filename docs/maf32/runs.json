@@ -1,5 +1,5 @@
 {
- "note": "maf32 (two-stage binary32 fused multiply-add), Genus 25.15 + Innovus 20.16, kit 2026.11.27. Setup views SS 1.60 V -40 C (fdsc_cold_view), SS 1.60 V 150 C (fdsc_slow_view), TT 1.80 V 25 C (fdsc_typ_view); hold view FF 1.95 V -40 C (fdsc_fast_view). achieved = target - worst setup WNS. clean = all setup and hold WNS >= 0, Pegasus DRC 0, LVS MATCH. Power: Innovus report_power after post-route extraction, vectorless (primary inputs 0.2, sequential 0.1), at the run clock; mW. The B2 runs (sky130_faster B2.3) used the B2 timing views with the and2_2 layout of B2.2. The B24 runs (sky130_faster B2.4, 2026-12-01) used the B2.4 release in full; its own Liberty carries physical power, so their own and physical power are the same reports.",
+ "note": "maf32 (two-stage binary32 fused multiply-add), Genus 25.15 + Innovus 20.16, kit 2026.11.27. Setup views SS 1.60 V -40 C (fdsc_cold_view), SS 1.60 V 150 C (fdsc_slow_view), TT 1.80 V 25 C (fdsc_typ_view); hold view FF 1.95 V -40 C (fdsc_fast_view). achieved = target - worst setup WNS. clean = all setup and hold WNS >= 0, Pegasus DRC 0, LVS MATCH. Power: Innovus report_power after post-route extraction, vectorless (primary inputs 0.2, sequential 0.1), at the run clock; mW. The B2 runs (sky130_faster B2.3) used the B2 timing views with the and2_2 layout of B2.2. The B24 runs (sky130_faster B2.4, 2026-12-01) used the B2.4 release in full; its own Liberty carries physical power, so their own and physical power are the same reports. The B25 runs (sky130_faster B2.5, 2026-12-02) used the B2.5 release in full, the same way.",
  "runs": [
   {
    "library": "stock",
@@ -1637,6 +1637,552 @@
    "liberty": {
     "own": "B2.4 (physical power)",
     "physical": "B2.4 (physical power)"
+   }
+  },
+  {
+   "library": "B25",
+   "run": "sf_B25sched_p49_u547",
+   "period_ns": 4.9,
+   "util": 0.547,
+   "synthesis_period_ns": 4.9,
+   "setup": {
+    "fdsc_slow_view": {
+     "wns_ns": 0.012,
+     "tns_ns": 0.0
+    },
+    "fdsc_cold_view": {
+     "wns_ns": 0.036,
+     "tns_ns": 0.0
+    },
+    "fdsc_typ_view": {
+     "wns_ns": 1.189,
+     "tns_ns": 0.0
+    }
+   },
+   "hold_wns_ns": 0.038,
+   "achieved_ns": 4.888000000000001,
+   "clean": true,
+   "cell_area_um2": 217200.182,
+   "core_area_um2": 369745.085,
+   "chip_area_um2": 410453.846,
+   "instances": 16058,
+   "placement_density_pct": 64.088,
+   "innovus_verify_drc": 2,
+   "innovus_antenna": 0,
+   "pegasus_drc": "0",
+   "lvs": "MATCH",
+   "power": {
+    "own": {
+     "fdsc_typ_view": {
+      "internal_mW": 54.86297089,
+      "switching_mW": 52.52946296,
+      "leakage_mW": 0.00964672,
+      "total_mW": 107.40208057
+     },
+     "fdsc_slow_view": {
+      "internal_mW": 46.99602033,
+      "switching_mW": 43.46335496,
+      "leakage_mW": 0.0997686,
+      "total_mW": 90.5591439
+     },
+     "fdsc_cold_view": {
+      "internal_mW": 41.99056277,
+      "switching_mW": 40.60056033,
+      "leakage_mW": 1.034e-05,
+      "total_mW": 82.59113344
+     },
+     "fdsc_fast_view": {
+      "internal_mW": 61.21962205,
+      "switching_mW": 59.96659748,
+      "leakage_mW": 0.01109379,
+      "total_mW": 121.19731331
+     }
+    },
+    "physical": {
+     "fdsc_typ_view": {
+      "internal_mW": 54.86297089,
+      "switching_mW": 52.52946296,
+      "leakage_mW": 0.00964672,
+      "total_mW": 107.40208057
+     },
+     "fdsc_slow_view": {
+      "internal_mW": 46.99602033,
+      "switching_mW": 43.46335496,
+      "leakage_mW": 0.0997686,
+      "total_mW": 90.5591439
+     },
+     "fdsc_cold_view": {
+      "internal_mW": 41.99056277,
+      "switching_mW": 40.60056033,
+      "leakage_mW": 1.034e-05,
+      "total_mW": 82.59113344
+     },
+     "fdsc_fast_view": {
+      "internal_mW": 61.21962205,
+      "switching_mW": 59.96659748,
+      "leakage_mW": 0.01109379,
+      "total_mW": 121.19731331
+     }
+    }
+   },
+   "liberty": {
+    "own": "B2.5 (physical power)",
+    "physical": "B2.5 (physical power)"
+   }
+  },
+  {
+   "library": "B25",
+   "run": "sf_B25sched_p49_u548",
+   "period_ns": 4.9,
+   "util": 0.548,
+   "synthesis_period_ns": 4.9,
+   "setup": {
+    "fdsc_slow_view": {
+     "wns_ns": 0.054,
+     "tns_ns": 0.0
+    },
+    "fdsc_cold_view": {
+     "wns_ns": 0.022,
+     "tns_ns": 0.0
+    },
+    "fdsc_typ_view": {
+     "wns_ns": 1.218,
+     "tns_ns": 0.0
+    }
+   },
+   "hold_wns_ns": 0.021,
+   "achieved_ns": 4.878,
+   "clean": true,
+   "cell_area_um2": 206279.914,
+   "core_area_um2": 369163.267,
+   "chip_area_um2": 409840.771,
+   "instances": 15512,
+   "placement_density_pct": 60.971,
+   "innovus_verify_drc": 2,
+   "innovus_antenna": 1,
+   "pegasus_drc": "0",
+   "lvs": "MATCH",
+   "power": {
+    "own": {
+     "fdsc_typ_view": {
+      "internal_mW": 50.88503189,
+      "switching_mW": 48.95785992,
+      "leakage_mW": 0.00893127,
+      "total_mW": 99.85182308
+     },
+     "fdsc_slow_view": {
+      "internal_mW": 43.57482085,
+      "switching_mW": 40.52524508,
+      "leakage_mW": 0.09289056,
+      "total_mW": 84.19295649
+     },
+     "fdsc_cold_view": {
+      "internal_mW": 38.89194816,
+      "switching_mW": 37.85571917,
+      "leakage_mW": 9.69e-06,
+      "total_mW": 76.74767702
+     },
+     "fdsc_fast_view": {
+      "internal_mW": 56.81820906,
+      "switching_mW": 55.90950061,
+      "leakage_mW": 0.01025664,
+      "total_mW": 112.7379663
+     }
+    },
+    "physical": {
+     "fdsc_typ_view": {
+      "internal_mW": 50.88503189,
+      "switching_mW": 48.95785992,
+      "leakage_mW": 0.00893127,
+      "total_mW": 99.85182308
+     },
+     "fdsc_slow_view": {
+      "internal_mW": 43.57482085,
+      "switching_mW": 40.52524508,
+      "leakage_mW": 0.09289056,
+      "total_mW": 84.19295649
+     },
+     "fdsc_cold_view": {
+      "internal_mW": 38.89194816,
+      "switching_mW": 37.85571917,
+      "leakage_mW": 9.69e-06,
+      "total_mW": 76.74767702
+     },
+     "fdsc_fast_view": {
+      "internal_mW": 56.81820906,
+      "switching_mW": 55.90950061,
+      "leakage_mW": 0.01025664,
+      "total_mW": 112.7379663
+     }
+    }
+   },
+   "liberty": {
+    "own": "B2.5 (physical power)",
+    "physical": "B2.5 (physical power)"
+   }
+  },
+  {
+   "library": "B25",
+   "run": "sf_B25sched_p49_u549",
+   "period_ns": 4.9,
+   "util": 0.549,
+   "synthesis_period_ns": 4.9,
+   "setup": {
+    "fdsc_slow_view": {
+     "wns_ns": 0.06,
+     "tns_ns": 0.0
+    },
+    "fdsc_cold_view": {
+     "wns_ns": 0.069,
+     "tns_ns": 0.0
+    },
+    "fdsc_typ_view": {
+     "wns_ns": 1.224,
+     "tns_ns": 0.0
+    }
+   },
+   "hold_wns_ns": 0.02,
+   "achieved_ns": 4.840000000000001,
+   "clean": true,
+   "cell_area_um2": 207643.349,
+   "core_area_um2": 368581.45,
+   "chip_area_um2": 409227.696,
+   "instances": 15631,
+   "placement_density_pct": 61.479,
+   "innovus_verify_drc": 2,
+   "innovus_antenna": 0,
+   "pegasus_drc": "0",
+   "lvs": "MATCH",
+   "power": {
+    "own": {
+     "fdsc_typ_view": {
+      "internal_mW": 50.96253174,
+      "switching_mW": 49.15539297,
+      "leakage_mW": 0.00899462,
+      "total_mW": 100.12691933
+     },
+     "fdsc_slow_view": {
+      "internal_mW": 43.64150089,
+      "switching_mW": 40.6705605,
+      "leakage_mW": 0.09358061,
+      "total_mW": 84.405642
+     },
+     "fdsc_cold_view": {
+      "internal_mW": 38.93301091,
+      "switching_mW": 38.00018607,
+      "leakage_mW": 9.75e-06,
+      "total_mW": 76.93320673
+     },
+     "fdsc_fast_view": {
+      "internal_mW": 56.90076304,
+      "switching_mW": 56.1326135,
+      "leakage_mW": 0.01035982,
+      "total_mW": 113.04373637
+     }
+    },
+    "physical": {
+     "fdsc_typ_view": {
+      "internal_mW": 50.96253174,
+      "switching_mW": 49.15539297,
+      "leakage_mW": 0.00899462,
+      "total_mW": 100.12691933
+     },
+     "fdsc_slow_view": {
+      "internal_mW": 43.64150089,
+      "switching_mW": 40.6705605,
+      "leakage_mW": 0.09358061,
+      "total_mW": 84.405642
+     },
+     "fdsc_cold_view": {
+      "internal_mW": 38.93301091,
+      "switching_mW": 38.00018607,
+      "leakage_mW": 9.75e-06,
+      "total_mW": 76.93320673
+     },
+     "fdsc_fast_view": {
+      "internal_mW": 56.90076304,
+      "switching_mW": 56.1326135,
+      "leakage_mW": 0.01035982,
+      "total_mW": 113.04373637
+     }
+    }
+   },
+   "liberty": {
+    "own": "B2.5 (physical power)",
+    "physical": "B2.5 (physical power)"
+   }
+  },
+  {
+   "library": "B25",
+   "run": "sf_B25sched_p49",
+   "period_ns": 4.9,
+   "util": 0.55,
+   "synthesis_period_ns": 4.9,
+   "setup": {
+    "fdsc_slow_view": {
+     "wns_ns": -0.02,
+     "tns_ns": -0.042
+    },
+    "fdsc_cold_view": {
+     "wns_ns": 0.012,
+     "tns_ns": 0.0
+    },
+    "fdsc_typ_view": {
+     "wns_ns": 1.174,
+     "tns_ns": 0.0
+    }
+   },
+   "hold_wns_ns": 0.049,
+   "achieved_ns": 4.92,
+   "clean": false,
+   "cell_area_um2": 217702.08,
+   "core_area_um2": 367999.632,
+   "chip_area_um2": 408614.621,
+   "instances": 16137,
+   "placement_density_pct": 64.569,
+   "innovus_verify_drc": 2,
+   "innovus_antenna": 0,
+   "pegasus_drc": "0",
+   "lvs": "MATCH",
+   "power": {
+    "own": {
+     "fdsc_typ_view": {
+      "internal_mW": 54.45040461,
+      "switching_mW": 52.41654437,
+      "leakage_mW": 0.00963765,
+      "total_mW": 106.87658662
+     },
+     "fdsc_slow_view": {
+      "internal_mW": 46.63962246,
+      "switching_mW": 43.35206119,
+      "leakage_mW": 0.09989708,
+      "total_mW": 90.09158073
+     },
+     "fdsc_cold_view": {
+      "internal_mW": 41.6632936,
+      "switching_mW": 40.514705,
+      "leakage_mW": 1.039e-05,
+      "total_mW": 82.17800899
+     },
+     "fdsc_fast_view": {
+      "internal_mW": 60.77644577,
+      "switching_mW": 59.84484654,
+      "leakage_mW": 0.01106371,
+      "total_mW": 120.63235602
+     }
+    },
+    "physical": {
+     "fdsc_typ_view": {
+      "internal_mW": 54.45040461,
+      "switching_mW": 52.41654437,
+      "leakage_mW": 0.00963765,
+      "total_mW": 106.87658662
+     },
+     "fdsc_slow_view": {
+      "internal_mW": 46.63962246,
+      "switching_mW": 43.35206119,
+      "leakage_mW": 0.09989708,
+      "total_mW": 90.09158073
+     },
+     "fdsc_cold_view": {
+      "internal_mW": 41.6632936,
+      "switching_mW": 40.514705,
+      "leakage_mW": 1.039e-05,
+      "total_mW": 82.17800899
+     },
+     "fdsc_fast_view": {
+      "internal_mW": 60.77644577,
+      "switching_mW": 59.84484654,
+      "leakage_mW": 0.01106371,
+      "total_mW": 120.63235602
+     }
+    }
+   },
+   "liberty": {
+    "own": "B2.5 (physical power)",
+    "physical": "B2.5 (physical power)"
+   }
+  },
+  {
+   "library": "B25",
+   "run": "sf_B25sched_p49_u551",
+   "period_ns": 4.9,
+   "util": 0.551,
+   "synthesis_period_ns": 4.9,
+   "setup": {
+    "fdsc_slow_view": {
+     "wns_ns": 0.039,
+     "tns_ns": 0.0
+    },
+    "fdsc_cold_view": {
+     "wns_ns": 0.066,
+     "tns_ns": 0.0
+    },
+    "fdsc_typ_view": {
+     "wns_ns": 1.189,
+     "tns_ns": 0.0
+    }
+   },
+   "hold_wns_ns": 0.042,
+   "achieved_ns": 4.861000000000001,
+   "clean": true,
+   "cell_area_um2": 217415.966,
+   "core_area_um2": 367134.898,
+   "chip_area_um2": 407703.71,
+   "instances": 16103,
+   "placement_density_pct": 64.617,
+   "innovus_verify_drc": 2,
+   "innovus_antenna": 0,
+   "pegasus_drc": "0",
+   "lvs": "MATCH",
+   "power": {
+    "own": {
+     "fdsc_typ_view": {
+      "internal_mW": 54.44206477,
+      "switching_mW": 52.16978401,
+      "leakage_mW": 0.00966163,
+      "total_mW": 106.6215104
+     },
+     "fdsc_slow_view": {
+      "internal_mW": 46.63399524,
+      "switching_mW": 43.17282516,
+      "leakage_mW": 0.10006387,
+      "total_mW": 89.90688427
+     },
+     "fdsc_cold_view": {
+      "internal_mW": 41.66146085,
+      "switching_mW": 40.31811577,
+      "leakage_mW": 1.041e-05,
+      "total_mW": 81.97958703
+     },
+     "fdsc_fast_view": {
+      "internal_mW": 60.7880124,
+      "switching_mW": 59.54274273,
+      "leakage_mW": 0.01107356,
+      "total_mW": 120.3418287
+     }
+    },
+    "physical": {
+     "fdsc_typ_view": {
+      "internal_mW": 54.44206477,
+      "switching_mW": 52.16978401,
+      "leakage_mW": 0.00966163,
+      "total_mW": 106.6215104
+     },
+     "fdsc_slow_view": {
+      "internal_mW": 46.63399524,
+      "switching_mW": 43.17282516,
+      "leakage_mW": 0.10006387,
+      "total_mW": 89.90688427
+     },
+     "fdsc_cold_view": {
+      "internal_mW": 41.66146085,
+      "switching_mW": 40.31811577,
+      "leakage_mW": 1.041e-05,
+      "total_mW": 81.97958703
+     },
+     "fdsc_fast_view": {
+      "internal_mW": 60.7880124,
+      "switching_mW": 59.54274273,
+      "leakage_mW": 0.01107356,
+      "total_mW": 120.3418287
+     }
+    }
+   },
+   "liberty": {
+    "own": "B2.5 (physical power)",
+    "physical": "B2.5 (physical power)"
+   }
+  },
+  {
+   "library": "B25",
+   "run": "sf_B25sched_p49_u552",
+   "period_ns": 4.9,
+   "util": 0.552,
+   "synthesis_period_ns": 4.9,
+   "setup": {
+    "fdsc_slow_view": {
+     "wns_ns": 0.057,
+     "tns_ns": 0.0
+    },
+    "fdsc_cold_view": {
+     "wns_ns": 0.078,
+     "tns_ns": 0.0
+    },
+    "fdsc_typ_view": {
+     "wns_ns": 1.214,
+     "tns_ns": 0.0
+    }
+   },
+   "hold_wns_ns": 0.046,
+   "achieved_ns": 4.843,
+   "clean": true,
+   "cell_area_um2": 209985.005,
+   "core_area_um2": 366556.277,
+   "chip_area_um2": 407093.832,
+   "instances": 15651,
+   "placement_density_pct": 62.516,
+   "innovus_verify_drc": 2,
+   "innovus_antenna": 0,
+   "pegasus_drc": "0",
+   "lvs": "MATCH",
+   "power": {
+    "own": {
+     "fdsc_typ_view": {
+      "internal_mW": 51.71334297,
+      "switching_mW": 49.47590558,
+      "leakage_mW": 0.00916524,
+      "total_mW": 101.1984138
+     },
+     "fdsc_slow_view": {
+      "internal_mW": 44.29666868,
+      "switching_mW": 40.94750172,
+      "leakage_mW": 0.09523214,
+      "total_mW": 85.33940254
+     },
+     "fdsc_cold_view": {
+      "internal_mW": 39.54043114,
+      "switching_mW": 38.24256691,
+      "leakage_mW": 9.92e-06,
+      "total_mW": 77.78300798
+     },
+     "fdsc_fast_view": {
+      "internal_mW": 57.75396052,
+      "switching_mW": 56.48691491,
+      "leakage_mW": 0.01052392,
+      "total_mW": 114.25139935
+     }
+    },
+    "physical": {
+     "fdsc_typ_view": {
+      "internal_mW": 51.71334297,
+      "switching_mW": 49.47590558,
+      "leakage_mW": 0.00916524,
+      "total_mW": 101.1984138
+     },
+     "fdsc_slow_view": {
+      "internal_mW": 44.29666868,
+      "switching_mW": 40.94750172,
+      "leakage_mW": 0.09523214,
+      "total_mW": 85.33940254
+     },
+     "fdsc_cold_view": {
+      "internal_mW": 39.54043114,
+      "switching_mW": 38.24256691,
+      "leakage_mW": 9.92e-06,
+      "total_mW": 77.78300798
+     },
+     "fdsc_fast_view": {
+      "internal_mW": 57.75396052,
+      "switching_mW": 56.48691491,
+      "leakage_mW": 0.01052392,
+      "total_mW": 114.25139935
+     }
+    }
+   },
+   "liberty": {
+    "own": "B2.5 (physical power)",
+    "physical": "B2.5 (physical power)"
    }
   }
  ]
