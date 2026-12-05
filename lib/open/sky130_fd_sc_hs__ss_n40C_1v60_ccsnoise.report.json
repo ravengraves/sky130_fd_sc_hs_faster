@@ -4,7 +4,7 @@
   "kept": 0,
   "left_out": 0,
   "problems": 0,
-  "pincap_window": "ramp",
+  "pincap_window": "settle",
   "corner": "ss_n40C_1v60_ccsnoise"
  },
  "cells": {
@@ -18,7 +18,7 @@
    "leakage: state {'A1': 1, 'A2': 1, 'B1': 1, 'C1': 1, 'D1': 1}: gmin 1e-18 gave 1.36e-07 W, gmin 1e-15 value 3.14e-13 W used",
    "leakage: terminal currents balance only to 2.14e-02 (relative)",
    "X max_capacitance 0.08953 -> 0.06371 (x 0.7116)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a2111o_2": [
    "source: B2.4 open build",
@@ -32,7 +32,7 @@
    "leakage: state {'A1': 1, 'A2': 1, 'B1': 1, 'C1': 0, 'D1': 1}: gmin 1e-18 gave -1.06e-07 W, gmin 1e-15 value 2.73e-13 W used",
    "leakage: state {'A1': 1, 'A2': 1, 'B1': 1, 'C1': 1, 'D1': 1}: gmin 1e-18 gave 9.34e-08 W, gmin 1e-15 value 2.73e-13 W used",
    "X max_capacitance 0.15537 -> 0.12526 (x 0.8062)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a2111o_4": [
    "source: B2.4 open build",
@@ -53,7 +53,7 @@
    "leakage: state {'A1': 1, 'A2': 1, 'B1': 1, 'C1': 1, 'D1': 1}: gmin 1e-18 gave -2.37e-07 W, gmin 1e-15 value 7.13e-13 W used",
    "leakage: terminal currents balance only to 1.08e-02 (relative)",
    "X max_capacitance 0.26344 -> 0.23771 (x 0.9023)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a2111oi_1": [
    "source: B2.4 open build",
@@ -64,7 +64,7 @@
    "leakage: state {'A1': 1, 'A2': 1, 'B1': 1, 'C1': 0, 'D1': 1}: gmin 1e-18 gave -4.09e-08 W, gmin 1e-15 value 2.88e-13 W used",
    "leakage: terminal currents balance only to 1.81e-02 (relative)",
    "Y max_capacitance 0.01188 -> 0.00899 (x 0.7563)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a2111oi_2": [
    "source: B2.4 open build",
@@ -87,7 +87,7 @@
    "leakage: state {'A1': 1, 'A2': 1, 'B1': 1, 'C1': 1, 'D1': 0}: gmin 1e-18 gave 1.23e-07 W, gmin 1e-15 value 1.04e-14 W used",
    "leakage: state {'A1': 1, 'A2': 1, 'B1': 1, 'C1': 1, 'D1': 1}: gmin 1e-18 gave -1.09e-07 W, default gmin 1e-12 value 5.65e-12 W used",
    "Y max_capacitance 0.02262 -> 0.01844 (x 0.8154)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a2111oi_4": [
    "source: B2.4 open build",
@@ -109,7 +109,7 @@
    "leakage: state {'A1': 1, 'A2': 1, 'B1': 1, 'C1': 1, 'D1': 1}: gmin 1e-18 gave -2.04e-07 W, gmin 1e-15 value 1.12e-12 W used",
    "leakage: terminal currents balance only to 3.00e-02 (relative)",
    "Y max_capacitance 0.03679 -> 0.03396 (x 0.9232)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a211o_1": [
    "source: B2.4 open build",
@@ -117,7 +117,7 @@
    "leakage: state {'A1': 1, 'A2': 1, 'B1': 1, 'C1': 0}: gmin 1e-18 gave -9.77e-08 W, default gmin 1e-12 value 8.37e-12 W used",
    "leakage: state {'A1': 1, 'A2': 1, 'B1': 1, 'C1': 1}: gmin 1e-18 gave 1.01e-07 W, default gmin 1e-12 value 5.47e-12 W used",
    "X max_capacitance 0.0897 -> 0.06376 (x 0.7108)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a211o_2": [
    "source: B2.4 open build",
@@ -125,7 +125,7 @@
    "leakage: state {'A1': 1, 'A2': 1, 'B1': 1, 'C1': 0}: gmin 1e-18 gave -9.96e-08 W, gmin 1e-15 value 1.49e-14 W used",
    "leakage: state {'A1': 1, 'A2': 1, 'B1': 1, 'C1': 1}: gmin 1e-18 gave 9.2e-08 W, gmin 1e-15 value 3.46e-13 W used",
    "X max_capacitance 0.156 -> 0.12571 (x 0.8059)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a211o_4": [
    "source: B2.4 open build",
@@ -137,13 +137,13 @@
    "leakage: state {'A1': 1, 'A2': 1, 'B1': 1, 'C1': 1}: gmin 1e-18 gave 2.12e-07 W, gmin 1e-15 value 6.63e-13 W used",
    "leakage: terminal currents balance only to 1.91e-02 (relative)",
    "X max_capacitance 0.26055 -> 0.23994 (x 0.9209)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a211oi_1": [
    "source: B2.4 open build",
    "leakage: state {'A1': 1, 'A2': 1, 'B1': 0, 'C1': 1}: gmin 1e-18 gave -5.07e-08 W, gmin 1e-15 value 2.69e-13 W used",
    "Y max_capacitance 0.0189 -> 0.01537 (x 0.8130)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a211oi_2": [
    "source: B2.4 open build",
@@ -151,91 +151,91 @@
    "leakage: state {'A1': 1, 'A2': 1, 'B1': 1, 'C1': 0}: gmin 1e-18 gave -1.22e-07 W, default gmin 1e-12 value 1.15e-11 W used",
    "leakage: state {'A1': 1, 'A2': 1, 'B1': 1, 'C1': 1}: gmin 1e-18 gave -1.18e-07 W, gmin 1e-15 value 5.47e-13 W used",
    "Y max_capacitance 0.03572 -> 0.02953 (x 0.8267)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a211oi_4": [
    "source: B2.4 open build",
    "leakage: state {'A1': 1, 'A2': 1, 'B1': 0, 'C1': 1}: gmin 1e-18 gave 1.91e-07 W, gmin 1e-15 value 1.06e-12 W used",
    "leakage: terminal currents balance only to 1.14e-02 (relative)",
    "Y max_capacitance 0.05955 -> 0.05496 (x 0.9228)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a21bo_1": [
    "source: B2.4 open build",
    "leakage: state {'A1': 1, 'A2': 1, 'B1_N': 0}: gmin 1e-18 gave 8.73e-08 W, gmin 1e-15 value 3.65e-13 W used",
    "leakage: terminal currents balance only to 1.55e-02 (relative)",
    "X max_capacitance 0.07396 -> 0.05904 (x 0.7983)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a21bo_2": [
    "source: B2.4 open build",
    "leakage: state {'A1': 1, 'A2': 1, 'B1_N': 0}: gmin 1e-18 gave 7.25e-08 W, gmin 1e-15 value 3.21e-13 W used",
    "leakage: terminal currents balance only to 1.55e-02 (relative)",
    "X max_capacitance 0.13079 -> 0.11466 (x 0.8767)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a21bo_4": [
    "source: B2.4 open build",
    "leakage: state {'A1': 1, 'A2': 1, 'B1_N': 0}: gmin 1e-18 gave -1.84e-07 W, gmin 1e-15 value 7.08e-13 W used",
    "X max_capacitance 0.22725 -> 0.21698 (x 0.9548)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a21boi_1": [
    "source: B2.4 open build",
    "leakage: state {'A1': 1, 'A2': 1, 'B1_N': 0}: gmin 1e-18 gave -7.46e-08 W, gmin 1e-15 value 2.76e-13 W used",
    "Y max_capacitance 0.03204 -> 0.02665 (x 0.8319)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a21boi_2": [
    "source: B2.4 open build",
    "leakage: state {'A1': 1, 'A2': 1, 'B1_N': 0}: gmin 1e-18 gave 1.44e-07 W, gmin 1e-15 value 5.46e-13 W used",
    "Y max_capacitance 0.05707 -> 0.05212 (x 0.9132)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a21boi_4": [
    "source: B2.4 open build",
    "leakage: state {'A1': 1, 'A2': 1, 'B1_N': 0}: gmin 1e-18 gave 2.08e-07 W, gmin 1e-15 value 1.11e-12 W used",
    "leakage: terminal currents balance only to 2.16e-02 (relative)",
    "Y max_capacitance 0.0982 -> 0.09861 (x 1.0042)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a21o_1": [
    "source: B2.4 open build",
    "leakage: state {'A1': 1, 'A2': 1, 'B1': 1}: gmin 1e-18 gave 9.55e-08 W, gmin 1e-15 value 3.44e-13 W used",
    "X max_capacitance 0.08983 -> 0.064 (x 0.7125)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a21o_2": [
    "source: B2.4 open build",
    "leakage: state {'A1': 1, 'A2': 1, 'B1': 1}: gmin 1e-18 gave 1.18e-07 W, gmin 1e-15 value 3.47e-13 W used",
    "X max_capacitance 0.15596 -> 0.1273 (x 0.8163)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a21o_4": [
    "source: B2.4 open build",
    "leakage: state {'A1': 1, 'A2': 1, 'B1': 1}: gmin 1e-18 gave 1.83e-07 W, gmin 1e-15 value 7.17e-13 W used",
    "leakage: terminal currents balance only to 1.81e-02 (relative)",
    "X max_capacitance 0.26565 -> 0.23918 (x 0.9004)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a21oi_1": [
    "source: B2.4 open build",
    "leakage: state {'A1': 1, 'A2': 1, 'B1': 1}: gmin 1e-18 gave -3.48e-08 W, default gmin 1e-12 value 2.76e-12 W used",
    "Y max_capacitance 0.03514 -> 0.02951 (x 0.8398)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a21oi_2": [
    "source: B2.4 open build",
    "leakage: terminal currents balance only to 1.99e-02 (relative)",
    "Y max_capacitance 0.05691 -> 0.05405 (x 0.9498)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a21oi_4": [
    "source: B2.4 open build",
    "leakage: state {'A1': 1, 'A2': 1, 'B1': 1}: gmin 1e-18 gave 1.39e-07 W, gmin 1e-15 value 1.1e-12 W used",
    "leakage: terminal currents balance only to 2.17e-02 (relative)",
    "Y max_capacitance 0.09584 -> 0.09632 (x 1.0050)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a221o_1": [
    "source: B2.4 open build",
@@ -249,7 +249,7 @@
    "leakage: state {'A1': 1, 'A2': 1, 'B1': 1, 'B2': 1, 'C1': 1}: gmin 1e-18 gave 7.53e-08 W, default gmin 1e-12 value 5.47e-12 W used",
    "leakage: terminal currents balance only to 1.07e-02 (relative)",
    "X max_capacitance 0.07727 -> 0.06369 (x 0.8242)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a221o_2": [
    "source: B2.4 open build",
@@ -263,7 +263,7 @@
    "leakage: state {'A1': 1, 'A2': 1, 'B1': 1, 'B2': 1, 'C1': 0}: gmin 1e-18 gave 8.74e-08 W, gmin 1e-15 value 1.5e-14 W used",
    "leakage: state {'A1': 1, 'A2': 1, 'B1': 1, 'B2': 1, 'C1': 1}: gmin 1e-18 gave 8.61e-08 W, default gmin 1e-12 value 8.03e-12 W used",
    "X max_capacitance 0.14033 -> 0.12548 (x 0.8942)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a221o_4": [
    "source: B2.4 open build",
@@ -278,7 +278,7 @@
    "leakage: state {'A1': 1, 'A2': 1, 'B1': 1, 'B2': 1, 'C1': 1}: gmin 1e-18 gave -1.93e-07 W, gmin 1e-15 value 6.65e-13 W used",
    "leakage: terminal currents balance only to 1.95e-02 (relative)",
    "X max_capacitance 0.21032 -> 0.20774 (x 0.9877)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a221oi_1": [
    "source: B2.4 open build",
@@ -291,7 +291,7 @@
    "leakage: state {'A1': 1, 'A2': 1, 'B1': 1, 'B2': 1, 'C1': 0}: gmin 1e-18 gave 6.64e-08 W, default gmin 1e-12 value 7.29e-12 W used",
    "leakage: state {'A1': 1, 'A2': 1, 'B1': 1, 'B2': 1, 'C1': 1}: gmin 1e-18 gave -5.04e-08 W, default gmin 1e-12 value 2.83e-12 W used",
    "Y max_capacitance 0.0194 -> 0.01353 (x 0.6976)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a221oi_2": [
    "source: B2.4 open build",
@@ -305,7 +305,7 @@
    "leakage: state {'A1': 1, 'A2': 1, 'B1': 1, 'B2': 1, 'C1': 0}: gmin 1e-18 gave -1.17e-07 W, default gmin 1e-12 value 1.46e-11 W used",
    "leakage: state {'A1': 1, 'A2': 1, 'B1': 1, 'B2': 1, 'C1': 1}: gmin 1e-18 gave -1.07e-07 W, gmin 1e-15 value 5.44e-13 W used",
    "Y max_capacitance 0.02693 -> 0.02211 (x 0.8212)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a221oi_4": [
    "source: B2.4 open build",
@@ -319,7 +319,7 @@
    "leakage: state {'A1': 1, 'A2': 1, 'B1': 1, 'B2': 1, 'C1': 1}: gmin 1e-18 gave 2.13e-07 W, gmin 1e-15 value 1.04e-12 W used",
    "leakage: terminal currents balance only to 3.32e-02 (relative)",
    "Y max_capacitance 0.04593 -> 0.03986 (x 0.8677)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a222o_1": [
    "source: B2.4 open build",
@@ -335,7 +335,7 @@
    "leakage: state {'A1': 1, 'A2': 1, 'B1': 1, 'B2': 1, 'C1': 1, 'C2': 1}: gmin 1e-18 gave 9.61e-08 W, default gmin 1e-12 value 8.33e-12 W used",
    "leakage: terminal currents balance only to 1.65e-02 (relative)",
    "X max_capacitance 0.07559 -> 0.06385 (x 0.8447)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a222o_2": [
    "source: B2.4 open build",
@@ -350,7 +350,7 @@
    "leakage: state {'A1': 1, 'A2': 1, 'B1': 1, 'B2': 1, 'C1': 1, 'C2': 0}: gmin 1e-18 gave 7.95e-08 W, gmin 1e-15 value 3.69e-13 W used",
    "leakage: state {'A1': 1, 'A2': 1, 'B1': 1, 'B2': 1, 'C1': 1, 'C2': 1}: gmin 1e-18 gave 7.17e-08 W, default gmin 1e-12 value 1.09e-11 W used",
    "X max_capacitance 0.12243 -> 0.11441 (x 0.9345)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a222oi_1": [
    "source: B2.4 open build",
@@ -362,7 +362,7 @@
    "leakage: state {'A1': 1, 'A2': 1, 'B1': 1, 'B2': 0, 'C1': 1, 'C2': 1}: gmin 1e-18 gave -6.35e-08 W, gmin 1e-15 value 5.11e-13 W used",
    "leakage: terminal currents balance only to 1.34e-02 (relative)",
    "Y max_capacitance 0.01688 -> 0.01186 (x 0.7025)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a222oi_2": [
    "source: B2.4 open build",
@@ -386,20 +386,20 @@
    "leakage: state {'A1': 1, 'A2': 1, 'B1': 1, 'B2': 1, 'C1': 1, 'C2': 1}: gmin 1e-18 gave -1.48e-07 W, gmin 1e-15 value 1.02e-12 W used",
    "leakage: terminal currents balance only to 2.36e-02 (relative)",
    "Y max_capacitance 0.02561 -> 0.0206 (x 0.8042)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a22o_1": [
    "source: B2.4 open build",
    "leakage: state {'A1': 1, 'A2': 1, 'B1': 1, 'B2': 1}: gmin 1e-18 gave 6.65e-08 W, gmin 1e-15 value 6.87e-13 W used",
    "X max_capacitance 0.07351 -> 0.06265 (x 0.8522)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a22o_2": [
    "source: B2.4 open build",
    "leakage: state {'A1': 1, 'A2': 1, 'B1': 1, 'B2': 1}: gmin 1e-18 gave -9.45e-08 W, gmin 1e-15 value 6.97e-13 W used",
    "leakage: terminal currents balance only to 1.07e-02 (relative)",
    "X max_capacitance 0.13061 -> 0.12289 (x 0.9409)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a22o_4": [
    "source: B2.4 open build",
@@ -407,60 +407,60 @@
    "leakage: state {'A1': 1, 'A2': 1, 'B1': 1, 'B2': 1}: gmin 1e-18 gave -2.24e-07 W, gmin 1e-15 value 1.35e-12 W used",
    "leakage: terminal currents balance only to 1.11e-02 (relative)",
    "X max_capacitance 0.27279 -> 0.2461 (x 0.9022)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a22oi_1": [
    "source: B2.4 open build",
    "leakage: state {'A1': 1, 'A2': 1, 'B1': 1, 'B2': 1}: gmin 1e-18 gave 2.93e-08 W, gmin 1e-15 value 3.78e-13 W used",
    "leakage: terminal currents balance only to 1.08e-02 (relative)",
    "Y max_capacitance 0.03245 -> 0.02717 (x 0.8372)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a22oi_2": [
    "source: B2.4 open build",
    "leakage: state {'A1': 1, 'A2': 1, 'B1': 1, 'B2': 1}: gmin 1e-18 gave 9.3e-08 W, default gmin 1e-12 value 1.1e-11 W used",
    "leakage: terminal currents balance only to 1.75e-02 (relative)",
    "Y max_capacitance 0.04849 -> 0.04709 (x 0.9710)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a22oi_4": [
    "source: B2.4 open build",
    "leakage: state {'A1': 1, 'A2': 1, 'B1': 1, 'B2': 1}: gmin 1e-18 gave 1.81e-07 W, default gmin 1e-12 value 2.26e-11 W used",
    "leakage: terminal currents balance only to 3.48e-02 (relative)",
    "Y max_capacitance 0.08853 -> 0.08372 (x 0.9456)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a2bb2o_1": [
    "source: B2.4 open build",
    "leakage: state {'A1_N': 0, 'A2_N': 0, 'B1': 1, 'B2': 1}: gmin 1e-18 gave 1.11e-07 W, gmin 1e-15 value 3.56e-13 W used",
    "X max_capacitance 0.07586 -> 0.06262 (x 0.8255)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a2bb2o_2": [
    "source: B2.4 open build",
    "leakage: state {'A1_N': 0, 'A2_N': 0, 'B1': 1, 'B2': 1}: gmin 1e-18 gave -9.53e-08 W, gmin 1e-15 value 3.39e-13 W used",
    "X max_capacitance 0.12722 -> 0.11465 (x 0.9012)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a2bb2o_4": [
    "source: B2.4 open build",
    "leakage: state {'A1_N': 0, 'A2_N': 0, 'B1': 1, 'B2': 1}: gmin 1e-18 gave -2.02e-07 W, gmin 1e-15 value 6.75e-13 W used",
    "leakage: terminal currents balance only to 2.75e-02 (relative)",
    "X max_capacitance 0.24614 -> 0.2384 (x 0.9686)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a2bb2oi_1": [
    "source: B2.4 open build",
    "leakage: state {'A1_N': 0, 'A2_N': 0, 'B1': 1, 'B2': 1}: gmin 1e-18 gave 9.44e-08 W, gmin 1e-15 value 2.78e-13 W used",
    "Y max_capacitance 0.03128 -> 0.02513 (x 0.8033)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a2bb2oi_2": [
    "source: B2.4 open build",
    "leakage: state {'A1_N': 0, 'A2_N': 0, 'B1': 1, 'B2': 1}: gmin 1e-18 gave -1.46e-07 W, gmin 1e-15 value 5.35e-13 W used",
    "leakage: terminal currents balance only to 1.59e-02 (relative)",
    "Y max_capacitance 0.05715 -> 0.05098 (x 0.8920)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a2bb2oi_4": [
    "source: B2.4 open build",
@@ -471,7 +471,7 @@
    "leakage: state {'A1_N': 1, 'A2_N': 1, 'B1': 1, 'B2': 1}: gmin 1e-18 gave -2.03e-07 W, gmin 1e-15 value 7.16e-13 W used",
    "leakage: terminal currents balance only to 1.71e-02 (relative)",
    "Y max_capacitance 0.09804 -> 0.09493 (x 0.9683)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a311o_1": [
    "source: B2.4 open build",
@@ -480,14 +480,14 @@
    "leakage: state {'A1': 1, 'A2': 1, 'A3': 1, 'B1': 1, 'C1': 1}: gmin 1e-18 gave 9.66e-08 W, gmin 1e-15 value 3.26e-13 W used",
    "leakage: terminal currents balance only to 1.38e-02 (relative)",
    "X max_capacitance 0.07484 -> 0.06375 (x 0.8518)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a311o_2": [
    "source: B2.4 open build",
    "leakage: state {'A1': 1, 'A2': 1, 'A3': 1, 'B1': 0, 'C1': 1}: gmin 1e-18 gave -4.71e-08 W, default gmin 1e-12 value 8.02e-12 W used",
    "leakage: state {'A1': 1, 'A2': 1, 'A3': 1, 'B1': 1, 'C1': 1}: gmin 1e-18 gave 4.29e-08 W, default gmin 1e-12 value 8.02e-12 W used",
    "X max_capacitance 0.12362 -> 0.11416 (x 0.9235)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a311o_4": [
    "source: B2.4 open build",
@@ -503,7 +503,7 @@
    "leakage: state {'A1': 1, 'A2': 1, 'A3': 1, 'B1': 1, 'C1': 0}: gmin 1e-18 gave 1.89e-07 W, default gmin 1e-12 value 2.19e-11 W used",
    "leakage: state {'A1': 1, 'A2': 1, 'A3': 1, 'B1': 1, 'C1': 1}: gmin 1e-18 gave -1.94e-07 W, gmin 1e-15 value 6.96e-13 W used",
    "X max_capacitance 0.21741 -> 0.20492 (x 0.9425)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a311oi_1": [
    "source: B2.4 open build",
@@ -512,7 +512,7 @@
    "leakage: state {'A1': 1, 'A2': 1, 'A3': 1, 'B1': 1, 'C1': 1}: gmin 1e-18 gave -2.83e-08 W, gmin 1e-15 value 2.59e-13 W used",
    "leakage: terminal currents balance only to 1.28e-02 (relative)",
    "Y max_capacitance 0.0165 -> 0.01374 (x 0.8324)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a311oi_2": [
    "source: B2.4 open build",
@@ -523,7 +523,7 @@
    "leakage: state {'A1': 1, 'A2': 1, 'A3': 1, 'B1': 1, 'C1': 1}: gmin 1e-18 gave 1.41e-07 W, gmin 1e-15 value 5.19e-13 W used",
    "leakage: terminal currents balance only to 2.05e-02 (relative)",
    "Y max_capacitance 0.03227 -> 0.02779 (x 0.8613)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a311oi_4": [
    "source: B2.4 open build",
@@ -538,38 +538,38 @@
    "leakage: state {'A1': 1, 'A2': 1, 'A3': 1, 'B1': 1, 'C1': 1}: gmin 1e-18 gave 2.44e-07 W, gmin 1e-15 value 1.08e-12 W used",
    "leakage: terminal currents balance only to 1.08e-02 (relative)",
    "Y max_capacitance 0.05269 -> 0.05019 (x 0.9525)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a31o_1": [
    "source: B2.4 open build",
    "leakage: state {'A1': 1, 'A2': 1, 'A3': 1, 'B1': 1}: gmin 1e-18 gave 5.95e-08 W, default gmin 1e-12 value 5.47e-12 W used",
    "X max_capacitance 0.07513 -> 0.06387 (x 0.8501)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a31o_2": [
    "source: B2.4 open build",
    "leakage: state {'A1': 1, 'A2': 1, 'A3': 1, 'B1': 1}: gmin 1e-18 gave 8.68e-08 W, default gmin 1e-12 value 8.04e-12 W used",
    "X max_capacitance 0.13541 -> 0.12666 (x 0.9354)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a31o_4": [
    "source: B2.4 open build",
    "leakage: state {'A1': 1, 'A2': 1, 'A3': 1, 'B1': 1}: gmin 1e-18 gave 2.06e-07 W, gmin 1e-15 value 6.76e-13 W used",
    "leakage: terminal currents balance only to 1.18e-02 (relative)",
    "X max_capacitance 0.26222 -> 0.2453 (x 0.9355)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a31oi_1": [
    "source: B2.4 open build",
    "leakage: state {'A1': 1, 'A2': 1, 'A3': 1, 'B1': 1}: gmin 1e-18 gave -4.67e-08 W, gmin 1e-15 value 2.77e-13 W used",
    "Y max_capacitance 0.02962 -> 0.02598 (x 0.8771)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a31oi_2": [
    "source: B2.4 open build",
    "leakage: terminal currents balance only to 1.24e-02 (relative)",
    "Y max_capacitance 0.04985 -> 0.05187 (x 1.0406)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a31oi_4": [
    "source: B2.4 open build",
@@ -578,21 +578,21 @@
    "leakage: state {'A1': 1, 'A2': 1, 'A3': 1, 'B1': 1}: gmin 1e-18 gave 1.82e-07 W, gmin 1e-15 value 1.06e-12 W used",
    "leakage: terminal currents balance only to 2.31e-02 (relative)",
    "Y max_capacitance 0.0901 -> 0.08799 (x 0.9766)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a32o_1": [
    "source: B2.4 open build",
    "leakage: state {'A1': 1, 'A2': 1, 'A3': 1, 'B1': 1, 'B2': 1}: gmin 1e-18 gave 6.61e-08 W, gmin 1e-15 value 6.55e-13 W used",
    "leakage: terminal currents balance only to 2.20e-02 (relative)",
    "X max_capacitance 0.07151 -> 0.06228 (x 0.8710)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a32o_2": [
    "source: B2.4 open build",
    "leakage: state {'A1': 1, 'A2': 1, 'A3': 1, 'B1': 1, 'B2': 1}: gmin 1e-18 gave -3.15e-08 W, gmin 1e-15 value 6.95e-13 W used",
    "leakage: terminal currents balance only to 1.47e-02 (relative)",
    "X max_capacitance 0.12162 -> 0.11438 (x 0.9405)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a32o_4": [
    "source: B2.4 open build",
@@ -603,13 +603,13 @@
    "leakage: state {'A1': 1, 'A2': 1, 'A3': 1, 'B1': 1, 'B2': 1}: gmin 1e-18 gave -1.83e-07 W, gmin 1e-15 value 1.34e-12 W used",
    "leakage: terminal currents balance only to 2.06e-02 (relative)",
    "X max_capacitance 0.25412 -> 0.23765 (x 0.9352)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a32oi_1": [
    "source: B2.4 open build",
    "leakage: state {'A1': 1, 'A2': 1, 'A3': 1, 'B1': 1, 'B2': 1}: gmin 1e-18 gave -7.33e-08 W, gmin 1e-15 value 5.35e-13 W used",
    "Y max_capacitance 0.02624 -> 0.02313 (x 0.8815)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a32oi_2": [
    "source: B2.4 open build",
@@ -623,7 +623,7 @@
    "leakage: state {'A1': 1, 'A2': 1, 'A3': 1, 'B1': 1, 'B2': 1}: gmin 1e-18 gave -1.32e-07 W, gmin 1e-15 value 1.09e-12 W used",
    "leakage: terminal currents balance only to 2.41e-02 (relative)",
    "Y max_capacitance 0.04685 -> 0.04442 (x 0.9481)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a32oi_4": [
    "source: B2.4 open build",
@@ -633,19 +633,19 @@
    "leakage: state {'A1': 1, 'A2': 1, 'A3': 1, 'B1': 1, 'B2': 1}: gmin 1e-18 gave -2.04e-07 W, gmin 1e-15 value 2.17e-12 W used",
    "leakage: terminal currents balance only to 2.24e-02 (relative)",
    "Y max_capacitance 0.07984 -> 0.07538 (x 0.9441)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a41o_1": [
    "source: B2.4 open build",
    "leakage: state {'A1': 1, 'A2': 1, 'A3': 1, 'A4': 1, 'B1': 1}: gmin 1e-18 gave 8.95e-08 W, gmin 1e-15 value 3.47e-13 W used",
    "X max_capacitance 0.08666 -> 0.06259 (x 0.7223)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a41o_2": [
    "source: B2.4 open build",
    "leakage: terminal currents balance only to 1.33e-02 (relative)",
    "X max_capacitance 0.14627 -> 0.12384 (x 0.8467)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a41o_4": [
    "source: B2.4 open build",
@@ -655,14 +655,14 @@
    "leakage: state {'A1': 1, 'A2': 1, 'A3': 1, 'A4': 1, 'B1': 1}: gmin 1e-18 gave -1.96e-07 W, gmin 1e-15 value 6.79e-13 W used",
    "leakage: terminal currents balance only to 1.56e-02 (relative)",
    "X max_capacitance 0.21655 -> 0.21497 (x 0.9927)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a41oi_1": [
    "source: B2.4 open build",
    "leakage: state {'A1': 1, 'A2': 1, 'A3': 1, 'A4': 1, 'B1': 1}: gmin 1e-18 gave 3.51e-08 W, gmin 1e-15 value 2.55e-13 W used",
    "leakage: terminal currents balance only to 1.60e-02 (relative)",
    "Y max_capacitance 0.02676 -> 0.02434 (x 0.9094)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a41oi_2": [
    "source: B2.4 open build",
@@ -672,7 +672,7 @@
    "leakage: state {'A1': 1, 'A2': 1, 'A3': 1, 'A4': 1, 'B1': 1}: gmin 1e-18 gave 1.2e-07 W, default gmin 1e-12 value 5.63e-12 W used",
    "leakage: terminal currents balance only to 1.76e-02 (relative)",
    "Y max_capacitance 0.04646 -> 0.04651 (x 1.0012)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a41oi_4": [
    "source: B2.4 open build",
@@ -684,85 +684,85 @@
    "leakage: state {'A1': 1, 'A2': 1, 'A3': 1, 'A4': 1, 'B1': 1}: gmin 1e-18 gave -2.58e-07 W, gmin 1e-15 value 1.05e-12 W used",
    "leakage: terminal currents balance only to 3.23e-02 (relative)",
    "Y max_capacitance 0.08479 -> 0.08232 (x 0.9709)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__and2_1": [
    "source: B2.4 open build",
    "X max_capacitance 0.0757 -> 0.06275 (x 0.8290)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__and2_2": [
    "source: B2.5 open build",
    "X max_capacitance 0.14962 -> 0.13523 (x 0.9038)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__and2_4": [
    "source: B2.5 open build",
    "X max_capacitance 0.27137 -> 0.26269 (x 0.9680)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__and2b_1": [
    "source: B2.4 open build",
    "X max_capacitance 0.07386 -> 0.0641 (x 0.8678)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__and2b_2": [
    "source: B2.4 open build",
    "X max_capacitance 0.11516 -> 0.11518 (x 1.0002)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__and2b_4": [
    "source: B2.4 open build",
    "leakage: terminal currents balance only to 1.08e-02 (relative)",
    "X max_capacitance 0.24735 -> 0.24008 (x 0.9706)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__and3_1": [
    "source: B2.4 open build",
    "X max_capacitance 0.06901 -> 0.06476 (x 0.9385)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__and3_2": [
    "source: B2.4 open build",
    "leakage: terminal currents balance only to 1.60e-02 (relative)",
    "X max_capacitance 0.13504 -> 0.12474 (x 0.9237)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__and3_4": [
    "source: B2.4 open build",
    "leakage: state {'A': 1, 'B': 0, 'C': 0}: gmin 1e-18 gave 1.87e-07 W, gmin 1e-15 value 1.1e-12 W used",
    "leakage: terminal currents balance only to 1.31e-02 (relative)",
    "X max_capacitance 0.2461 -> 0.23901 (x 0.9712)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__and3b_1": [
    "source: B2.4 open build",
    "X max_capacitance 0.07443 -> 0.06253 (x 0.8401)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__and3b_2": [
    "source: B2.4 open build",
    "X max_capacitance 0.12406 -> 0.11466 (x 0.9242)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__and3b_4": [
    "source: B2.4 open build",
    "leakage: state {'A_N': 0, 'B': 0, 'C': 0}: gmin 1e-18 gave -2.11e-07 W, gmin 1e-15 value 1.11e-12 W used",
    "leakage: terminal currents balance only to 1.28e-02 (relative)",
    "X max_capacitance 0.23715 -> 0.23801 (x 1.0036)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__and4_1": [
    "source: B2.4 open build",
    "leakage: terminal currents balance only to 1.60e-02 (relative)",
    "X max_capacitance 0.07401 -> 0.06226 (x 0.8412)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__and4_2": [
    "source: B2.4 open build",
    "leakage: terminal currents balance only to 1.43e-02 (relative)",
    "X max_capacitance 0.11891 -> 0.11455 (x 0.9633)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__and4_4": [
    "source: B2.4 open build",
@@ -773,18 +773,18 @@
    "leakage: state {'A': 1, 'B': 1, 'C': 0, 'D': 1}: gmin 1e-18 gave -2.11e-07 W, gmin 1e-15 value 1.11e-12 W used",
    "leakage: terminal currents balance only to 1.07e-02 (relative)",
    "X max_capacitance 0.23761 -> 0.23783 (x 1.0009)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__and4b_1": [
    "source: B2.4 open build",
    "X max_capacitance 0.07396 -> 0.06258 (x 0.8462)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__and4b_2": [
    "source: B2.4 open build",
    "leakage: terminal currents balance only to 1.64e-02 (relative)",
    "X max_capacitance 0.11461 -> 0.11462 (x 1.0001)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__and4b_4": [
    "source: B2.4 open build",
@@ -796,19 +796,19 @@
    "leakage: state {'A_N': 0, 'B': 1, 'C': 1, 'D': 0}: gmin 1e-18 gave 1.65e-07 W, gmin 1e-15 value 1.09e-12 W used",
    "leakage: terminal currents balance only to 1.76e-02 (relative)",
    "X max_capacitance 0.20523 -> 0.21459 (x 1.0456)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__and4bb_1": [
    "source: B2.4 open build",
    "leakage: terminal currents balance only to 1.40e-02 (relative)",
    "X max_capacitance 0.06755 -> 0.05813 (x 0.8605)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__and4bb_2": [
    "source: B2.4 open build",
    "leakage: terminal currents balance only to 1.18e-02 (relative)",
    "X max_capacitance 0.12011 -> 0.12426 (x 1.0346)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__and4bb_4": [
    "source: B2.4 open build",
@@ -818,113 +818,113 @@
    "leakage: state {'A_N': 0, 'B_N': 1, 'C': 1, 'D': 0}: gmin 1e-18 gave -2.79e-07 W, gmin 1e-15 value 1.45e-12 W used",
    "leakage: terminal currents balance only to 2.20e-02 (relative)",
    "X max_capacitance 0.22203 -> 0.2337 (x 1.0525)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__buf_16": [
    "source: B2.4 open build",
    "leakage: terminal currents balance only to 3.36e-02 (relative)",
    "X max_capacitance 0.88728 -> 0.96702 (x 1.0899)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__buf_1": [
    "source: B2.4 open build",
    "X max_capacitance 0.07831 -> 0.06287 (x 0.8028)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__buf_2": [
    "source: B2.4 open build",
    "X max_capacitance 0.12325 -> 0.12073 (x 0.9795)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__buf_4": [
    "source: B2.4 open build",
    "leakage: terminal currents balance only to 1.36e-02 (relative)",
    "X max_capacitance 0.25227 -> 0.24239 (x 0.9608)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__buf_8": [
    "source: B2.4 open build",
    "X max_capacitance 0.45217 -> 0.46866 (x 1.0365)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__bufbuf_16": [
    "source: B2.4 open build",
    "leakage: terminal currents balance only to 1.17e-02 (relative)",
    "X max_capacitance 0.88174 -> 0.96384 (x 1.0931)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__bufbuf_8": [
    "source: B2.4 open build",
    "X max_capacitance 0.41827 -> 0.47085 (x 1.1257)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__bufinv_16": [
    "source: B2.4 open build",
    "leakage: terminal currents balance only to 2.85e-02 (relative)",
    "Y max_capacitance 0.88527 -> 0.97145 (x 1.0974)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__bufinv_8": [
    "source: B2.4 open build",
    "leakage: terminal currents balance only to 1.40e-02 (relative)",
    "Y max_capacitance 0.39389 -> 0.42 (x 1.0663)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__clkbuf_16": [
    "source: B2.4 open build",
    "leakage: terminal currents balance only to 1.79e-02 (relative)",
    "X max_capacitance 0.89779 -> 0.97577 (x 1.0869)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__clkbuf_1": [
    "source: B2.4 open build",
    "X max_capacitance 0.07557 -> 0.06314 (x 0.8355)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__clkbuf_2": [
    "source: B2.4 open build",
    "X max_capacitance 0.12808 -> 0.1153 (x 0.9002)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__clkbuf_4": [
    "source: B2.4 open build",
    "X max_capacitance 0.25212 -> 0.24218 (x 0.9606)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__clkbuf_8": [
    "source: B2.4 open build",
    "leakage: terminal currents balance only to 1.01e-02 (relative)",
    "X max_capacitance 0.44659 -> 0.47528 (x 1.0643)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__clkinv_16": [
    "source: B2.4 open build",
    "leakage: terminal currents balance only to 2.13e-02 (relative)",
    "Y max_capacitance 1.35461 -> 1.46274 (x 1.0798)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__clkinv_1": [
    "source: B2.4 open build",
    "Y max_capacitance 0.11237 -> 0.09764 (x 0.8689)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__clkinv_2": [
    "source: B2.4 open build",
    "leakage: terminal currents balance only to 1.23e-02 (relative)",
    "Y max_capacitance 0.20365 -> 0.18174 (x 0.8924)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__clkinv_4": [
    "source: B2.4 open build",
    "leakage: terminal currents balance only to 1.01e-02 (relative)",
    "Y max_capacitance 0.3665 -> 0.35964 (x 0.9813)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__clkinv_8": [
    "source: B2.4 open build",
    "leakage: terminal currents balance only to 2.22e-02 (relative)",
    "Y max_capacitance 0.66117 -> 0.69205 (x 1.0467)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__conb_1": [
    "source: B2.4 open build"
@@ -935,7 +935,7 @@
    "CLK min_pulse_width_low: not measured, shipped 0.33307 kept",
    "Q max_capacitance 0.12717 -> 0.11548 (x 0.9080)",
    "Q_N max_capacitance 0.14389 -> 0.12782 (x 0.8883)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__dfxtp_1": [
    "source: B2.4 open build",
@@ -943,7 +943,7 @@
    "CLK min_pulse_width_high: not measured, shipped 0.34479 kept",
    "CLK min_pulse_width_low: not measured, shipped 0.34479 kept",
    "Q max_capacitance 0.07787 -> 0.06282 (x 0.8068)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__dfxtp_2": [
    "source: B2.5 open build",
@@ -951,7 +951,7 @@
    "CLK min_pulse_width_high: not measured, shipped 0.25752 kept",
    "CLK min_pulse_width_low: not measured, shipped 0.31476 kept",
    "Q max_capacitance 0.15281 -> 0.13719 (x 0.8978)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__dfxtp_4": [
    "source: B2.5 open build",
@@ -959,22 +959,22 @@
    "CLK min_pulse_width_high: not measured, shipped 0.30723 kept",
    "CLK min_pulse_width_low: not measured, shipped 0.36506 kept",
    "Q max_capacitance 0.27244 -> 0.26637 (x 0.9777)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__dlygate4sd1_1": [
    "source: B2.4 open build",
    "X max_capacitance 0.07602 -> 0.06294 (x 0.8279)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__dlygate4sd2_1": [
    "source: B2.4 open build",
    "X max_capacitance 0.07601 -> 0.0629 (x 0.8275)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__dlygate4sd3_1": [
    "source: B2.4 open build",
    "X max_capacitance 0.07617 -> 0.06305 (x 0.8277)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__fa_1": [
    "source: B2.4 open build",
@@ -983,7 +983,7 @@
    "leakage: terminal currents balance only to 1.57e-02 (relative)",
    "COUT max_capacitance 0.08844 -> 0.06369 (x 0.7201)",
    "SUM max_capacitance 0.0725 -> 0.06356 (x 0.8767)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__fa_2": [
    "source: B2.4 open build",
@@ -991,26 +991,26 @@
    "leakage: state {'A': 1, 'B': 1, 'CIN': 1}: gmin 1e-18 gave 1.42e-07 W, gmin 1e-15 value 1.06e-12 W used",
    "COUT max_capacitance 0.10777 -> 0.1148 (x 1.0652)",
    "SUM max_capacitance 0.12832 -> 0.12172 (x 0.9486)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__fa_4": [
    "source: B2.4 open build",
    "leakage: state {'A': 1, 'B': 1, 'CIN': 1}: gmin 1e-18 gave -2.09e-07 W, gmin 1e-15 value 1.07e-12 W used",
    "COUT max_capacitance 0.23876 -> 0.23923 (x 1.0020)",
    "SUM max_capacitance 0.21633 -> 0.23918 (x 1.1056)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__ha_1": [
    "source: B2.4 open build",
    "COUT max_capacitance 0.07457 -> 0.0628 (x 0.8421)",
    "SUM max_capacitance 0.06831 -> 0.05914 (x 0.8657)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__ha_2": [
    "source: B2.4 open build",
    "COUT max_capacitance 0.12048 -> 0.1144 (x 0.9495)",
    "SUM max_capacitance 0.10928 -> 0.11883 (x 1.0873)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__ha_4": [
    "source: B2.4 open build",
@@ -1018,44 +1018,44 @@
    "leakage: terminal currents balance only to 1.61e-02 (relative)",
    "COUT max_capacitance 0.20292 -> 0.21705 (x 1.0696)",
    "SUM max_capacitance 0.21064 -> 0.23572 (x 1.1191)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__inv_16": [
    "source: B2.4 open build",
    "leakage: terminal currents balance only to 2.31e-02 (relative)",
    "Y max_capacitance 0.92472 -> 0.98245 (x 1.0624)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__inv_1": [
    "source: B2.4 open build",
    "Y max_capacitance 0.0857 -> 0.06575 (x 0.7673)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__inv_2": [
    "source: B2.5 open build",
    "Y max_capacitance 0.16876 -> 0.13933 (x 0.8256)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__inv_4": [
    "source: B2.4 open build",
    "Y max_capacitance 0.29386 -> 0.26929 (x 0.9164)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__inv_8": [
    "source: B2.4 open build",
    "leakage: terminal currents balance only to 1.49e-02 (relative)",
    "Y max_capacitance 0.47177 -> 0.48002 (x 1.0175)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__maj3_1": [
    "source: B2.4 open build",
    "X max_capacitance 0.07223 -> 0.06393 (x 0.8851)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__maj3_2": [
    "source: B2.4 open build",
    "X max_capacitance 0.13523 -> 0.12787 (x 0.9456)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__maj3_4": [
    "source: B2.4 open build",
@@ -1066,12 +1066,12 @@
    "leakage: state {'A': 1, 'B': 1, 'C': 1}: gmin 1e-18 gave -2.3e-07 W, default gmin 1e-12 value 2.76e-11 W used",
    "leakage: terminal currents balance only to 1.45e-02 (relative)",
    "X max_capacitance 0.2411 -> 0.24057 (x 0.9978)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__mux2_1": [
    "source: B2.4 open build",
    "X max_capacitance 0.07258 -> 0.06397 (x 0.8813)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__mux2_2": [
    "source: B2.4 open build",
@@ -1080,7 +1080,7 @@
    "leakage: state {'A0': 1, 'A1': 1, 'S': 0}: gmin 1e-18 gave -8.73e-08 W, gmin 1e-15 value 5.54e-13 W used",
    "leakage: state {'A0': 1, 'A1': 1, 'S': 1}: gmin 1e-18 gave -6.94e-08 W, gmin 1e-15 value 7.37e-13 W used",
    "X max_capacitance 0.12713 -> 0.11479 (x 0.9030)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__mux2_4": [
    "source: B2.4 open build",
@@ -1088,7 +1088,7 @@
    "leakage: state {'A0': 1, 'A1': 0, 'S': 1}: gmin 1e-18 gave 1.48e-07 W, gmin 1e-15 value 1.44e-12 W used",
    "leakage: state {'A0': 1, 'A1': 1, 'S': 1}: gmin 1e-18 gave 1.3e-07 W, gmin 1e-15 value 1.71e-12 W used",
    "X max_capacitance 0.2055 -> 0.21563 (x 1.0493)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__mux2i_1": [
    "source: B2.4 open build",
@@ -1097,18 +1097,18 @@
    "leakage: state {'A0': 1, 'A1': 1, 'S': 0}: gmin 1e-18 gave 9.32e-08 W, gmin 1e-15 value 3.83e-13 W used",
    "leakage: state {'A0': 1, 'A1': 1, 'S': 1}: gmin 1e-18 gave -8.41e-08 W, default gmin 1e-12 value 8.35e-12 W used",
    "Y max_capacitance 0.03633 -> 0.02712 (x 0.7464)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__mux2i_2": [
    "source: B2.5 open build",
    "Y max_capacitance 0.06238 -> 0.05932 (x 0.9510)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__mux2i_4": [
    "source: B2.5 open build",
    "leakage: terminal currents balance only to 2.44e-02 (relative)",
    "Y max_capacitance 0.11334 -> 0.11181 (x 0.9865)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__mux4_2": [
    "source: B2.5 open build",
@@ -1176,101 +1176,101 @@
    "leakage: state {'A0': 1, 'A1': 1, 'A2': 1, 'A3': 1, 'S0': 1, 'S1': 1}: gmin 1e-18 gave 3.06e-07 W, default gmin 1e-12 value 5.38e-11 W used",
    "leakage: terminal currents balance only to 1.21e-02 (relative)",
    "X max_capacitance 0.1517 -> 0.13716 (x 0.9041)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__nand2_1": [
    "source: B2.5 open build",
    "Y max_capacitance 0.083 -> 0.06775 (x 0.8163)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__nand2_2": [
    "source: B2.5 open build",
    "Y max_capacitance 0.14857 -> 0.13599 (x 0.9154)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__nand2_4": [
    "source: B2.4 open build",
    "leakage: terminal currents balance only to 1.09e-02 (relative)",
    "Y max_capacitance 0.12387 -> 0.11633 (x 0.9391)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__nand2_8": [
    "source: B2.5 open build",
    "Y max_capacitance 0.2441 kept (1 ns not reached on the grid)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__nand2_12": [
    "source: B2.5 open build",
    "leakage: terminal currents balance only to 3.02e-02 (relative)",
    "Y max_capacitance 0.34871 kept (1 ns not reached on the grid)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__nand2_16": [
    "source: B2.5 open build",
    "leakage: terminal currents balance only to 2.58e-02 (relative)",
    "Y max_capacitance 0.4882 kept (1 ns not reached on the grid)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__nand2b_1": [
    "source: B2.4 open build",
    "Y max_capacitance 0.06008 -> 0.05986 (x 0.9964)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__nand2b_2": [
    "source: B2.4 open build",
    "Y max_capacitance 0.11391 -> 0.10919 (x 0.9586)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__nand2b_4": [
    "source: B2.4 open build",
    "Y max_capacitance 0.11909 -> 0.11865 (x 0.9963)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__nand3_1": [
    "source: B2.4 open build",
    "Y max_capacitance 0.06364 -> 0.06075 (x 0.9546)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__nand3_2": [
    "source: B2.5 open build",
    "leakage: terminal currents balance only to 1.09e-02 (relative)",
    "Y max_capacitance 0.13063 -> 0.13238 (x 1.0134)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__nand3_4": [
    "source: B2.4 open build",
    "Y max_capacitance 0.10715 -> 0.11549 (x 1.0778)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__nand3b_1": [
    "source: B2.4 open build",
    "Y max_capacitance 0.06198 -> 0.06005 (x 0.9689)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__nand3b_2": [
    "source: B2.4 open build",
    "leakage: state {'A_N': 0, 'B': 0, 'C': 0}: gmin 1e-18 gave -1.3e-07 W, gmin 1e-15 value 3.27e-14 W used",
    "leakage: terminal currents balance only to 1.31e-02 (relative)",
    "Y max_capacitance 0.11356 -> 0.11753 (x 1.0349)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__nand3b_4": [
    "source: B2.4 open build",
    "leakage: state {'A_N': 0, 'B': 0, 'C': 0}: gmin 1e-18 gave 1.24e-07 W, gmin 1e-15 value 3.71e-14 W used",
    "Y max_capacitance 0.09991 -> 0.10631 (x 1.0641)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__nand4_1": [
    "source: B2.4 open build",
    "leakage: terminal currents balance only to 1.17e-02 (relative)",
    "Y max_capacitance 0.05682 -> 0.05803 (x 1.0213)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__nand4_2": [
    "source: B2.5 open build",
    "leakage: terminal currents balance only to 2.18e-02 (relative)",
    "Y max_capacitance 0.11767 -> 0.12236 (x 1.0398)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__nand4_4": [
    "source: B2.4 open build",
@@ -1279,13 +1279,13 @@
    "leakage: state {'A': 1, 'B': 1, 'C': 0, 'D': 0}: gmin 1e-18 gave -2.21e-07 W, gmin 1e-15 value 3.64e-14 W used",
    "leakage: state {'A': 1, 'B': 1, 'C': 1, 'D': 0}: gmin 1e-18 gave 1.94e-07 W, gmin 1e-15 value 6.08e-14 W used",
    "Y max_capacitance 0.09991 -> 0.10419 (x 1.0428)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__nand4b_1": [
    "source: B2.4 open build",
    "leakage: terminal currents balance only to 1.79e-02 (relative)",
    "Y max_capacitance 0.05525 -> 0.05824 (x 1.0542)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__nand4b_2": [
    "source: B2.4 open build",
@@ -1296,7 +1296,7 @@
    "leakage: state {'A_N': 0, 'B': 1, 'C': 1, 'D': 0}: gmin 1e-18 gave -1.44e-07 W, gmin 1e-15 value 2.47e-14 W used",
    "leakage: state {'A_N': 1, 'B': 0, 'C': 0, 'D': 0}: gmin 1e-18 gave 1.6e-07 W, gmin 1e-15 value 3.37e-13 W used",
    "Y max_capacitance 0.11004 -> 0.11358 (x 1.0321)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__nand4b_4": [
    "source: B2.4 open build",
@@ -1306,13 +1306,13 @@
    "leakage: state {'A_N': 0, 'B': 1, 'C': 1, 'D': 0}: gmin 1e-18 gave -2.52e-07 W, gmin 1e-15 value 7.8e-14 W used",
    "leakage: state {'A_N': 1, 'B': 1, 'C': 1, 'D': 0}: gmin 1e-18 gave -2.13e-07 W, gmin 1e-15 value 1.59e-13 W used",
    "Y max_capacitance 0.10385 -> 0.10653 (x 1.0258)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__nand4bb_1": [
    "source: B2.4 open build",
    "leakage: terminal currents balance only to 1.65e-02 (relative)",
    "Y max_capacitance 0.0565 -> 0.05504 (x 0.9742)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__nand4bb_2": [
    "source: B2.4 open build",
@@ -1323,7 +1323,7 @@
    "leakage: state {'A_N': 1, 'B_N': 1, 'C': 1, 'D': 0}: gmin 1e-18 gave -1.67e-07 W, gmin 1e-15 value 6.62e-13 W used",
    "leakage: terminal currents balance only to 1.83e-02 (relative)",
    "Y max_capacitance 0.11046 -> 0.11353 (x 1.0278)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__nand4bb_4": [
    "source: B2.4 open build",
@@ -1334,55 +1334,55 @@
    "leakage: state {'A_N': 0, 'B_N': 1, 'C': 1, 'D': 0}: gmin 1e-18 gave 2.14e-07 W, gmin 1e-15 value 1.87e-13 W used",
    "leakage: terminal currents balance only to 1.34e-02 (relative)",
    "Y max_capacitance 0.19746 -> 0.20267 (x 1.0264)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__nor2_1": [
    "source: B2.4 open build",
    "Y max_capacitance 0.03723 -> 0.02943 (x 0.7904)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__nor2_2": [
    "source: B2.4 open build",
    "leakage: terminal currents balance only to 1.03e-02 (relative)",
    "Y max_capacitance 0.06213 -> 0.05626 (x 0.9055)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__nor2_4": [
    "source: B2.4 open build",
    "leakage: state {'A': 1, 'B': 1}: gmin 1e-18 gave 9.44e-08 W, gmin 1e-15 value 1.07e-12 W used",
    "Y max_capacitance 0.10528 -> 0.10549 (x 1.0020)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__nor2_8": [
    "source: B2.4 open build",
    "leakage: state {'A': 1, 'B': 1}: gmin 1e-18 gave -1.63e-07 W, gmin 1e-15 value 2.12e-12 W used",
    "leakage: terminal currents balance only to 2.72e-02 (relative)",
    "Y max_capacitance 0.18724 -> 0.19687 (x 1.0514)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__nor2b_1": [
    "source: B2.4 open build",
    "Y max_capacitance 0.03172 -> 0.029 (x 0.9144)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__nor2b_2": [
    "source: B2.4 open build",
    "Y max_capacitance 0.06096 -> 0.05432 (x 0.8911)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__nor2b_4": [
    "source: B2.4 open build",
    "leakage: state {'A': 1, 'B_N': 0}: gmin 1e-18 gave -1.04e-07 W, gmin 1e-15 value 1.07e-12 W used",
    "leakage: terminal currents balance only to 1.88e-02 (relative)",
    "Y max_capacitance 0.10457 -> 0.11068 (x 1.0584)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__nor3_1": [
    "source: B2.4 open build",
    "leakage: state {'A': 1, 'B': 0, 'C': 1}: gmin 1e-18 gave -4.28e-08 W, gmin 1e-15 value 2.5e-13 W used",
    "leakage: terminal currents balance only to 1.38e-02 (relative)",
    "Y max_capacitance 0.02083 -> 0.01675 (x 0.8042)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__nor3_2": [
    "source: B2.4 open build",
@@ -1390,7 +1390,7 @@
    "leakage: state {'A': 1, 'B': 1, 'C': 0}: gmin 1e-18 gave -6.33e-08 W, default gmin 1e-12 value 1.15e-11 W used",
    "leakage: state {'A': 1, 'B': 1, 'C': 1}: gmin 1e-18 gave -6e-08 W, gmin 1e-15 value 5.34e-13 W used",
    "Y max_capacitance 0.03575 -> 0.0348 (x 0.9734)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__nor3_4": [
    "source: B2.4 open build",
@@ -1400,20 +1400,20 @@
    "leakage: state {'A': 1, 'B': 1, 'C': 1}: gmin 1e-18 gave 9.99e-08 W, gmin 1e-15 value 1.06e-12 W used",
    "leakage: terminal currents balance only to 2.70e-02 (relative)",
    "Y max_capacitance 0.05866 -> 0.05906 (x 1.0067)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__nor3b_1": [
    "source: B2.4 open build",
    "leakage: state {'A': 1, 'B': 0, 'C_N': 0}: gmin 1e-18 gave 4.6e-08 W, gmin 1e-15 value 2.69e-13 W used",
    "Y max_capacitance 0.01946 -> 0.01665 (x 0.8554)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__nor3b_2": [
    "source: B2.4 open build",
    "leakage: state {'A': 1, 'B': 0, 'C_N': 0}: gmin 1e-18 gave -1.52e-07 W, default gmin 1e-12 value 8.2e-12 W used",
    "leakage: terminal currents balance only to 1.56e-02 (relative)",
    "Y max_capacitance 0.03655 -> 0.03106 (x 0.8498)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__nor3b_4": [
    "source: B2.4 open build",
@@ -1422,7 +1422,7 @@
    "leakage: state {'A': 1, 'B': 1, 'C_N': 0}: gmin 1e-18 gave 1.86e-07 W, gmin 1e-15 value 1.08e-12 W used",
    "leakage: state {'A': 1, 'B': 1, 'C_N': 1}: gmin 1e-18 gave 1.83e-07 W, default gmin 1e-12 value 2.82e-11 W used",
    "Y max_capacitance 0.05767 -> 0.05507 (x 0.9550)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__nor4_1": [
    "source: B2.4 open build",
@@ -1432,7 +1432,7 @@
    "leakage: state {'A': 1, 'B': 0, 'C': 1, 'D': 1}: gmin 1e-18 gave -5.02e-08 W, gmin 1e-15 value 2.79e-13 W used",
    "leakage: state {'A': 1, 'B': 1, 'C': 0, 'D': 1}: gmin 1e-18 gave -4.6e-08 W, gmin 1e-15 value 2.79e-13 W used",
    "Y max_capacitance 0.01333 -> 0.01052 (x 0.7889)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__nor4_2": [
    "source: B2.4 open build",
@@ -1448,7 +1448,7 @@
    "leakage: state {'A': 1, 'B': 1, 'C': 1, 'D': 1}: gmin 1e-18 gave -6.45e-08 W, gmin 1e-15 value 5.22e-13 W used",
    "leakage: terminal currents balance only to 2.10e-02 (relative)",
    "Y max_capacitance 0.02408 -> 0.0224 (x 0.9301)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__nor4_4": [
    "source: B2.4 open build",
@@ -1463,7 +1463,7 @@
    "leakage: state {'A': 1, 'B': 1, 'C': 1, 'D': 1}: gmin 1e-18 gave 1.16e-07 W, default gmin 1e-12 value 1.13e-11 W used",
    "leakage: terminal currents balance only to 2.78e-02 (relative)",
    "Y max_capacitance 0.04009 -> 0.0365 (x 0.9104)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__nor4b_1": [
    "source: B2.4 open build",
@@ -1473,7 +1473,7 @@
    "leakage: state {'A': 1, 'B': 0, 'C': 1, 'D_N': 1}: gmin 1e-18 gave 6.37e-08 W, gmin 1e-15 value 7.8e-14 W used",
    "leakage: state {'A': 1, 'B': 1, 'C': 0, 'D_N': 0}: gmin 1e-18 gave 5.55e-08 W, gmin 1e-15 value 2.88e-13 W used",
    "Y max_capacitance 0.01217 -> 0.01031 (x 0.8468)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__nor4b_2": [
    "source: B2.4 open build",
@@ -1490,7 +1490,7 @@
    "leakage: state {'A': 1, 'B': 1, 'C': 1, 'D_N': 1}: gmin 1e-18 gave 1.38e-07 W, gmin 1e-15 value 3.67e-13 W used",
    "leakage: terminal currents balance only to 1.66e-02 (relative)",
    "Y max_capacitance 0.02362 -> 0.01783 (x 0.7547)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__nor4b_4": [
    "source: B2.4 open build",
@@ -1506,19 +1506,19 @@
    "leakage: state {'A': 1, 'B': 1, 'C': 1, 'D_N': 0}: gmin 1e-18 gave 2.59e-07 W, gmin 1e-15 value 1.07e-12 W used",
    "leakage: state {'A': 1, 'B': 1, 'C': 1, 'D_N': 1}: gmin 1e-18 gave -2.44e-07 W, default gmin 1e-12 value 2.82e-11 W used",
    "Y max_capacitance 0.03946 -> 0.03224 (x 0.8170)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o2111a_1": [
    "source: B2.4 open build",
    "leakage: terminal currents balance only to 1.22e-02 (relative)",
    "X max_capacitance 0.06976 -> 0.06243 (x 0.8950)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o2111a_2": [
    "source: B2.4 open build",
    "leakage: terminal currents balance only to 1.35e-02 (relative)",
    "X max_capacitance 0.132 -> 0.12625 (x 0.9564)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o2111a_4": [
    "source: B2.4 open build",
@@ -1537,12 +1537,12 @@
    "leakage: state {'A1': 1, 'A2': 1, 'B1': 1, 'C1': 1, 'D1': 1}: gmin 1e-18 gave 2.03e-07 W, gmin 1e-15 value 1.09e-12 W used",
    "leakage: terminal currents balance only to 1.84e-02 (relative)",
    "X max_capacitance 0.22936 -> 0.2365 (x 1.0311)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o2111ai_1": [
    "source: B2.4 open build",
    "Y max_capacitance 0.02764 -> 0.0232 (x 0.8395)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o2111ai_2": [
    "source: B2.4 open build",
@@ -1559,7 +1559,7 @@
    "leakage: state {'A1': 1, 'A2': 1, 'B1': 1, 'C1': 1, 'D1': 1}: gmin 1e-18 gave -1.62e-07 W, gmin 1e-15 value 2.15e-12 W used",
    "leakage: terminal currents balance only to 2.82e-02 (relative)",
    "Y max_capacitance 0.05314 -> 0.04305 (x 0.8101)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o2111ai_4": [
    "source: B2.4 open build",
@@ -1579,19 +1579,19 @@
    "leakage: state {'A1': 1, 'A2': 1, 'B1': 1, 'C1': 1, 'D1': 1}: gmin 1e-18 gave -2.14e-07 W, gmin 1e-15 value 2.69e-12 W used",
    "leakage: terminal currents balance only to 1.35e-02 (relative)",
    "Y max_capacitance 0.08149 -> 0.07801 (x 0.9574)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o211a_1": [
    "source: B2.4 open build",
    "leakage: terminal currents balance only to 1.25e-02 (relative)",
    "X max_capacitance 0.07397 -> 0.06552 (x 0.8858)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o211a_2": [
    "source: B2.4 open build",
    "leakage: terminal currents balance only to 1.37e-02 (relative)",
    "X max_capacitance 0.13321 -> 0.12689 (x 0.9525)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o211a_4": [
    "source: B2.4 open build",
@@ -1601,13 +1601,13 @@
    "leakage: state {'A1': 1, 'A2': 1, 'B1': 1, 'C1': 0}: gmin 1e-18 gave 2.63e-07 W, gmin 1e-15 value 1.09e-12 W used",
    "leakage: state {'A1': 1, 'A2': 1, 'B1': 1, 'C1': 1}: gmin 1e-18 gave -2.22e-07 W, gmin 1e-15 value 9.8e-13 W used",
    "X max_capacitance 0.23624 -> 0.2373 (x 1.0045)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o211ai_1": [
    "source: B2.4 open build",
    "leakage: terminal currents balance only to 1.42e-02 (relative)",
    "Y max_capacitance 0.02885 -> 0.02473 (x 0.8571)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o211ai_2": [
    "source: B2.4 open build",
@@ -1617,7 +1617,7 @@
    "leakage: state {'A1': 1, 'A2': 1, 'B1': 1, 'C1': 0}: gmin 1e-18 gave 1.5e-07 W, gmin 1e-15 value -0 W used",
    "leakage: state {'A1': 1, 'A2': 1, 'B1': 1, 'C1': 1}: gmin 1e-18 gave 1.51e-07 W, gmin 1e-15 value 1.62e-12 W used",
    "Y max_capacitance 0.05575 -> 0.04697 (x 0.8425)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o211ai_4": [
    "source: B2.4 open build",
@@ -1628,19 +1628,19 @@
    "leakage: state {'A1': 1, 'A2': 1, 'B1': 1, 'C1': 1}: gmin 1e-18 gave 1.79e-07 W, gmin 1e-15 value 2.15e-12 W used",
    "leakage: terminal currents balance only to 1.06e-02 (relative)",
    "Y max_capacitance 0.09624 -> 0.09139 (x 0.9496)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o21a_1": [
    "source: B2.4 open build",
    "leakage: terminal currents balance only to 1.24e-02 (relative)",
    "X max_capacitance 0.06898 -> 0.06411 (x 0.9293)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o21a_2": [
    "source: B2.4 open build",
    "leakage: terminal currents balance only to 1.21e-02 (relative)",
    "X max_capacitance 0.13219 -> 0.12522 (x 0.9473)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o21a_4": [
    "source: B2.4 open build",
@@ -1648,13 +1648,13 @@
    "leakage: state {'A1': 1, 'A2': 1, 'B1': 1}: gmin 1e-18 gave -1.97e-07 W, gmin 1e-15 value 8.19e-13 W used",
    "leakage: terminal currents balance only to 1.10e-02 (relative)",
    "X max_capacitance 0.23965 -> 0.24127 (x 1.0068)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o21ai_1": [
    "source: B2.4 open build",
    "leakage: terminal currents balance only to 1.02e-02 (relative)",
    "Y max_capacitance 0.03295 -> 0.02973 (x 0.9022)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o21ai_2": [
    "source: B2.4 open build",
@@ -1662,7 +1662,7 @@
    "leakage: state {'A1': 1, 'A2': 1, 'B1': 1}: gmin 1e-18 gave 9.23e-08 W, gmin 1e-15 value 7.63e-13 W used",
    "leakage: terminal currents balance only to 1.15e-02 (relative)",
    "Y max_capacitance 0.06083 -> 0.05772 (x 0.9488)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o21ai_4": [
    "source: B2.4 open build",
@@ -1670,57 +1670,57 @@
    "leakage: state {'A1': 1, 'A2': 1, 'B1': 1}: gmin 1e-18 gave 1.55e-07 W, gmin 1e-15 value 1.61e-12 W used",
    "leakage: terminal currents balance only to 1.55e-02 (relative)",
    "Y max_capacitance 0.10669 -> 0.09704 (x 0.9095)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o21ba_1": [
    "source: B2.4 open build",
    "X max_capacitance 0.07123 -> 0.059 (x 0.8283)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o21ba_2": [
    "source: B2.4 open build",
    "leakage: terminal currents balance only to 1.77e-02 (relative)",
    "X max_capacitance 0.11431 -> 0.11804 (x 1.0326)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o21ba_4": [
    "source: B2.4 open build",
    "leakage: terminal currents balance only to 1.29e-02 (relative)",
    "X max_capacitance 0.21351 -> 0.22105 (x 1.0353)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o21bai_1": [
    "source: B2.4 open build",
    "leakage: terminal currents balance only to 1.43e-02 (relative)",
    "Y max_capacitance 0.03102 -> 0.02734 (x 0.8813)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o21bai_2": [
    "source: B2.4 open build",
    "leakage: state {'A1': 1, 'A2': 1, 'B1_N': 0}: gmin 1e-18 gave -1.17e-07 W, default gmin 1e-12 value 1.39e-11 W used",
    "leakage: state {'A1': 1, 'A2': 1, 'B1_N': 1}: gmin 1e-18 gave -1.1e-07 W, gmin 1e-15 value 3.5e-13 W used",
    "Y max_capacitance 0.05545 -> 0.05313 (x 0.9582)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o21bai_4": [
    "source: B2.4 open build",
    "leakage: state {'A1': 1, 'A2': 1, 'B1_N': 0}: gmin 1e-18 gave 2.09e-07 W, gmin 1e-15 value 1.63e-12 W used",
    "leakage: state {'A1': 1, 'A2': 1, 'B1_N': 1}: gmin 1e-18 gave 1.8e-07 W, gmin 1e-15 value 1.6e-13 W used",
    "Y max_capacitance 0.1006 -> 0.09797 (x 0.9739)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o221a_1": [
    "source: B2.4 open build",
    "leakage: state {'A1': 0, 'A2': 0, 'B1': 0, 'B2': 0, 'C1': 1}: gmin 1e-18 gave -8.93e-08 W, gmin 1e-15 value 2.7e-13 W used",
    "leakage: terminal currents balance only to 1.21e-02 (relative)",
    "X max_capacitance 0.07175 -> 0.06226 (x 0.8677)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o221a_2": [
    "source: B2.4 open build",
    "leakage: state {'A1': 0, 'A2': 0, 'B1': 0, 'B2': 1, 'C1': 1}: gmin 1e-18 gave -1.08e-07 W, gmin 1e-15 value 5.61e-13 W used",
    "X max_capacitance 0.13359 -> 0.12424 (x 0.9300)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o221a_4": [
    "source: B2.4 open build",
@@ -1733,7 +1733,7 @@
    "leakage: state {'A1': 1, 'A2': 1, 'B1': 1, 'B2': 1, 'C1': 0}: gmin 1e-18 gave -2.64e-07 W, gmin 1e-15 value 1.09e-12 W used",
    "leakage: state {'A1': 1, 'A2': 1, 'B1': 1, 'B2': 1, 'C1': 1}: gmin 1e-18 gave -2.64e-07 W, default gmin 1e-12 value 2.76e-11 W used",
    "X max_capacitance 0.23926 -> 0.23836 (x 0.9962)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o221ai_1": [
    "source: B2.4 open build",
@@ -1741,7 +1741,7 @@
    "leakage: state {'A1': 0, 'A2': 0, 'B1': 0, 'B2': 1, 'C1': 1}: gmin 1e-18 gave 8.83e-08 W, gmin 1e-15 value 2.71e-14 W used",
    "leakage: state {'A1': 0, 'A2': 0, 'B1': 1, 'B2': 1, 'C1': 1}: gmin 1e-18 gave -6.66e-08 W, gmin 1e-15 value 2.71e-14 W used",
    "Y max_capacitance 0.02453 -> 0.02282 (x 0.9303)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o221ai_2": [
    "source: B2.4 open build",
@@ -1763,7 +1763,7 @@
    "leakage: state {'A1': 1, 'A2': 1, 'B1': 1, 'B2': 1, 'C1': 1}: gmin 1e-18 gave -1.38e-07 W, default gmin 1e-12 value 1.7e-11 W used",
    "leakage: terminal currents balance only to 1.87e-02 (relative)",
    "Y max_capacitance 0.04564 -> 0.04403 (x 0.9647)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o221ai_4": [
    "source: B2.4 open build",
@@ -1778,18 +1778,18 @@
    "leakage: state {'A1': 1, 'A2': 1, 'B1': 1, 'B2': 1, 'C1': 1}: gmin 1e-18 gave 2.59e-07 W, default gmin 1e-12 value 3.39e-11 W used",
    "leakage: terminal currents balance only to 2.99e-02 (relative)",
    "Y max_capacitance 0.08107 -> 0.08409 (x 1.0372)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o22a_1": [
    "source: B2.4 open build",
    "leakage: terminal currents balance only to 1.90e-02 (relative)",
    "X max_capacitance 0.07431 -> 0.06615 (x 0.8902)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o22a_2": [
    "source: B2.4 open build",
    "X max_capacitance 0.13289 -> 0.12727 (x 0.9577)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o22a_4": [
    "source: B2.4 open build",
@@ -1799,13 +1799,13 @@
    "leakage: state {'A1': 1, 'A2': 1, 'B1': 0, 'B2': 0}: gmin 1e-18 gave -2.3e-07 W, gmin 1e-15 value 1.09e-12 W used",
    "leakage: state {'A1': 1, 'A2': 1, 'B1': 1, 'B2': 1}: gmin 1e-18 gave -2.27e-07 W, default gmin 1e-12 value 2.18e-11 W used",
    "X max_capacitance 0.23704 -> 0.24041 (x 1.0142)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o22ai_1": [
    "source: B2.4 open build",
    "leakage: terminal currents balance only to 1.45e-02 (relative)",
    "Y max_capacitance 0.03124 -> 0.02691 (x 0.8613)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o22ai_2": [
    "source: B2.4 open build",
@@ -1818,7 +1818,7 @@
    "leakage: state {'A1': 1, 'A2': 1, 'B1': 1, 'B2': 1}: gmin 1e-18 gave 1.01e-07 W, default gmin 1e-12 value 1.1e-11 W used",
    "leakage: terminal currents balance only to 1.65e-02 (relative)",
    "Y max_capacitance 0.059 -> 0.04942 (x 0.8376)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o22ai_4": [
    "source: B2.4 open build",
@@ -1831,18 +1831,18 @@
    "leakage: state {'A1': 1, 'A2': 1, 'B1': 1, 'B2': 1}: gmin 1e-18 gave -1.89e-07 W, default gmin 1e-12 value 2.26e-11 W used",
    "leakage: terminal currents balance only to 1.79e-02 (relative)",
    "Y max_capacitance 0.08283 -> 0.08322 (x 1.0047)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o2bb2a_1": [
    "source: B2.4 open build",
    "X max_capacitance 0.07366 -> 0.06405 (x 0.8696)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o2bb2a_2": [
    "source: B2.4 open build",
    "leakage: terminal currents balance only to 1.11e-02 (relative)",
    "X max_capacitance 0.13349 -> 0.12231 (x 0.9162)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o2bb2a_4": [
    "source: B2.4 open build",
@@ -1850,12 +1850,12 @@
    "leakage: state {'A1_N': 0, 'A2_N': 1, 'B1': 1, 'B2': 1}: gmin 1e-18 gave -1.97e-07 W, default gmin 1e-12 value 2.75e-11 W used",
    "leakage: state {'A1_N': 1, 'A2_N': 0, 'B1': 1, 'B2': 1}: gmin 1e-18 gave -1.94e-07 W, gmin 1e-15 value 8.38e-13 W used",
    "X max_capacitance 0.23869 -> 0.24032 (x 1.0068)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o2bb2ai_1": [
    "source: B2.4 open build",
    "Y max_capacitance 0.03058 -> 0.02734 (x 0.8942)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o2bb2ai_2": [
    "source: B2.4 open build",
@@ -1865,7 +1865,7 @@
    "leakage: state {'A1_N': 1, 'A2_N': 0, 'B1': 1, 'B2': 1}: gmin 1e-18 gave 1.35e-07 W, gmin 1e-15 value 1.08e-12 W used",
    "leakage: state {'A1_N': 1, 'A2_N': 1, 'B1': 1, 'B2': 1}: gmin 1e-18 gave -1.25e-07 W, gmin 1e-15 value 2.83e-13 W used",
    "Y max_capacitance 0.05515 -> 0.05447 (x 0.9877)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o2bb2ai_4": [
    "source: B2.4 open build",
@@ -1875,7 +1875,7 @@
    "leakage: state {'A1_N': 1, 'A2_N': 1, 'B1': 1, 'B2': 1}: gmin 1e-18 gave 2.24e-07 W, gmin 1e-15 value 2.12e-12 W used",
    "leakage: terminal currents balance only to 3.64e-02 (relative)",
    "Y max_capacitance 0.10137 -> 0.0965 (x 0.9520)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o311a_1": [
    "source: B2.4 open build",
@@ -1883,7 +1883,7 @@
    "leakage: state {'A1': 1, 'A2': 0, 'A3': 1, 'B1': 0, 'C1': 1}: gmin 1e-18 gave 1.12e-07 W, gmin 1e-15 value 2.86e-13 W used",
    "leakage: state {'A1': 1, 'A2': 0, 'A3': 1, 'B1': 1, 'C1': 0}: gmin 1e-18 gave -7e-08 W, gmin 1e-15 value 2.89e-13 W used",
    "X max_capacitance 0.07306 -> 0.06348 (x 0.8688)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o311a_2": [
    "source: B2.4 open build",
@@ -1893,7 +1893,7 @@
    "leakage: state {'A1': 1, 'A2': 0, 'A3': 1, 'B1': 1, 'C1': 1}: gmin 1e-18 gave -7.59e-08 W, default gmin 1e-12 value 1.38e-11 W used",
    "leakage: terminal currents balance only to 1.57e-02 (relative)",
    "X max_capacitance 0.12989 -> 0.12575 (x 0.9681)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o311a_4": [
    "source: B2.4 open build",
@@ -1915,7 +1915,7 @@
    "leakage: state {'A1': 1, 'A2': 1, 'A3': 1, 'B1': 1, 'C1': 1}: gmin 1e-18 gave -2.24e-07 W, default gmin 1e-12 value 2.76e-11 W used",
    "leakage: terminal currents balance only to 2.14e-02 (relative)",
    "X max_capacitance 0.2407 -> 0.24355 (x 1.0118)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o311ai_1": [
    "source: B2.4 open build",
@@ -1924,7 +1924,7 @@
    "leakage: state {'A1': 1, 'A2': 0, 'A3': 1, 'B1': 1, 'C1': 1}: gmin 1e-18 gave -6.58e-08 W, gmin 1e-15 value 7.92e-13 W used",
    "leakage: terminal currents balance only to 1.72e-02 (relative)",
    "Y max_capacitance 0.01611 -> 0.01349 (x 0.8375)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o311ai_2": [
    "source: B2.4 open build",
@@ -1946,7 +1946,7 @@
    "leakage: state {'A1': 1, 'A2': 1, 'A3': 1, 'B1': 1, 'C1': 1}: gmin 1e-18 gave 1.54e-07 W, gmin 1e-15 value 1.6e-12 W used",
    "leakage: terminal currents balance only to 1.10e-02 (relative)",
    "Y max_capacitance 0.03059 -> 0.02366 (x 0.7734)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o311ai_4": [
    "source: B2.4 open build",
@@ -1964,21 +1964,21 @@
    "leakage: state {'A1': 1, 'A2': 1, 'A3': 1, 'B1': 1, 'C1': 1}: gmin 1e-18 gave 2.64e-07 W, gmin 1e-15 value 2.18e-12 W used",
    "leakage: terminal currents balance only to 3.08e-02 (relative)",
    "Y max_capacitance 0.05693 -> 0.04877 (x 0.8567)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o31a_1": [
    "source: B2.4 open build",
    "leakage: state {'A1': 1, 'A2': 0, 'A3': 1, 'B1': 0}: gmin 1e-18 gave 7.03e-08 W, gmin 1e-15 value 2.72e-13 W used",
    "leakage: state {'A1': 1, 'A2': 0, 'A3': 1, 'B1': 1}: gmin 1e-18 gave -5.28e-08 W, gmin 1e-15 value 4.17e-13 W used",
    "X max_capacitance 0.07236 -> 0.06272 (x 0.8667)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o31a_2": [
    "source: B2.4 open build",
    "leakage: state {'A1': 1, 'A2': 0, 'A3': 1, 'B1': 0}: gmin 1e-18 gave 5.36e-08 W, gmin 1e-15 value 5.35e-13 W used",
    "leakage: state {'A1': 1, 'A2': 0, 'A3': 1, 'B1': 1}: gmin 1e-18 gave -4.51e-08 W, gmin 1e-15 value 6.84e-13 W used",
    "X max_capacitance 0.12254 -> 0.11467 (x 0.9358)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o31a_4": [
    "source: B2.4 open build",
@@ -1992,14 +1992,14 @@
    "leakage: state {'A1': 1, 'A2': 1, 'A3': 1, 'B1': 1}: gmin 1e-18 gave -1.8e-07 W, default gmin 1e-12 value 2.19e-11 W used",
    "leakage: terminal currents balance only to 2.49e-02 (relative)",
    "X max_capacitance 0.25006 -> 0.24128 (x 0.9649)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o31ai_1": [
    "source: B2.4 open build",
    "leakage: state {'A1': 1, 'A2': 0, 'A3': 1, 'B1': 0}: gmin 1e-18 gave 4.8e-08 W, gmin 1e-15 value 1.3e-14 W used",
    "leakage: state {'A1': 1, 'A2': 0, 'A3': 1, 'B1': 1}: gmin 1e-18 gave 5.42e-08 W, gmin 1e-15 value 5.39e-13 W used",
    "Y max_capacitance 0.01752 -> 0.01487 (x 0.8489)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o31ai_2": [
    "source: B2.4 open build",
@@ -2011,7 +2011,7 @@
    "leakage: state {'A1': 1, 'A2': 1, 'A3': 1, 'B1': 1}: gmin 1e-18 gave 1.05e-07 W, gmin 1e-15 value 1.06e-12 W used",
    "leakage: terminal currents balance only to 1.98e-02 (relative)",
    "Y max_capacitance 0.03378 -> 0.02779 (x 0.8227)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o31ai_4": [
    "source: B2.4 open build",
@@ -2024,7 +2024,7 @@
    "leakage: state {'A1': 1, 'A2': 1, 'A3': 1, 'B1': 1}: gmin 1e-18 gave 1.85e-07 W, gmin 1e-15 value 1.62e-12 W used",
    "leakage: terminal currents balance only to 1.18e-02 (relative)",
    "Y max_capacitance 0.05728 -> 0.05382 (x 0.9396)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o32a_1": [
    "source: B2.4 open build",
@@ -2033,7 +2033,7 @@
    "leakage: state {'A1': 1, 'A2': 0, 'A3': 1, 'B1': 1, 'B2': 1}: gmin 1e-18 gave 5.75e-08 W, gmin 1e-15 value 6.87e-13 W used",
    "leakage: terminal currents balance only to 1.08e-02 (relative)",
    "X max_capacitance 0.07161 -> 0.06237 (x 0.8709)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o32a_2": [
    "source: B2.4 open build",
@@ -2043,7 +2043,7 @@
    "leakage: state {'A1': 1, 'A2': 0, 'A3': 1, 'B1': 1, 'B2': 1}: gmin 1e-18 gave 6.67e-08 W, gmin 1e-15 value 7.01e-13 W used",
    "leakage: terminal currents balance only to 1.16e-02 (relative)",
    "X max_capacitance 0.13169 -> 0.12552 (x 0.9531)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o32a_4": [
    "source: B2.4 open build",
@@ -2066,7 +2066,7 @@
    "leakage: state {'A1': 1, 'A2': 1, 'A3': 1, 'B1': 1, 'B2': 0}: gmin 1e-18 gave -1.48e-07 W, gmin 1e-15 value 7.22e-13 W used",
    "leakage: state {'A1': 1, 'A2': 1, 'A3': 1, 'B1': 1, 'B2': 1}: gmin 1e-18 gave -1.51e-07 W, default gmin 1e-12 value 2.18e-11 W used",
    "X max_capacitance 0.24333 -> 0.24006 (x 0.9866)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o32ai_1": [
    "source: B2.4 open build",
@@ -2075,7 +2075,7 @@
    "leakage: state {'A1': 1, 'A2': 0, 'A3': 1, 'B1': 1, 'B2': 0}: gmin 1e-18 gave 5.89e-08 W, gmin 1e-15 value 2.73e-13 W used",
    "leakage: state {'A1': 1, 'A2': 0, 'A3': 1, 'B1': 1, 'B2': 1}: gmin 1e-18 gave -5.79e-08 W, gmin 1e-15 value 5.41e-13 W used",
    "Y max_capacitance 0.0155 -> 0.0125 (x 0.8067)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o32ai_2": [
    "source: B2.4 open build",
@@ -2100,7 +2100,7 @@
    "leakage: state {'A1': 1, 'A2': 1, 'A3': 1, 'B1': 1, 'B2': 1}: gmin 1e-18 gave 1.02e-07 W, default gmin 1e-12 value 1.13e-11 W used",
    "leakage: terminal currents balance only to 2.44e-02 (relative)",
    "Y max_capacitance 0.02968 -> 0.02274 (x 0.7662)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o32ai_4": [
    "source: B2.4 open build",
@@ -2112,7 +2112,7 @@
    "leakage: state {'A1': 1, 'A2': 1, 'A3': 0, 'B1': 0, 'B2': 0}: gmin 1e-18 gave 2.39e-07 W, gmin 1e-15 value 1.33e-14 W used",
    "leakage: terminal currents balance only to 1.68e-02 (relative)",
    "Y max_capacitance 0.05171 -> 0.04105 (x 0.7939)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o41ai_1": [
    "source: B2.4 open build",
@@ -2127,7 +2127,7 @@
    "leakage: state {'A1': 1, 'A2': 1, 'A3': 0, 'A4': 1, 'B1': 0}: gmin 1e-18 gave -4e-08 W, gmin 1e-15 value 1.02e-14 W used",
    "leakage: state {'A1': 1, 'A2': 1, 'A3': 0, 'A4': 1, 'B1': 1}: gmin 1e-18 gave 5.74e-08 W, gmin 1e-15 value 5.47e-13 W used",
    "Y max_capacitance 0.01131 -> 0.00954 (x 0.8432)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o41ai_2": [
    "source: B2.4 open build",
@@ -2153,7 +2153,7 @@
    "leakage: state {'A1': 1, 'A2': 1, 'A3': 1, 'A4': 1, 'B1': 0}: gmin 1e-18 gave 1.69e-07 W, default gmin 1e-12 value 5.12e-12 W used",
    "leakage: state {'A1': 1, 'A2': 1, 'A3': 1, 'A4': 1, 'B1': 1}: gmin 1e-18 gave 1.5e-07 W, gmin 1e-15 value 1.08e-12 W used",
    "Y max_capacitance 0.02316 -> 0.01711 (x 0.7386)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o41ai_4": [
    "source: B2.4 open build",
@@ -2171,53 +2171,53 @@
    "leakage: state {'A1': 1, 'A2': 1, 'A3': 1, 'A4': 1, 'B1': 1}: gmin 1e-18 gave 2.85e-07 W, gmin 1e-15 value 1.59e-12 W used",
    "leakage: terminal currents balance only to 2.57e-02 (relative)",
    "Y max_capacitance 0.03966 -> 0.0337 (x 0.8498)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__or2_1": [
    "source: B2.4 open build",
    "X max_capacitance 0.06896 -> 0.06427 (x 0.9320)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__or2_2": [
    "source: B2.4 open build",
    "X max_capacitance 0.12637 -> 0.11522 (x 0.9118)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__or2_4": [
    "source: B2.4 open build",
    "leakage: state {'A': 1, 'B': 1}: gmin 1e-18 gave -1.06e-07 W, gmin 1e-15 value 6.79e-13 W used",
    "leakage: terminal currents balance only to 1.01e-02 (relative)",
    "X max_capacitance 0.24258 -> 0.23889 (x 0.9848)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__or2b_1": [
    "source: B2.4 open build",
    "leakage: terminal currents balance only to 1.00e-02 (relative)",
    "X max_capacitance 0.0758 -> 0.06408 (x 0.8454)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__or2b_2": [
    "source: B2.4 open build",
    "X max_capacitance 0.11614 -> 0.11474 (x 0.9880)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__or2b_4": [
    "source: B2.4 open build",
    "leakage: state {'A': 1, 'B_N': 0}: gmin 1e-18 gave -1.84e-07 W, gmin 1e-15 value 6.89e-13 W used",
    "leakage: terminal currents balance only to 1.01e-02 (relative)",
    "X max_capacitance 0.25015 -> 0.24264 (x 0.9700)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__or3_1": [
    "source: B2.4 open build",
    "X max_capacitance 0.07328 -> 0.06485 (x 0.8850)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__or3_2": [
    "source: B2.4 open build",
    "leakage: state {'A': 1, 'B': 0, 'C': 1}: gmin 1e-18 gave 4.6e-08 W, gmin 1e-15 value 3.43e-13 W used",
    "X max_capacitance 0.13414 -> 0.12602 (x 0.9394)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__or3_4": [
    "source: B2.4 open build",
@@ -2226,19 +2226,19 @@
    "leakage: state {'A': 1, 'B': 1, 'C': 0}: gmin 1e-18 gave 1.28e-07 W, default gmin 1e-12 value 2.19e-11 W used",
    "leakage: state {'A': 1, 'B': 1, 'C': 1}: gmin 1e-18 gave -1.33e-07 W, gmin 1e-15 value 6.87e-13 W used",
    "X max_capacitance 0.24096 -> 0.23897 (x 0.9917)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__or3b_1": [
    "source: B2.4 open build",
    "leakage: state {'A': 1, 'B': 0, 'C_N': 0}: gmin 1e-18 gave -9.6e-08 W, gmin 1e-15 value 3.52e-13 W used",
    "X max_capacitance 0.07461 -> 0.06395 (x 0.8571)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__or3b_2": [
    "source: B2.4 open build",
    "leakage: state {'A': 1, 'B': 0, 'C_N': 0}: gmin 1e-18 gave 4.62e-08 W, gmin 1e-15 value 3.57e-13 W used",
    "X max_capacitance 0.11554 -> 0.1154 (x 0.9987)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__or3b_4": [
    "source: B2.4 open build",
@@ -2247,7 +2247,7 @@
    "leakage: state {'A': 1, 'B': 1, 'C_N': 0}: gmin 1e-18 gave 1.56e-07 W, gmin 1e-15 value 7.02e-13 W used",
    "leakage: state {'A': 1, 'B': 1, 'C_N': 1}: gmin 1e-18 gave 1.62e-07 W, gmin 1e-15 value 3.67e-13 W used",
    "X max_capacitance 0.24139 -> 0.23948 (x 0.9921)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__or4_1": [
    "source: B2.4 open build",
@@ -2257,7 +2257,7 @@
    "leakage: state {'A': 1, 'B': 1, 'C': 0, 'D': 1}: gmin 1e-18 gave 4.62e-08 W, gmin 1e-15 value 3.53e-13 W used",
    "leakage: terminal currents balance only to 1.40e-02 (relative)",
    "X max_capacitance 0.07205 -> 0.06287 (x 0.8725)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__or4_2": [
    "source: B2.4 open build",
@@ -2268,7 +2268,7 @@
    "leakage: state {'A': 1, 'B': 1, 'C': 0, 'D': 1}: gmin 1e-18 gave -3.71e-08 W, gmin 1e-15 value 3.64e-13 W used",
    "leakage: terminal currents balance only to 1.57e-02 (relative)",
    "X max_capacitance 0.13328 -> 0.12592 (x 0.9448)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__or4_4": [
    "source: B2.4 open build",
@@ -2284,7 +2284,7 @@
    "leakage: state {'A': 1, 'B': 1, 'C': 1, 'D': 1}: gmin 1e-18 gave -1.38e-07 W, gmin 1e-15 value 6.6e-13 W used",
    "leakage: terminal currents balance only to 2.03e-02 (relative)",
    "X max_capacitance 0.25661 -> 0.24049 (x 0.9372)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__or4b_1": [
    "source: B2.4 open build",
@@ -2293,7 +2293,7 @@
    "leakage: state {'A': 1, 'B': 0, 'C': 1, 'D_N': 1}: gmin 1e-18 gave -6.49e-08 W, gmin 1e-15 value 7.18e-14 W used",
    "leakage: terminal currents balance only to 1.49e-02 (relative)",
    "X max_capacitance 0.07228 -> 0.06271 (x 0.8676)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__or4b_2": [
    "source: B2.4 open build",
@@ -2303,7 +2303,7 @@
    "leakage: state {'A': 1, 'B': 0, 'C': 1, 'D_N': 1}: gmin 1e-18 gave 6.49e-08 W, gmin 1e-15 value 8.41e-14 W used",
    "leakage: state {'A': 1, 'B': 1, 'C': 0, 'D_N': 0}: gmin 1e-18 gave 5.46e-08 W, gmin 1e-15 value 3.37e-13 W used",
    "X max_capacitance 0.11532 -> 0.11525 (x 0.9994)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__or4b_4": [
    "source: B2.4 open build",
@@ -2318,7 +2318,7 @@
    "leakage: state {'A': 1, 'B': 1, 'C': 1, 'D_N': 0}: gmin 1e-18 gave -1.71e-07 W, default gmin 1e-12 value 1.86e-11 W used",
    "leakage: terminal currents balance only to 1.62e-02 (relative)",
    "X max_capacitance 0.2531 -> 0.24207 (x 0.9564)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__xnor2_1": [
    "source: B2.4 open build",
@@ -2328,7 +2328,7 @@
    "internal_power B related None when None: no qualifying state for power arc B -> None; written as 0 (the switching arcs carry the energy)",
    "internal_power B related None when None: no qualifying state for power arc B -> None; written as 0 (the switching arcs carry the energy)",
    "Y max_capacitance 0.03128 -> 0.02978 (x 0.9521)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__xnor2_2": [
    "source: B2.4 open build",
@@ -2339,7 +2339,7 @@
    "internal_power B related None when None: no qualifying state for power arc B -> None; written as 0 (the switching arcs carry the energy)",
    "internal_power B related None when None: no qualifying state for power arc B -> None; written as 0 (the switching arcs carry the energy)",
    "Y max_capacitance 0.05624 -> 0.05682 (x 1.0103)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__xnor2_4": [
    "source: B2.4 open build",
@@ -2349,7 +2349,7 @@
    "internal_power B related None when None: no qualifying state for power arc B -> None; written as 0 (the switching arcs carry the energy)",
    "internal_power B related None when None: no qualifying state for power arc B -> None; written as 0 (the switching arcs carry the energy)",
    "Y max_capacitance 0.09303 -> 0.09052 (x 0.9730)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__xnor3_1": [
    "source: B2.4 open build",
@@ -2360,7 +2360,7 @@
    "internal_power C related None when None: no qualifying state for power arc C -> None; written as 0 (the switching arcs carry the energy)",
    "internal_power C related None when None: no qualifying state for power arc C -> None; written as 0 (the switching arcs carry the energy)",
    "X max_capacitance 0.07945 -> 0.06219 (x 0.7828)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__xnor3_2": [
    "source: B2.4 open build",
@@ -2371,7 +2371,7 @@
    "internal_power C related None when None: no qualifying state for power arc C -> None; written as 0 (the switching arcs carry the energy)",
    "internal_power C related None when None: no qualifying state for power arc C -> None; written as 0 (the switching arcs carry the energy)",
    "X max_capacitance 0.14402 -> 0.12381 (x 0.8597)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__xnor3_4": [
    "source: B2.4 open build",
@@ -2383,7 +2383,7 @@
    "internal_power C related None when None: no qualifying state for power arc C -> None; written as 0 (the switching arcs carry the energy)",
    "internal_power C related None when None: no qualifying state for power arc C -> None; written as 0 (the switching arcs carry the energy)",
    "X max_capacitance 0.25507 -> 0.2404 (x 0.9425)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__xor2_1": [
    "source: B2.4 open build",
@@ -2393,7 +2393,7 @@
    "internal_power B related None when None: no qualifying state for power arc B -> None; written as 0 (the switching arcs carry the energy)",
    "internal_power B related None when None: no qualifying state for power arc B -> None; written as 0 (the switching arcs carry the energy)",
    "X max_capacitance 0.03347 -> 0.02866 (x 0.8563)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__xor2_2": [
    "source: B2.5 open build",
@@ -2403,7 +2403,7 @@
    "internal_power B related None when None: no qualifying state for power arc B -> None; written as 0 (the switching arcs carry the energy)",
    "internal_power B related None when None: no qualifying state for power arc B -> None; written as 0 (the switching arcs carry the energy)",
    "X max_capacitance 0.06114 -> 0.06036 (x 0.9873)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__xor2_4": [
    "source: B2.5 open build",
@@ -2414,7 +2414,7 @@
    "internal_power B related None when None: no qualifying state for power arc B -> None; written as 0 (the switching arcs carry the energy)",
    "internal_power B related None when None: no qualifying state for power arc B -> None; written as 0 (the switching arcs carry the energy)",
    "X max_capacitance 0.11425 -> 0.11462 (x 1.0032)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__xor3_1": [
    "source: B2.4 open build",
@@ -2426,7 +2426,7 @@
    "internal_power C related None when None: no qualifying state for power arc C -> None; written as 0 (the switching arcs carry the energy)",
    "internal_power C related None when None: no qualifying state for power arc C -> None; written as 0 (the switching arcs carry the energy)",
    "X max_capacitance 0.08078 -> 0.06355 (x 0.7866)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__xor3_2": [
    "source: B2.4 open build",
@@ -2438,7 +2438,7 @@
    "internal_power C related None when None: no qualifying state for power arc C -> None; written as 0 (the switching arcs carry the energy)",
    "internal_power C related None when None: no qualifying state for power arc C -> None; written as 0 (the switching arcs carry the energy)",
    "X max_capacitance 0.13956 -> 0.12669 (x 0.9078)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__xor3_4": [
    "source: B2.4 open build",
@@ -2449,7 +2449,7 @@
    "internal_power C related None when None: no qualifying state for power arc C -> None; written as 0 (the switching arcs carry the energy)",
    "internal_power C related None when None: no qualifying state for power arc C -> None; written as 0 (the switching arcs carry the energy)",
    "X max_capacitance 0.25032 -> 0.2402 (x 0.9596)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__diode_2": [
    "source: B2.4 open build",

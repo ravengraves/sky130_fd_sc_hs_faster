@@ -1,0 +1,2692 @@
+{
+ "corner": "tt_025C_1v80_ccsnoise",
+ "base": {
+  "file": "sky130_fd_sc_hs__tt_025C_1v80_ccsnoise.lib.gz",
+  "sha256": "4af04e3b71c790c53de9b41e076004a64449ce346a2b6ebfce1d7b6ef3f78469"
+ },
+ "stock_library": {
+  "file": "stock_pub/sky130_fd_sc_hs__tt_025C_1v80_ccsnoise.lib.gz",
+  "sha256": "3bfe3cf06c5ca9be1595cea3bbce05ffe12b5d063b83942a17a39cc7a62abff2"
+ },
+ "cells": {
+  "a2111o_1": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "a2111o_2": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "a2111o_4": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "a2111oi_1": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "a2111oi_2": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "a2111oi_4": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "a211o_1": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "a211o_2": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "a211o_4": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "a211oi_1": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "a211oi_2": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "a211oi_4": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "a21bo_1": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "a21bo_2": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "a21bo_4": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "a21boi_1": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "a21boi_2": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "a21boi_4": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "a21o_1": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "a21o_2": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "a21o_4": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "a21oi_1": {
+   "class": "sky130_faster resized",
+   "layout": "B2.2",
+   "timing": {
+    "file": "a21oi_1/tt_025C_1v80_ccsnoise/result.json",
+    "sha256": "fcf71501c55b7959c0350c505159a3981966e8f797c28817835a6b3f42cded1c",
+    "stimulus": "both edges",
+    "netlist_sha256": "8c8a957a76141d94cb5c282fd61cf634630394a0a95c86f554ddeb0d49851354",
+    "gds_sha256": "09fd8d9fdd6d08db4554e7026f35c8b8b04c99618cd51a49d63faf90a0ccf430"
+   },
+   "mpw": null,
+   "power": {
+    "file": "libB2/a21oi_1/tt_025C_1v80_ccsnoise.json",
+    "sha256": "e3b912bd4968be97381ce4f47cab31af7f47b8623ba55c2334a761d29af45782"
+   },
+   "leakage": {
+    "file": "libB2/a21oi_1/tt_025C_1v80_ccsnoise.json",
+    "sha256": "31209f83531d0d051518029732295e8c51050714bab6bffac13dc11a7e393f23"
+   },
+   "log": [
+    "cell_leakage_power 0.05007 -> 0.05007",
+    "Y max_capacitance 0.07467 -> 0.06914 (x 0.9259)"
+   ]
+  },
+  "a21oi_2": {
+   "class": "sky130_faster resized",
+   "layout": "B2.2",
+   "timing": {
+    "file": "a21oi_2/tt_025C_1v80_ccsnoise/result.json",
+    "sha256": "f516ed713a0083fc79cf3f5c6d9424e76695a6eac7ba40e7b6ca9d34536c0251",
+    "stimulus": "both edges",
+    "netlist_sha256": "ec8314bdcc426f2ed398e74223c310e91bdc31ec24b91b90cbe1f42809665fc6",
+    "gds_sha256": "bce86535a2d2fb2184160bcd8fd1b2acd073c79efb17a237ba6e01c81ee5c160"
+   },
+   "mpw": null,
+   "power": {
+    "file": "libB2/a21oi_2/tt_025C_1v80_ccsnoise.json",
+    "sha256": "5f0a8e0b64b2c2af4818306baad3c8d64cd2a9382ab12c3bf9ad16bd108942c9"
+   },
+   "leakage": {
+    "file": "libB2/a21oi_2/tt_025C_1v80_ccsnoise.json",
+    "sha256": "e52e26cae14db65c0216f779791fc7ede5fe587ea05af0de69820c6ac364f921"
+   },
+   "log": [
+    "cell_leakage_power 0.09806 -> 0.09806",
+    "Y max_capacitance 0.12307 -> 0.11533 (x 0.9371)"
+   ]
+  },
+  "a21oi_4": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "a221o_1": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "a221o_2": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "a221o_4": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "a221oi_1": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "a221oi_2": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "a221oi_4": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "a222o_1": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "a222o_2": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "a222oi_1": {
+   "class": "sky130_faster resized",
+   "layout": "B2.2",
+   "timing": {
+    "file": "a222oi_1/tt_025C_1v80_ccsnoise/result.json",
+    "sha256": "254f29b4cf7e8a9a358e4275a7d3e8be79665b176932843a94bd2b91014c5efa",
+    "stimulus": "both edges",
+    "netlist_sha256": "c744db06acb275a355027dc9db3e2a619c08b910031babd7f21c0cb093629e90",
+    "gds_sha256": "bc2315f36c5dbb17ec16693dcfe816cc799978ca62d81688328d454f48bbbfd9"
+   },
+   "mpw": null,
+   "power": {
+    "file": "libB2/a222oi_1/tt_025C_1v80_ccsnoise.json",
+    "sha256": "203fef6637c447930ea9176bb797f504cbf505c922c96145d806630a695c7528"
+   },
+   "leakage": {
+    "file": "libB2/a222oi_1/tt_025C_1v80_ccsnoise.json",
+    "sha256": "c784b1a7b2907f69141256834f9b8fe37109c4f4897a8936f10781165dd614e2"
+   },
+   "log": [
+    "cell_leakage_power 0.11646 -> 0.11646",
+    "Y max_capacitance 0.04104 -> 0.03367 (x 0.8203)"
+   ]
+  },
+  "a222oi_2": {
+   "class": "sky130_faster resized",
+   "layout": "B2.2",
+   "timing": {
+    "file": "a222oi_2/tt_025C_1v80_ccsnoise/result.json",
+    "sha256": "d3c8893286abe8c046a05a16451a5303f9248959ece36724b616e5cc77802b84",
+    "stimulus": "both edges",
+    "netlist_sha256": "5087191cad58c8b54bac9e151b650736a35cbe58755cee85465764725c3fb5da",
+    "gds_sha256": "e8db38f10cf75cd73e5423514a0476c8b0d1cf345d2ed4ec81ce9b5bdab087fc"
+   },
+   "mpw": null,
+   "power": {
+    "file": "libB2/a222oi_2/tt_025C_1v80_ccsnoise.json",
+    "sha256": "4463fb0ec804d8e9bc6caa3e28473ee65452c78aa2101cae41086e8aeac4b845"
+   },
+   "leakage": {
+    "file": "libB2/a222oi_2/tt_025C_1v80_ccsnoise.json",
+    "sha256": "b488bd5775864ee12fff57e4249766f57b67463e09887132e6770feaea9b660f"
+   },
+   "log": [
+    "cell_leakage_power 0.23293 -> 0.23293",
+    "Y max_capacitance 0.0569 -> 0.05409 (x 0.9507)"
+   ]
+  },
+  "a22o_1": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "a22o_2": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "a22o_4": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "a22oi_1": {
+   "class": "sky130_faster resized",
+   "layout": "B2.2",
+   "timing": {
+    "file": "a22oi_1/tt_025C_1v80_ccsnoise/result.json",
+    "sha256": "21ca348bf9437b7083e4ab252017259eea7d60177bf15a5bfae448616b8ad5d6",
+    "stimulus": "both edges",
+    "netlist_sha256": "9ba8c531006eedad5c01f9bd3bf6c41d02d64bf3aa3971bd7d641bb7f35b2f33",
+    "gds_sha256": "85599f3a631930cc9e6f43244cdf45a641deb0a1697e92aafc29223e44d5dd01"
+   },
+   "mpw": null,
+   "power": {
+    "file": "libB2/a22oi_1/tt_025C_1v80_ccsnoise.json",
+    "sha256": "eddb906560746d8b4de43172824809f02c477c2f2a3b05080d8f35493d2195d0"
+   },
+   "leakage": {
+    "file": "libB2/a22oi_1/tt_025C_1v80_ccsnoise.json",
+    "sha256": "267018523facbe8fb716e0787ac18de73f5113864184d98393bbb782e60893d2"
+   },
+   "log": [
+    "cell_leakage_power 0.05651 -> 0.05651",
+    "Y max_capacitance 0.07328 -> 0.06515 (x 0.8891)"
+   ]
+  },
+  "a22oi_2": {
+   "class": "sky130_faster resized",
+   "layout": "B2.2",
+   "timing": {
+    "file": "a22oi_2/tt_025C_1v80_ccsnoise/result.json",
+    "sha256": "753c713b8d3d523ba25f40412ab9c8132386288f05d3dcb2b884a34487afe652",
+    "stimulus": "both edges",
+    "netlist_sha256": "4c313e84a1d1ffd4eb9c9b871ec07f33d36db4c2f6323fe7bb2f193eada069db",
+    "gds_sha256": "e72c7ada539fb319265fb157c5ba0854c81aae38cbc62b989206a3ecd579b7d2"
+   },
+   "mpw": null,
+   "power": {
+    "file": "libB2/a22oi_2/tt_025C_1v80_ccsnoise.json",
+    "sha256": "bedd356cfde9e4aba56ff85cfee4c6c287a12cdee6af705b76d36edbf8acb7b0"
+   },
+   "leakage": {
+    "file": "libB2/a22oi_2/tt_025C_1v80_ccsnoise.json",
+    "sha256": "fbf69b91a889bf2e89a5c6656e7592c6b25ae5687efb74b16978b3594dab2f11"
+   },
+   "log": [
+    "cell_leakage_power 0.11301 -> 0.11301",
+    "Y max_capacitance 0.11135 -> 0.10678 (x 0.9590)"
+   ]
+  },
+  "a22oi_4": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "a2bb2o_1": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "a2bb2o_2": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "a2bb2o_4": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "a2bb2oi_1": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "a2bb2oi_2": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "a2bb2oi_4": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "a311o_1": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "a311o_2": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "a311o_4": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "a311oi_1": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "a311oi_2": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "a311oi_4": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "a31o_1": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "a31o_2": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "a31o_4": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "a31oi_1": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "a31oi_2": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "a31oi_4": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "a32o_1": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "a32o_2": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "a32o_4": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "a32oi_1": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "a32oi_2": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "a32oi_4": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "a41o_1": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "a41o_2": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "a41o_4": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "a41oi_1": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "a41oi_2": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "a41oi_4": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "and2_1": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "and2_2": {
+   "class": "sky130_faster hand-drawn",
+   "layout": "B2.5",
+   "timing": {
+    "file": "and2_2/tt_025C_1v80_ccsnoise/result.json",
+    "sha256": "4569efa4c32d69d45c97b122a4859ae294acc48451de2d03b42182b1e0794981",
+    "stimulus": "both edges",
+    "netlist_sha256": "a5e62902805a7611cf6c1e5b08d2e3d28964ddd4a0b142230f5bb339ee7d10d0",
+    "gds_sha256": "ed284cc3b2fa6933b81673cca9c1cae0cd0ad27b8d9c8f2bc05a732547e386c2"
+   },
+   "mpw": null,
+   "power": {
+    "file": "b25/and2_2/tt_025C_1v80_ccsnoise.json",
+    "sha256": "2aea968c45aa327efc4e20b97a351ebd27baa091cdfe9fec50df36d552771926"
+   },
+   "leakage": "in power file",
+   "log": [
+    "cell_leakage_power 0.19146 -> 0.19146",
+    "X max_capacitance 0.29913 -> 0.27833 (x 0.9305)"
+   ]
+  },
+  "and2_4": {
+   "class": "sky130_faster hand-drawn",
+   "layout": "B2.5",
+   "timing": {
+    "file": "and2_4/tt_025C_1v80_ccsnoise/result.json",
+    "sha256": "35ec753773f72d500cf6fa2fdebf22eef85a8305514c61f848300eca1ef90fb8",
+    "stimulus": "both edges",
+    "netlist_sha256": "d9b55763ac2287e7673fbe8a7bbda430dfab5ea570302812b0c3273791237e11",
+    "gds_sha256": "0446acf0cd54a2732aa45caa1dd2da952fb1e0f3960b1dd7845262d374e0abfc"
+   },
+   "mpw": null,
+   "power": {
+    "file": "b25/and2_4/tt_025C_1v80_ccsnoise.json",
+    "sha256": "01e60c562090edf2733dd0e744064eccba0e68835b22e48cb0d658e795d7b421"
+   },
+   "leakage": "in power file",
+   "log": [
+    "cell_leakage_power 0.38446 -> 0.38446",
+    "X max_capacitance 0.5535 -> 0.52070 (x 0.9407)"
+   ]
+  },
+  "and2b_1": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "and2b_2": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "and2b_4": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "and3_1": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "and3_2": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "and3_4": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "and3b_1": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "and3b_2": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "and3b_4": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "and4_1": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "and4_2": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "and4_4": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "and4b_1": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "and4b_2": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "and4b_4": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "and4bb_1": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "and4bb_2": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "and4bb_4": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "buf_16": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "buf_1": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "buf_2": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "buf_4": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "buf_8": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "bufbuf_16": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "bufbuf_8": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "bufinv_16": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "bufinv_8": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "clkbuf_16": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "clkbuf_1": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "clkbuf_2": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "clkbuf_4": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "clkbuf_8": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "clkdlyinv3sd1_1": {
+   "class": "SkyWater cell",
+   "source": "B2.6 build (stock layout)",
+   "timing": {
+    "file": "clkdlyinv3sd1_1/tt_025C_1v80_ccsnoise/result.json",
+    "sha256": "6c6724ddbac6e6ad033311e20e003cef490bd94e516e36adfae795fa0a76142e"
+   },
+   "power": {
+    "file": "stock/clkdlyinv3sd1_1/tt_025C_1v80_ccsnoise.json",
+    "sha256": "16f54e50a78327926221a598743f94ced0ebaddc981c98eea88322ebce2ea968"
+   },
+   "log": [
+    "cell_leakage_power 0.35461 -> 0.48661",
+    "Y max_capacitance 0.15811 -> 0.13429 (x 0.8494)"
+   ]
+  },
+  "clkdlyinv3sd2_1": {
+   "class": "SkyWater cell",
+   "source": "B2.6 build (stock layout)",
+   "timing": {
+    "file": "clkdlyinv3sd2_1/tt_025C_1v80_ccsnoise/result.json",
+    "sha256": "a0541130f743772f41632defb2fbcd8f74a8046da9633e3d410c0639516aa92b"
+   },
+   "power": {
+    "file": "stock/clkdlyinv3sd2_1/tt_025C_1v80_ccsnoise.json",
+    "sha256": "c0566209337effa4ece0435c98bc6db088dc86faa939b9a94db8654966e13772"
+   },
+   "log": [
+    "cell_leakage_power 0.2997 -> 0.23404",
+    "Y max_capacitance 0.15804 -> 0.13435 (x 0.8501)"
+   ]
+  },
+  "clkdlyinv3sd3_1": {
+   "class": "SkyWater cell",
+   "source": "B2.6 build (stock layout)",
+   "timing": {
+    "file": "clkdlyinv3sd3_1/tt_025C_1v80_ccsnoise/result.json",
+    "sha256": "3478966dd1ffc1f524e4e3d044a0028d17e5038925688cad8d3d1a9445fcac71"
+   },
+   "power": {
+    "file": "stock/clkdlyinv3sd3_1/tt_025C_1v80_ccsnoise.json",
+    "sha256": "8d5d76374e1e4fd0fafd93284793ccfba40b93986fa71e6896e6f8c07628ca35"
+   },
+   "log": [
+    "cell_leakage_power 0.29968 -> 0.23452",
+    "Y max_capacitance 0.15802 -> 0.13441 (x 0.8506)"
+   ]
+  },
+  "clkdlyinv5sd1_1": {
+   "class": "SkyWater cell",
+   "source": "B2.6 build (stock layout)",
+   "timing": {
+    "file": "clkdlyinv5sd1_1/tt_025C_1v80_ccsnoise/result.json",
+    "sha256": "793b0b28070205aadc32c58ee570af50fd4dec8f11b7471f30afe96bd35ad0c3"
+   },
+   "power": {
+    "file": "stock/clkdlyinv5sd1_1/tt_025C_1v80_ccsnoise.json",
+    "sha256": "4e1bd7c9dd72ca07a3c6e2de223d1c6e2ed896b46dbd86ec879d9b34acb27c8e"
+   },
+   "log": [
+    "cell_leakage_power 0.31105 -> 0.99251",
+    "Y max_capacitance 0.15343 -> 0.13147 (x 0.8569)"
+   ]
+  },
+  "clkdlyinv5sd2_1": {
+   "class": "SkyWater cell",
+   "source": "B2.6 build (stock layout)",
+   "timing": {
+    "file": "clkdlyinv5sd2_1/tt_025C_1v80_ccsnoise/result.json",
+    "sha256": "924a474e96fe22ef561b8fb752b9a30f20e378168869a582a151aa3f9a3c5618"
+   },
+   "power": {
+    "file": "stock/clkdlyinv5sd2_1/tt_025C_1v80_ccsnoise.json",
+    "sha256": "e437db1ee91f09383fa2ba0a001363ff47148bbe98bba43a51e8f10dfc314af6"
+   },
+   "log": [
+    "cell_leakage_power 0.13196 -> 0.23481",
+    "Y max_capacitance 0.15335 -> 0.13156 (x 0.8579)"
+   ]
+  },
+  "clkdlyinv5sd3_1": {
+   "class": "SkyWater cell",
+   "source": "B2.6 build (stock layout)",
+   "timing": {
+    "file": "clkdlyinv5sd3_1/tt_025C_1v80_ccsnoise/result.json",
+    "sha256": "57d6494d9aa47a80189b8dcd0e24709c80a70f37a327f16af2734475a4bfeae8"
+   },
+   "power": {
+    "file": "stock/clkdlyinv5sd3_1/tt_025C_1v80_ccsnoise.json",
+    "sha256": "6a4e8f0fe2bdb6ce12a8897806ad54eec6e83c84b95062eed22519b05fd53b58"
+   },
+   "log": [
+    "cell_leakage_power 0.13203 -> 0.23625",
+    "Y max_capacitance 0.15335 -> 0.13166 (x 0.8586)"
+   ]
+  },
+  "clkinv_16": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "clkinv_1": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "clkinv_2": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "clkinv_4": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "clkinv_8": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "conb_1": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "decap_4": {
+   "class": "SkyWater cell",
+   "source": "B2.6 build (stock layout)",
+   "timing": null,
+   "power": {
+    "file": "stock/decap_4/tt_025C_1v80_ccsnoise.json",
+    "sha256": "45ca7789594a593b4653cbb8f277785519cced0c9e8ebe953d12b39fa77e0ab5"
+   },
+   "log": []
+  },
+  "decap_8": {
+   "class": "SkyWater cell",
+   "source": "B2.6 build (stock layout)",
+   "timing": null,
+   "power": {
+    "file": "stock/decap_8/tt_025C_1v80_ccsnoise.json",
+    "sha256": "56ece5e1f3017860ff4f01771129ca326af204e5ae6a2bc26bb0bc702e86f1be"
+   },
+   "log": []
+  },
+  "dfbbn_1": {
+   "class": "SkyWater cell",
+   "source": "SkyWater shipped data (not re-characterized)",
+   "note": "kept as in the stock Spectre library"
+  },
+  "dfbbn_2": {
+   "class": "SkyWater cell",
+   "source": "SkyWater shipped data (not re-characterized)",
+   "note": "kept as in the stock Spectre library"
+  },
+  "dfbbp_1": {
+   "class": "SkyWater cell",
+   "source": "SkyWater shipped data (not re-characterized)",
+   "note": "kept as in the stock Spectre library"
+  },
+  "dfrbp_1": {
+   "class": "SkyWater cell",
+   "source": "SkyWater shipped data (not re-characterized)",
+   "note": "kept as in the stock Spectre library"
+  },
+  "dfrbp_2": {
+   "class": "SkyWater cell",
+   "source": "SkyWater shipped data (not re-characterized)",
+   "note": "kept as in the stock Spectre library"
+  },
+  "dfrtn_1": {
+   "class": "SkyWater cell",
+   "source": "SkyWater shipped data (not re-characterized)",
+   "note": "kept as in the stock Spectre library"
+  },
+  "dfrtp_1": {
+   "class": "SkyWater cell",
+   "source": "SkyWater shipped data (not re-characterized)",
+   "note": "kept as in the stock Spectre library"
+  },
+  "dfrtp_2": {
+   "class": "SkyWater cell",
+   "source": "SkyWater shipped data (not re-characterized)",
+   "note": "kept as in the stock Spectre library"
+  },
+  "dfrtp_4": {
+   "class": "SkyWater cell",
+   "source": "SkyWater shipped data (not re-characterized)",
+   "note": "kept as in the stock Spectre library"
+  },
+  "dfsbp_1": {
+   "class": "SkyWater cell",
+   "source": "SkyWater shipped data (not re-characterized)",
+   "note": "kept as in the stock Spectre library"
+  },
+  "dfsbp_2": {
+   "class": "SkyWater cell",
+   "source": "SkyWater shipped data (not re-characterized)",
+   "note": "kept as in the stock Spectre library"
+  },
+  "dfstp_1": {
+   "class": "SkyWater cell",
+   "source": "SkyWater shipped data (not re-characterized)",
+   "note": "kept as in the stock Spectre library"
+  },
+  "dfstp_2": {
+   "class": "SkyWater cell",
+   "source": "SkyWater shipped data (not re-characterized)",
+   "note": "kept as in the stock Spectre library"
+  },
+  "dfstp_4": {
+   "class": "SkyWater cell",
+   "source": "SkyWater shipped data (not re-characterized)",
+   "note": "kept as in the stock Spectre library"
+  },
+  "dfxbp_1": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "dfxbp_2": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "dfxtp_1": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "dfxtp_2": {
+   "class": "sky130_faster hand-drawn",
+   "layout": "B2.5",
+   "timing": {
+    "file": "dfxtp_2/tt_025C_1v80_ccsnoise/result.json",
+    "sha256": "f2c28a8bb1cc7587c257041dfe32df2e5ec2c99fa65487d9f82d91aa127ccea5",
+    "stimulus": "both edges",
+    "netlist_sha256": "df3ec2cdfe7e02c83f9fe0774080a50aeb1d25714d45b136ccb7f36fb9069750",
+    "gds_sha256": "a4c0a725cd87e4962053585fb01ec3f99ef1f130f02239625a78c77c1ad70b35"
+   },
+   "mpw": {
+    "file": "dfxtp_2/tt_025C_1v80_ccsnoise/mpw.json",
+    "sha256": "9e0c7be0822f192ea0f4372900da041fa7cc99847f7453b255bc981122d8e807"
+   },
+   "power": {
+    "file": "b25/dfxtp_2/tt_025C_1v80_ccsnoise.json",
+    "sha256": "08df56328d6509d297465e0acc4fe42ade9f3d45185ca29a3db0f51b725e75eb"
+   },
+   "leakage": "in power file",
+   "log": [
+    "cell_leakage_power 1.04019 -> 1.04019",
+    "Q max_capacitance 0.305 -> 0.28671 (x 0.9400)"
+   ]
+  },
+  "dfxtp_4": {
+   "class": "sky130_faster hand-drawn",
+   "layout": "B2.5",
+   "timing": {
+    "file": "dfxtp_4/tt_025C_1v80_ccsnoise/result.json",
+    "sha256": "fb36e3590bb23112225eba5880bc15a04f18f123b78a64e754d92cdb63d2b39c",
+    "stimulus": "both edges",
+    "netlist_sha256": "46b82c63f5d12aef5165758099b2c1e0a4309155dcbe045ece7b063bf624b3a4",
+    "gds_sha256": "eb0cff4f489d6cd336628241fded04b8d6dc84bbdb9bdb37f01342400471d55b"
+   },
+   "mpw": {
+    "file": "dfxtp_4/tt_025C_1v80_ccsnoise/mpw.json",
+    "sha256": "b5ed9d531c53e586b7a23e60074b8c88652b7262337b3edfa7f117f910473681"
+   },
+   "power": {
+    "file": "b25/dfxtp_4/tt_025C_1v80_ccsnoise.json",
+    "sha256": "772a15ed4da6aeb3c2a53cd599fe3e2f087bf22c0d7879612593ae05193afd99"
+   },
+   "leakage": "in power file",
+   "log": [
+    "cell_leakage_power 1.60014 -> 1.60014",
+    "Q max_capacitance 0.56208 -> 0.54185 (x 0.9640)"
+   ]
+  },
+  "diode_2": {
+   "class": "SkyWater cell",
+   "source": "B2.3 Spectre measurement (pin capacitance, DC leakage; no arcs), B2.5 group kept"
+  },
+  "dlclkp_1": {
+   "class": "SkyWater cell",
+   "source": "SkyWater shipped data (not re-characterized)",
+   "note": "kept as in the stock Spectre library"
+  },
+  "dlclkp_2": {
+   "class": "SkyWater cell",
+   "source": "SkyWater shipped data (not re-characterized)",
+   "note": "kept as in the stock Spectre library"
+  },
+  "dlclkp_4": {
+   "class": "SkyWater cell",
+   "source": "SkyWater shipped data (not re-characterized)",
+   "note": "kept as in the stock Spectre library"
+  },
+  "dlrbn_1": {
+   "class": "SkyWater cell",
+   "source": "SkyWater shipped data (not re-characterized)",
+   "note": "kept as in the stock Spectre library"
+  },
+  "dlrbn_2": {
+   "class": "SkyWater cell",
+   "source": "SkyWater shipped data (not re-characterized)",
+   "note": "kept as in the stock Spectre library"
+  },
+  "dlrbp_1": {
+   "class": "SkyWater cell",
+   "source": "SkyWater shipped data (not re-characterized)",
+   "note": "kept as in the stock Spectre library"
+  },
+  "dlrbp_2": {
+   "class": "SkyWater cell",
+   "source": "SkyWater shipped data (not re-characterized)",
+   "note": "kept as in the stock Spectre library"
+  },
+  "dlrtn_1": {
+   "class": "SkyWater cell",
+   "source": "SkyWater shipped data (not re-characterized)",
+   "note": "kept as in the stock Spectre library"
+  },
+  "dlrtn_2": {
+   "class": "SkyWater cell",
+   "source": "SkyWater shipped data (not re-characterized)",
+   "note": "kept as in the stock Spectre library"
+  },
+  "dlrtn_4": {
+   "class": "SkyWater cell",
+   "source": "SkyWater shipped data (not re-characterized)",
+   "note": "kept as in the stock Spectre library"
+  },
+  "dlrtp_1": {
+   "class": "SkyWater cell",
+   "source": "SkyWater shipped data (not re-characterized)",
+   "note": "kept as in the stock Spectre library"
+  },
+  "dlrtp_2": {
+   "class": "SkyWater cell",
+   "source": "SkyWater shipped data (not re-characterized)",
+   "note": "kept as in the stock Spectre library"
+  },
+  "dlrtp_4": {
+   "class": "SkyWater cell",
+   "source": "SkyWater shipped data (not re-characterized)",
+   "note": "kept as in the stock Spectre library"
+  },
+  "dlxbn_1": {
+   "class": "SkyWater cell",
+   "source": "SkyWater shipped data (not re-characterized)",
+   "note": "kept as in the stock Spectre library"
+  },
+  "dlxbn_2": {
+   "class": "SkyWater cell",
+   "source": "SkyWater shipped data (not re-characterized)",
+   "note": "kept as in the stock Spectre library"
+  },
+  "dlxbp_1": {
+   "class": "SkyWater cell",
+   "source": "SkyWater shipped data (not re-characterized)",
+   "note": "kept as in the stock Spectre library"
+  },
+  "dlxtn_1": {
+   "class": "SkyWater cell",
+   "source": "SkyWater shipped data (not re-characterized)",
+   "note": "kept as in the stock Spectre library"
+  },
+  "dlxtn_2": {
+   "class": "SkyWater cell",
+   "source": "SkyWater shipped data (not re-characterized)",
+   "note": "kept as in the stock Spectre library"
+  },
+  "dlxtn_4": {
+   "class": "SkyWater cell",
+   "source": "SkyWater shipped data (not re-characterized)",
+   "note": "kept as in the stock Spectre library"
+  },
+  "dlxtp_1": {
+   "class": "SkyWater cell",
+   "source": "SkyWater shipped data (not re-characterized)",
+   "note": "kept as in the stock Spectre library"
+  },
+  "dlygate4sd1_1": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "dlygate4sd2_1": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "dlygate4sd3_1": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "dlymetal6s2s_1": {
+   "class": "SkyWater cell",
+   "source": "B2.6 build (stock layout)",
+   "timing": {
+    "file": "dlymetal6s2s_1/tt_025C_1v80_ccsnoise/result.json",
+    "sha256": "7391a1af5b0416b7748dc8622e09648fc52a7d321230de938bc3138973e40de4"
+   },
+   "power": {
+    "file": "stock/dlymetal6s2s_1/tt_025C_1v80_ccsnoise.json",
+    "sha256": "10f4bf3bd5b095ed0c12c4a58e88f9d18dd4b1490d59017da2389cd47aa90bed"
+   },
+   "log": [
+    "cell_leakage_power 0.58322 -> 0.39291",
+    "X max_capacitance 0.15895 -> 0.12493 (x 0.7860)"
+   ]
+  },
+  "dlymetal6s4s_1": {
+   "class": "SkyWater cell",
+   "source": "B2.6 build (stock layout)",
+   "timing": {
+    "file": "dlymetal6s4s_1/tt_025C_1v80_ccsnoise/result.json",
+    "sha256": "a2eac6c6c41c567c4b6365dcb40d5d0afc3abedb31ae68cb94ecf461913aff24"
+   },
+   "power": {
+    "file": "stock/dlymetal6s4s_1/tt_025C_1v80_ccsnoise.json",
+    "sha256": "7ca651e8d4c746639c57067f48efad845153082b268b0e4f84eac6cebfb57b2e"
+   },
+   "log": [
+    "cell_leakage_power 0.58322 -> 0.39291",
+    "X max_capacitance 0.15868 -> 0.12886 (x 0.8121)"
+   ]
+  },
+  "dlymetal6s6s_1": {
+   "class": "SkyWater cell",
+   "source": "B2.6 build (stock layout)",
+   "timing": {
+    "file": "dlymetal6s6s_1/tt_025C_1v80_ccsnoise/result.json",
+    "sha256": "dd56e795501cb833abc82ea155b33d4e4bdf5f4bb648164cdcfda6cbac1793c8"
+   },
+   "power": {
+    "file": "stock/dlymetal6s6s_1/tt_025C_1v80_ccsnoise.json",
+    "sha256": "fa94738591a1dcfceedca74ccd01f3696e53dbaa9db6708c2cc0ae0b64885c5c"
+   },
+   "log": [
+    "cell_leakage_power 0.58322 -> 0.39291",
+    "X max_capacitance 0.16024 -> 0.12806 (x 0.7992)"
+   ]
+  },
+  "ebufn_1": {
+   "class": "SkyWater cell",
+   "source": "SkyWater shipped data (not re-characterized)",
+   "note": "kept as in the stock Spectre library"
+  },
+  "ebufn_2": {
+   "class": "SkyWater cell",
+   "source": "SkyWater shipped data (not re-characterized)",
+   "note": "kept as in the stock Spectre library"
+  },
+  "ebufn_4": {
+   "class": "SkyWater cell",
+   "source": "SkyWater shipped data (not re-characterized)",
+   "note": "kept as in the stock Spectre library"
+  },
+  "ebufn_8": {
+   "class": "SkyWater cell",
+   "source": "SkyWater shipped data (not re-characterized)",
+   "note": "kept as in the stock Spectre library"
+  },
+  "edfxbp_1": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "edfxtp_1": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "einvn_1": {
+   "class": "SkyWater cell",
+   "source": "SkyWater shipped data (not re-characterized)",
+   "note": "kept as in the stock Spectre library"
+  },
+  "einvn_2": {
+   "class": "SkyWater cell",
+   "source": "SkyWater shipped data (not re-characterized)",
+   "note": "kept as in the stock Spectre library"
+  },
+  "einvn_4": {
+   "class": "SkyWater cell",
+   "source": "SkyWater shipped data (not re-characterized)",
+   "note": "kept as in the stock Spectre library"
+  },
+  "einvn_8": {
+   "class": "SkyWater cell",
+   "source": "SkyWater shipped data (not re-characterized)",
+   "note": "kept as in the stock Spectre library"
+  },
+  "einvp_1": {
+   "class": "SkyWater cell",
+   "source": "SkyWater shipped data (not re-characterized)",
+   "note": "kept as in the stock Spectre library"
+  },
+  "einvp_2": {
+   "class": "SkyWater cell",
+   "source": "SkyWater shipped data (not re-characterized)",
+   "note": "kept as in the stock Spectre library"
+  },
+  "einvp_4": {
+   "class": "SkyWater cell",
+   "source": "SkyWater shipped data (not re-characterized)",
+   "note": "kept as in the stock Spectre library"
+  },
+  "einvp_8": {
+   "class": "SkyWater cell",
+   "source": "SkyWater shipped data (not re-characterized)",
+   "note": "kept as in the stock Spectre library"
+  },
+  "fa_1": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "fa_2": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "fa_4": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "fah_1": {
+   "class": "SkyWater cell",
+   "source": "B2.6 build (stock layout)",
+   "timing": {
+    "file": "fah_1/tt_025C_1v80_ccsnoise/result.json",
+    "sha256": "a0d71d659929106761506ae1676020656f9a4e52b409f510fd8a8cd3a8b67976"
+   },
+   "power": {
+    "file": "stock/fah_1/tt_025C_1v80_ccsnoise.json",
+    "sha256": "2fdb055d1a9f7550357e7d6529009552f31216a180a58b8a24629cc50ead2e69"
+   },
+   "log": [
+    "cell_leakage_power 0.4645 -> 5.15742",
+    "COUT max_capacitance 0.11312 -> 0.11315 (x 1.0003)",
+    "SUM max_capacitance 0.13022 -> 0.12465 (x 0.9572)"
+   ]
+  },
+  "fah_2": {
+   "class": "SkyWater cell",
+   "source": "B2.6 build (stock layout)",
+   "timing": {
+    "file": "fah_2/tt_025C_1v80_ccsnoise/result.json",
+    "sha256": "1516ad3d4c7a3c621c29bd2f029181d0a1d0da2a43f0c876d6ff652752a4dacf"
+   },
+   "power": {
+    "file": "stock/fah_2/tt_025C_1v80_ccsnoise.json",
+    "sha256": "f2433d5f9066b579afbd84344709b4dedc73e5f1b80171fa3d4e65a06df701c1"
+   },
+   "log": [
+    "cell_leakage_power 0.58478 -> 5.39513",
+    "COUT max_capacitance 0.23399 -> 0.21746 (x 0.9294)",
+    "SUM max_capacitance 0.24219 -> 0.24664 (x 1.0184)"
+   ]
+  },
+  "fah_4": {
+   "class": "SkyWater cell",
+   "source": "B2.6 build (stock layout)",
+   "timing": {
+    "file": "fah_4/tt_025C_1v80_ccsnoise/result.json",
+    "sha256": "04bfa0ddcbdf74e0642b3896cdd37991384391cca6fe8b2a6a66b014fb1eed45"
+   },
+   "power": {
+    "file": "stock/fah_4/tt_025C_1v80_ccsnoise.json",
+    "sha256": "6437df7810658407269f30bd5ed363d77815f53e549d096440c49cce6b980014"
+   },
+   "log": [
+    "cell_leakage_power 0.49838 -> 5.87062",
+    "COUT max_capacitance 0.37828 -> 0.40129 (x 1.0608)",
+    "SUM max_capacitance 0.49306 -> 0.48319 (x 0.9800)"
+   ]
+  },
+  "fahcin_1": {
+   "class": "SkyWater cell",
+   "source": "B2.6 build (stock layout)",
+   "timing": {
+    "file": "fahcin_1/tt_025C_1v80_ccsnoise/result.json",
+    "sha256": "8dde2de4b9af79b1aa32d8c878af39816985f98c3e91e3036ccd6d9007252d11"
+   },
+   "power": {
+    "file": "stock/fahcin_1/tt_025C_1v80_ccsnoise.json",
+    "sha256": "8fa1fcc1f4b4f24fff4ee5cd54d49684ec0e1478ae4a61c4d81504329132084c"
+   },
+   "log": [
+    "cell_leakage_power 0.57877 -> 5.1574",
+    "COUT max_capacitance 0.06089 -> 0.05890 (x 0.9673)",
+    "SUM max_capacitance 0.15116 -> 0.12965 (x 0.8577)"
+   ]
+  },
+  "fahcon_1": {
+   "class": "SkyWater cell",
+   "source": "B2.6 build (stock layout)",
+   "timing": {
+    "file": "fahcon_1/tt_025C_1v80_ccsnoise/result.json",
+    "sha256": "4e52f2fa53812427d5554af691d5dd48e8d45b6d8255cba7d3cbcda2b39a1ca8"
+   },
+   "power": {
+    "file": "stock/fahcon_1/tt_025C_1v80_ccsnoise.json",
+    "sha256": "4f5931079cc1e2908cd6997e92e96ccfea920b7823e3cad18d6f11d2ccda4c1a"
+   },
+   "log": [
+    "cell_leakage_power 0.50017 -> 5.15742",
+    "internal_power ('hidden', 'A', None, None): no non-sensitizing assignment for hidden power of A when None, shipped kept",
+    "internal_power ('hidden', 'B', None, None): no non-sensitizing assignment for hidden power of B when None, shipped kept",
+    "internal_power ('hidden', 'CI', None, None): no non-sensitizing assignment for hidden power of CI when None, shipped kept",
+    "COUT_N max_capacitance 0.06554 -> 0.06339 (x 0.9672)",
+    "SUM max_capacitance 0.14949 -> 0.12763 (x 0.8538)"
+   ]
+  },
+  "ha_1": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "ha_2": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "ha_4": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "inv_16": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "inv_1": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "inv_2": {
+   "class": "sky130_faster hand-drawn",
+   "layout": "B2.5",
+   "timing": {
+    "file": "inv_2/tt_025C_1v80_ccsnoise/result.json",
+    "sha256": "e107993915d913e38d14551e8a6f5ec770953692b34f122d97612fb51b828a27",
+    "stimulus": "both edges",
+    "netlist_sha256": "45d46d5d4bbeb299b19451f63bac517429299209b371de7a43c766f7c29ab320",
+    "gds_sha256": "a77c6ed38327b83c8c77cc06a5f14253d8e6721148f42866bd6c8dc79a489027"
+   },
+   "mpw": null,
+   "power": {
+    "file": "b25/inv_2/tt_025C_1v80_ccsnoise.json",
+    "sha256": "2cab332b45592920fda2ad07557341f30bdceb9262b8f606473747f3c8097907"
+   },
+   "leakage": "in power file",
+   "log": [
+    "cell_leakage_power 0.09846 -> 0.09846",
+    "Y max_capacitance 0.32987 -> 0.28917 (x 0.8766)"
+   ]
+  },
+  "inv_4": {
+   "class": "sky130_faster hand-drawn",
+   "layout": "B2.2",
+   "timing": {
+    "file": "inv_4/tt_025C_1v80_ccsnoise/result.json",
+    "sha256": "eee97521d0ea93e3787389fe129092dd3b27dc4a859eeb92bf497142871775d9",
+    "stimulus": "both edges",
+    "netlist_sha256": "dfbf648809ffa00f90ef08273cc683ca1e86205da17c6a8eef31f3d0d2bd9923",
+    "gds_sha256": "5343a709db0ecd209130dea3bbe66ca71a02e58b8e169a2849597496e85dfd87"
+   },
+   "mpw": null,
+   "power": {
+    "file": "libB2/inv_4/tt_025C_1v80_ccsnoise.json",
+    "sha256": "8ce8bc596127743f51b39c30b81ae10ddb8ebedddbcfa133e1e381f6833aa314"
+   },
+   "leakage": {
+    "file": "libB2/inv_4/tt_025C_1v80_ccsnoise.json",
+    "sha256": "be2c47030a6cf5c6c8493f7416ecc43aea142a164e3c05c43e107c595414ea26"
+   },
+   "log": [
+    "cell_leakage_power 0.20132 -> 0.20132",
+    "Y max_capacitance 0.58727 -> 0.54775 (x 0.9327)"
+   ]
+  },
+  "inv_8": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "maj3_1": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "maj3_2": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "maj3_4": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "mux2_1": {
+   "class": "sky130_faster resized",
+   "layout": "B2.2",
+   "timing": {
+    "file": "mux2_1/tt_025C_1v80_ccsnoise/result.json",
+    "sha256": "ad634a507a9e85b4f7916f3acae95218eaaca0ba57bde66ec07caafde47b39c4",
+    "stimulus": "both edges",
+    "netlist_sha256": "3e547fb69f9dda435ee2b471358efc04f3f4e2e2e79332cd08a4e6740d184475",
+    "gds_sha256": "38ec51134259d4daa4be1840aae3eaca0cb5b852c4759fe3456ad6598ff8ab98"
+   },
+   "mpw": null,
+   "power": {
+    "file": "libB2/mux2_1/tt_025C_1v80_ccsnoise.json",
+    "sha256": "b81142b0e4443e681021667f5f2b631d125bc0a3f8fdfa250d85421e707a2f40"
+   },
+   "leakage": {
+    "file": "libB2/mux2_1/tt_025C_1v80_ccsnoise.json",
+    "sha256": "65dcaf8742230cb14b244eab5aec4ad8d6ee90962e27dde1c3e8b50d2c38850b"
+   },
+   "log": [
+    "cell_leakage_power 0.23 -> 0.23",
+    "X max_capacitance 0.13766 -> 0.13244 (x 0.9621)"
+   ]
+  },
+  "mux2_2": {
+   "class": "sky130_faster resized",
+   "layout": "B2.2",
+   "timing": {
+    "file": "mux2_2/tt_025C_1v80_ccsnoise/result.json",
+    "sha256": "2f5fc77f705f5dcbf4bb0e7155abe8f3ead937f76c6696911824c5bb99d084ea",
+    "stimulus": "both edges",
+    "netlist_sha256": "2d732a5fb8f57e1ceff9151b6230c25fde2b3fcd95f266f610020debfa6543cd",
+    "gds_sha256": "d4875457a2a764990059ba47b066933d571df55f4ab88b3ce5910694971cfcc1"
+   },
+   "mpw": null,
+   "power": {
+    "file": "libB2/mux2_2/tt_025C_1v80_ccsnoise.json",
+    "sha256": "6538db5182f3bb178c9140094a5e4216a73d1b10e32b3cf3065cd6c1e7c34734"
+   },
+   "leakage": {
+    "file": "libB2/mux2_2/tt_025C_1v80_ccsnoise.json",
+    "sha256": "a0def5c8810300bf52404d4e852fb3959cb21164f2656c5303e84a378a8755ee"
+   },
+   "log": [
+    "cell_leakage_power 0.4644 -> 0.4644",
+    "X max_capacitance 0.23475 -> 0.21117 (x 0.8995)"
+   ]
+  },
+  "mux2_4": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "mux2i_1": {
+   "class": "sky130_faster resized",
+   "layout": "B2.2",
+   "timing": {
+    "file": "mux2i_1/tt_025C_1v80_ccsnoise/result.json",
+    "sha256": "8a1f090ea3f37cf20b6ca4b974d57c724a3dce2898398acf0f5dd550e3503fe5",
+    "stimulus": "each output edge in its own transient from the DC state (input rise and input fall are two runs; one input edge at 0.3 ns)",
+    "netlist_sha256": "406cc450ffaeea625c6cead15b34ac0a27b105dae292517cd7ef277595d1b1df",
+    "gds_sha256": "875d3e6cf67572901c7932d85eec8323e168da2558950e2938127ef6882e8bf0"
+   },
+   "mpw": null,
+   "power": {
+    "file": "libB2/mux2i_1/tt_025C_1v80_ccsnoise.json",
+    "sha256": "27ce76b1161cd7bced19373da875a9d6f2663e0a3c35a0d5894a67db77bfe867"
+   },
+   "leakage": {
+    "file": "libB2/mux2i_1/tt_025C_1v80_ccsnoise.json",
+    "sha256": "a3ef8647782546b935bfc41e25344320a1cf20c3d9aebd0ad1b5c88ead926db5"
+   },
+   "log": [
+    "cell_leakage_power 0.34564 -> 0.34564",
+    "Y max_capacitance 0.07737 -> 0.06456 (x 0.8344)"
+   ]
+  },
+  "mux2i_2": {
+   "class": "sky130_faster transmission-gate",
+   "layout": "B2.5",
+   "timing": {
+    "file": "mux2i_2/tt_025C_1v80_ccsnoise/result.json",
+    "sha256": "58073b77706ede90801de3f5742dad617889407f52a5e6674aeaa0369c5e878a",
+    "stimulus": "each output edge in its own transient from the DC state (input rise and input fall are two runs; one input edge at 0.3 ns)",
+    "netlist_sha256": "b8ab83fd575a1fd25b1022b41ecf5a42b2997b9bed5e5b563546d27c1afaf331",
+    "gds_sha256": "bfc974d24b76e878459512712f63d831a8a537f8ae237c07d03433bd9f09f10b"
+   },
+   "mpw": null,
+   "power": {
+    "file": "b25/mux2i_2/tt_025C_1v80_ccsnoise.json",
+    "sha256": "cf3f993493820fdd9cb8215a26bfc9212baf54376a5c3fda9be03ad58dcb3c2c"
+   },
+   "leakage": "in power file",
+   "log": [
+    "cell_leakage_power 0.33764 -> 0.33764",
+    "Y max_capacitance 0.14696 -> 0.14015 (x 0.9537)"
+   ]
+  },
+  "mux2i_4": {
+   "class": "sky130_faster transmission-gate",
+   "layout": "B2.5",
+   "timing": {
+    "file": "mux2i_4/tt_025C_1v80_ccsnoise/result.json",
+    "sha256": "c483fb04108b162299764bb5b31c8a56f9177e4fc3d69ba3d8d01fd74c41addd",
+    "stimulus": "each output edge in its own transient from the DC state (input rise and input fall are two runs; one input edge at 0.3 ns)",
+    "netlist_sha256": "261a09808fba0d7b621b859c66b4f3822a66e0147e8b32ece38d3ad7dfed00dc",
+    "gds_sha256": "cbd0e66206d0b0b26a07b9294dabfd992e03d18bdfb6dc65ed232d3095910ae3"
+   },
+   "mpw": null,
+   "power": {
+    "file": "b25/mux2i_4/tt_025C_1v80_ccsnoise.json",
+    "sha256": "0ab4b9c1f5d4baa681965f027ee62fed7727457b7b4b6ca37107c83faad713f5"
+   },
+   "leakage": "in power file",
+   "log": [
+    "cell_leakage_power 0.67527 -> 0.67527",
+    "Y max_capacitance 0.26017 -> 0.26530 (x 1.0197)"
+   ]
+  },
+  "mux4_1": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "mux4_2": {
+   "class": "sky130_faster transmission-gate",
+   "layout": "B2.5",
+   "timing": {
+    "file": "mux4_2/tt_025C_1v80_ccsnoise/result.json",
+    "sha256": "f95bcebdf5080bed02a5a424124b6a6fad4203ab98f8a8d3ff96d987740c40a0",
+    "stimulus": "each output edge in its own transient from the DC state (input rise and input fall are two runs; one input edge at 0.3 ns)",
+    "netlist_sha256": "0fb4f863746cbf31f98cb8fe9273f85dacee3f00c8951e0c11d366d79ed2a488",
+    "gds_sha256": "b9b7cb2910bae2ec6aece025dd1ea84cbbe6b8633ebbc391ac8471ffa67ca376"
+   },
+   "mpw": null,
+   "power": {
+    "file": "b25/mux4_2/tt_025C_1v80_ccsnoise.json",
+    "sha256": "836412fc6ed9505ca00935d3382dae7e7d179a4bb150d575961817c9202c87ab"
+   },
+   "leakage": "in power file",
+   "log": [
+    "cell_leakage_power 3.63811 -> 3.63811",
+    "X max_capacitance 0.28462 -> 0.25662 (x 0.9016)"
+   ]
+  },
+  "mux4_4": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "nand2_1": {
+   "class": "sky130_faster hand-drawn",
+   "layout": "B2.5",
+   "timing": {
+    "file": "nand2_1/tt_025C_1v80_ccsnoise/result.json",
+    "sha256": "da25490253b5af436a3d269a42a8481743d2a1f4f8facce796fa129bd1ea6044",
+    "stimulus": "both edges",
+    "netlist_sha256": "d80b0d8b4729b4e77fa35fa4d11bbf18d90f47160e154371c002a93e707bf3fb",
+    "gds_sha256": "45075cc6e79d68577c7866c1751d948fa6d76655dc1289a3d6d9ccd963250a9c"
+   },
+   "mpw": null,
+   "power": {
+    "file": "b25/nand2_1/tt_025C_1v80_ccsnoise.json",
+    "sha256": "c3599f8d7a2e2dc92bbd47eb2e01f6dc060ac166b0e6bdd66826474e7f620122"
+   },
+   "leakage": "in power file",
+   "log": [
+    "cell_leakage_power 0.04914 -> 0.04914",
+    "Y max_capacitance 0.16228 -> 0.14109 (x 0.8694)"
+   ]
+  },
+  "nand2_2": {
+   "class": "sky130_faster hand-drawn",
+   "layout": "B2.5",
+   "timing": {
+    "file": "nand2_2/tt_025C_1v80_ccsnoise/result.json",
+    "sha256": "6053eafcba2f0eca9f9fd8b0b7bf4dc04f49b203e099396c05f78ca8e427a2bb",
+    "stimulus": "both edges",
+    "netlist_sha256": "a84fb349e705c4c6ea4281ea6bec9fca4c708d373066a4847fa03cc71038fd33",
+    "gds_sha256": "82be68c22756480f9aef322903c0de384b82032feccd41e79d7046d33ba11b0d"
+   },
+   "mpw": null,
+   "power": {
+    "file": "b25/nand2_2/tt_025C_1v80_ccsnoise.json",
+    "sha256": "393dcd3011a0dae6dc7e7a042ea28d4024f5e6f49c67f809da4e787335b3a7aa"
+   },
+   "leakage": "in power file",
+   "log": [
+    "cell_leakage_power 0.09831 -> 0.09831",
+    "Y max_capacitance 0.30166 -> 0.28130 (x 0.9325)"
+   ]
+  },
+  "nand2_4": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "nand2_8": {
+   "class": "sky130_faster hand-drawn, narrower",
+   "layout": "B2.5",
+   "timing": {
+    "file": "nand2_8/tt_025C_1v80_ccsnoise/result.json",
+    "sha256": "0028028023ae5a5b1c63845fba2bafc3483c259a4b55390c0cec87f105a7e62c",
+    "stimulus": "both edges",
+    "netlist_sha256": "cffc819affdf8d6f353ac010263d7df47e812b77d7be841c72571460e02ce0ec",
+    "gds_sha256": "e17d7c3dc8be0c7033b509667bb51d5d72acbba1c886637be252a71e3857be9b"
+   },
+   "mpw": null,
+   "power": {
+    "file": "b25/nand2_8/tt_025C_1v80_ccsnoise.json",
+    "sha256": "97809c47320670588dac88efa174c084df0195232aae4a6caa6447685e39d790"
+   },
+   "leakage": "in power file",
+   "log": [
+    "cell_leakage_power 1.00034 -> 1.00034",
+    "Y max_capacitance 0.79208 -> 0.78557 (x 0.9918)"
+   ]
+  },
+  "nand2_12": {
+   "class": "sky130_faster new",
+   "layout": "B2.5",
+   "timing": {
+    "file": "nand2_12/tt_025C_1v80_ccsnoise/result.json",
+    "sha256": "f30d5ed4b9db042baa4e72c6a1f809bd19b3d580cd791928ba8e61ce295e5cb9",
+    "stimulus": "each output edge in its own transient from the DC state (input rise and input fall are two runs; one input edge at 0.3 ns)",
+    "netlist_sha256": "b68df2944bb16a73f6eb6735368e2d4d58e75ef3f8361b0a9ee580aca3c61f88",
+    "gds_sha256": "9016f56fc6bdd51a53ef75825f5e9076b69263d4fe10b62c73e52777d154f1f8"
+   },
+   "mpw": null,
+   "power": {
+    "file": "b25/nand2_12/tt_025C_1v80_ccsnoise.json",
+    "sha256": "1760f20324f0923616ca23fba0e84c61c3c02d9e7c3e857e0e42c75713c46d27"
+   },
+   "leakage": "in power file",
+   "log": [
+    "38 grid values snapped to the Liberty axis (rounding only, <= 5e-4 relative)",
+    "cell_leakage_power 1.42906 -> 1.42906",
+    "Y max_capacitance 1.13125 -> 1.12254 (x 0.9923)"
+   ]
+  },
+  "nand2_16": {
+   "class": "sky130_faster new",
+   "layout": "B2.5",
+   "timing": {
+    "file": "nand2_16/tt_025C_1v80_ccsnoise/result.json",
+    "sha256": "a80954078d43c6092b03d02637453bddc95141c495c5ec05b4a0a47ef940ff8a",
+    "stimulus": "each output edge in its own transient from the DC state (input rise and input fall are two runs; one input edge at 0.3 ns)",
+    "netlist_sha256": "b42b3dd8e3c3f248486475a2309291efb377cbaf8a359dac80143d0f6235c06d",
+    "gds_sha256": "5bf1257f09c553f9f91e76911400ee2ce028633b5622a9a12c3c1ef96d660453"
+   },
+   "mpw": null,
+   "power": {
+    "file": "b25/nand2_16/tt_025C_1v80_ccsnoise.json",
+    "sha256": "665585b1d8fb495bf85d0601711067ed0f5f818a2106fb42d4e0f0e0cfc4b2c3"
+   },
+   "leakage": "in power file",
+   "log": [
+    "cell_leakage_power 2.00068 -> 2.00068",
+    "Y max_capacitance 1.56662 -> 1.55508 (x 0.9926)"
+   ]
+  },
+  "nand2b_1": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "nand2b_2": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "nand2b_4": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "nand3_1": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "nand3_2": {
+   "class": "sky130_faster hand-drawn",
+   "layout": "B2.5",
+   "timing": {
+    "file": "nand3_2/tt_025C_1v80_ccsnoise/result.json",
+    "sha256": "fbfa00ef171b3dfd26918c9a18335942c42a3829538d663eef1d716ceed1bc7c",
+    "stimulus": "both edges",
+    "netlist_sha256": "369f8e3f92f1ef387a06a591fcb946bdd261ecdaf38422f2673074525b293860",
+    "gds_sha256": "37615d64f0aa2fe59500fc9648e7713b0116b098e83a0dba0a96a66a08046eae"
+   },
+   "mpw": null,
+   "power": {
+    "file": "b25/nand3_2/tt_025C_1v80_ccsnoise.json",
+    "sha256": "e783476130be37150c0a3ff2b7fc73ff362c8b2bf2f06a70a71cd681ee29e470"
+   },
+   "leakage": "in power file",
+   "log": [
+    "cell_leakage_power 0.07388 -> 0.07388",
+    "Y max_capacitance 0.28378 -> 0.28396 (x 1.0007)"
+   ]
+  },
+  "nand3_4": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "nand3b_1": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "nand3b_2": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "nand3b_4": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "nand4_1": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "nand4_2": {
+   "class": "sky130_faster hand-drawn",
+   "layout": "B2.5",
+   "timing": {
+    "file": "nand4_2/tt_025C_1v80_ccsnoise/result.json",
+    "sha256": "9eb55dfcdde408c4fe4739e3f45eada95438db631418e36a8c4bf0eb565f98bd",
+    "stimulus": "both edges",
+    "netlist_sha256": "ce97372727cc2b187ba6ae550b73265431da33dc5c62068ea110a69bccc51948",
+    "gds_sha256": "4ea469698ce43ae82cf063d22cf3a6a34189a7d46d59a74e8035c6480ddee4c0"
+   },
+   "mpw": null,
+   "power": {
+    "file": "b25/nand4_2/tt_025C_1v80_ccsnoise.json",
+    "sha256": "85bdb6ba3f83772c51b454771a89e9a373fcad4fcb7fd170daf077cde50d0696"
+   },
+   "leakage": "in power file",
+   "log": [
+    "cell_leakage_power 0.04953 -> 0.04953",
+    "Y max_capacitance 0.26288 -> 0.25626 (x 0.9748)"
+   ]
+  },
+  "nand4_4": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "nand4b_1": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "nand4b_2": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "nand4b_4": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "nand4bb_1": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "nand4bb_2": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "nand4bb_4": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "nor2_1": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "nor2_2": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "nor2_4": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "nor2_8": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "nor2b_1": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "nor2b_2": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "nor2b_4": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "nor3_1": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "nor3_2": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "nor3_4": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "nor3b_1": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "nor3b_2": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "nor3b_4": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "nor4_1": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "nor4_2": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "nor4_4": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "nor4b_1": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "nor4b_2": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "nor4b_4": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "nor4bb_1": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "nor4bb_2": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "nor4bb_4": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "o2111a_1": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "o2111a_2": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "o2111a_4": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "o2111ai_1": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "o2111ai_2": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "o2111ai_4": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "o211a_1": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "o211a_2": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "o211a_4": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "o211ai_1": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "o211ai_2": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "o211ai_4": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "o21a_1": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "o21a_2": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "o21a_4": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "o21ai_1": {
+   "class": "sky130_faster resized",
+   "layout": "B2.2",
+   "timing": {
+    "file": "o21ai_1/tt_025C_1v80_ccsnoise/result.json",
+    "sha256": "3e71438edaffb242b7428f4fce436e77fed39db4ad4413563267a7e105d498ad",
+    "stimulus": "both edges",
+    "netlist_sha256": "dd91a41e36f0eb005b936ba88dbd0669a965fb04e9004b5e117cca493f9e32a8",
+    "gds_sha256": "7d7a16f0d50f4b35d5c08d4b297dec1710caafa898184b79acc65f2b3f254163"
+   },
+   "mpw": null,
+   "power": {
+    "file": "libB2/o21ai_1/tt_025C_1v80_ccsnoise.json",
+    "sha256": "7e1ac73f31325a42dbdb25dcd89e652a23e8b634a1d3a478474b4befda533399"
+   },
+   "leakage": {
+    "file": "libB2/o21ai_1/tt_025C_1v80_ccsnoise.json",
+    "sha256": "3f9f7db3c54c472e982e0c94f64fec896a597db582d84d9d2249767c39342044"
+   },
+   "log": [
+    "cell_leakage_power 0.05607 -> 0.05607",
+    "Y max_capacitance 0.07844 -> 0.07306 (x 0.9315)"
+   ]
+  },
+  "o21ai_2": {
+   "class": "sky130_faster resized",
+   "layout": "B2.2",
+   "timing": {
+    "file": "o21ai_2/tt_025C_1v80_ccsnoise/result.json",
+    "sha256": "4ea5003380f314004f666d66f8f787bcd383a039b41ab1e9f52909a60891a77d",
+    "stimulus": "both edges",
+    "netlist_sha256": "011caf4aef560355921b304ceed6406e4feb8002b722d58777f42ddb0a77f17a",
+    "gds_sha256": "b44d1bd957ef7abfd8820936c34a79a9e32cfe5d5a928a5d6023b632037c9358"
+   },
+   "mpw": null,
+   "power": {
+    "file": "libB2/o21ai_2/tt_025C_1v80_ccsnoise.json",
+    "sha256": "3100df438e8e82f594c088e12f84a5e7e0248eaf06dabe7a094ab1dd061a216b"
+   },
+   "leakage": {
+    "file": "libB2/o21ai_2/tt_025C_1v80_ccsnoise.json",
+    "sha256": "0d5d57f5f401b8f5ae202bb845b34b0956d9eb14e31d097912f59f381e2bce90"
+   },
+   "log": [
+    "cell_leakage_power 0.11213 -> 0.11213",
+    "Y max_capacitance 0.13839 -> 0.13141 (x 0.9496)"
+   ]
+  },
+  "o21ai_4": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "o21ba_1": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "o21ba_2": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "o21ba_4": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "o21bai_1": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "o21bai_2": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "o21bai_4": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "o221a_1": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "o221a_2": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "o221a_4": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "o221ai_1": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "o221ai_2": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "o221ai_4": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "o22a_1": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "o22a_2": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "o22a_4": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "o22ai_1": {
+   "class": "sky130_faster resized",
+   "layout": "B2.2",
+   "timing": {
+    "file": "o22ai_1/tt_025C_1v80_ccsnoise/result.json",
+    "sha256": "9b3800d826a5149d7bff42846eacb3941c428008078ffd3b17fd6f10fd1fb269",
+    "stimulus": "both edges",
+    "netlist_sha256": "fdc6374fc7f68b9c0236d2b107d3d3eb014d874ea8bdf2c314b470408bc5c772",
+    "gds_sha256": "4112dd13b1d13110a5937d0c7cf69ac04bf884806b78928c38b4d8a4ef745827"
+   },
+   "mpw": null,
+   "power": {
+    "file": "libB2/o22ai_1/tt_025C_1v80_ccsnoise.json",
+    "sha256": "5ac1a2435e79f1a5993825bd2fc985190325bfcb0d15e61cf5f64ed1a6598baf"
+   },
+   "leakage": {
+    "file": "libB2/o22ai_1/tt_025C_1v80_ccsnoise.json",
+    "sha256": "2beb1240f9d658bf04a156656ebc008e07c9fc08ee7b49dee31833586ce28a08"
+   },
+   "log": [
+    "cell_leakage_power 0.05751 -> 0.05751",
+    "Y max_capacitance 0.07614 -> 0.06942 (x 0.9117)"
+   ]
+  },
+  "o22ai_2": {
+   "class": "sky130_faster resized",
+   "layout": "B2.2",
+   "timing": {
+    "file": "o22ai_2/tt_025C_1v80_ccsnoise/result.json",
+    "sha256": "07b7b09f2352b6c9df3af13bb293441a31e171d9415d6eaf35e851d8927e028e",
+    "stimulus": "both edges",
+    "netlist_sha256": "7aa541346a7e46317a43950d84d5d5ec310b8d3154f40aee7cd079c1180ab4d5",
+    "gds_sha256": "a8bb7a5006b1e94643534e354e99cf31b239b1a40033c2fd19bfb1b89eafd131"
+   },
+   "mpw": null,
+   "power": {
+    "file": "libB2/o22ai_2/tt_025C_1v80_ccsnoise.json",
+    "sha256": "deca80db2206fcd8386edbc816b2dedf6d145aff1533b294bb34e4749adf28b7"
+   },
+   "leakage": {
+    "file": "libB2/o22ai_2/tt_025C_1v80_ccsnoise.json",
+    "sha256": "301030fc82179dec410061d5b503f65e8e1db3774989edd1de49fa52dc566a76"
+   },
+   "log": [
+    "cell_leakage_power 0.11502 -> 0.11502",
+    "Y max_capacitance 0.13032 -> 0.11548 (x 0.8861)"
+   ]
+  },
+  "o22ai_4": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "o2bb2a_1": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "o2bb2a_2": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "o2bb2a_4": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "o2bb2ai_1": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "o2bb2ai_2": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "o2bb2ai_4": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "o311a_1": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "o311a_2": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "o311a_4": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "o311ai_1": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "o311ai_2": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "o311ai_4": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "o31a_1": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "o31a_2": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "o31a_4": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "o31ai_1": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "o31ai_2": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "o31ai_4": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "o32a_1": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "o32a_2": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "o32a_4": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "o32ai_1": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "o32ai_2": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "o32ai_4": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "o41a_1": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "o41a_2": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "o41a_4": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "o41ai_1": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "o41ai_2": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "o41ai_4": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "or2_1": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "or2_2": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "or2_4": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "or2b_1": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "or2b_2": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "or2b_4": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "or3_1": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "or3_2": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "or3_4": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "or3b_1": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "or3b_2": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "or3b_4": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "or4_1": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "or4_2": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "or4_4": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "or4b_1": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "or4b_2": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "or4b_4": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "or4bb_1": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "or4bb_2": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "or4bb_4": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "sdfbbn_1": {
+   "class": "SkyWater cell",
+   "source": "SkyWater shipped data (not re-characterized)",
+   "note": "kept as in the stock Spectre library"
+  },
+  "sdfbbn_2": {
+   "class": "SkyWater cell",
+   "source": "SkyWater shipped data (not re-characterized)",
+   "note": "kept as in the stock Spectre library"
+  },
+  "sdfbbp_1": {
+   "class": "SkyWater cell",
+   "source": "SkyWater shipped data (not re-characterized)",
+   "note": "kept as in the stock Spectre library"
+  },
+  "sdfrbp_1": {
+   "class": "SkyWater cell",
+   "source": "SkyWater shipped data (not re-characterized)",
+   "note": "kept as in the stock Spectre library"
+  },
+  "sdfrbp_2": {
+   "class": "SkyWater cell",
+   "source": "SkyWater shipped data (not re-characterized)",
+   "note": "kept as in the stock Spectre library"
+  },
+  "sdfrtn_1": {
+   "class": "SkyWater cell",
+   "source": "SkyWater shipped data (not re-characterized)",
+   "note": "kept as in the stock Spectre library"
+  },
+  "sdfrtp_1": {
+   "class": "SkyWater cell",
+   "source": "SkyWater shipped data (not re-characterized)",
+   "note": "kept as in the stock Spectre library"
+  },
+  "sdfrtp_2": {
+   "class": "SkyWater cell",
+   "source": "SkyWater shipped data (not re-characterized)",
+   "note": "kept as in the stock Spectre library"
+  },
+  "sdfrtp_4": {
+   "class": "SkyWater cell",
+   "source": "SkyWater shipped data (not re-characterized)",
+   "note": "kept as in the stock Spectre library"
+  },
+  "sdfsbp_1": {
+   "class": "SkyWater cell",
+   "source": "SkyWater shipped data (not re-characterized)",
+   "note": "kept as in the stock Spectre library"
+  },
+  "sdfsbp_2": {
+   "class": "SkyWater cell",
+   "source": "SkyWater shipped data (not re-characterized)",
+   "note": "kept as in the stock Spectre library"
+  },
+  "sdfstp_1": {
+   "class": "SkyWater cell",
+   "source": "SkyWater shipped data (not re-characterized)",
+   "note": "kept as in the stock Spectre library"
+  },
+  "sdfstp_2": {
+   "class": "SkyWater cell",
+   "source": "SkyWater shipped data (not re-characterized)",
+   "note": "kept as in the stock Spectre library"
+  },
+  "sdfstp_4": {
+   "class": "SkyWater cell",
+   "source": "SkyWater shipped data (not re-characterized)",
+   "note": "kept as in the stock Spectre library"
+  },
+  "sdfxbp_1": {
+   "class": "SkyWater cell",
+   "source": "SkyWater shipped data (not re-characterized)",
+   "note": "kept as in the stock Spectre library"
+  },
+  "sdfxbp_2": {
+   "class": "SkyWater cell",
+   "source": "SkyWater shipped data (not re-characterized)",
+   "note": "kept as in the stock Spectre library"
+  },
+  "sdfxtp_1": {
+   "class": "SkyWater cell",
+   "source": "SkyWater shipped data (not re-characterized)",
+   "note": "kept as in the stock Spectre library"
+  },
+  "sdfxtp_2": {
+   "class": "SkyWater cell",
+   "source": "SkyWater shipped data (not re-characterized)",
+   "note": "kept as in the stock Spectre library"
+  },
+  "sdfxtp_4": {
+   "class": "SkyWater cell",
+   "source": "SkyWater shipped data (not re-characterized)",
+   "note": "kept as in the stock Spectre library"
+  },
+  "sdlclkp_1": {
+   "class": "SkyWater cell",
+   "source": "SkyWater shipped data (not re-characterized)",
+   "note": "kept as in the stock Spectre library"
+  },
+  "sdlclkp_2": {
+   "class": "SkyWater cell",
+   "source": "SkyWater shipped data (not re-characterized)",
+   "note": "kept as in the stock Spectre library"
+  },
+  "sdlclkp_4": {
+   "class": "SkyWater cell",
+   "source": "SkyWater shipped data (not re-characterized)",
+   "note": "kept as in the stock Spectre library"
+  },
+  "sedfxbp_1": {
+   "class": "SkyWater cell",
+   "source": "SkyWater shipped data (not re-characterized)",
+   "note": "kept as in the stock Spectre library"
+  },
+  "sedfxbp_2": {
+   "class": "SkyWater cell",
+   "source": "SkyWater shipped data (not re-characterized)",
+   "note": "kept as in the stock Spectre library"
+  },
+  "sedfxtp_1": {
+   "class": "SkyWater cell",
+   "source": "SkyWater shipped data (not re-characterized)",
+   "note": "kept as in the stock Spectre library"
+  },
+  "sedfxtp_2": {
+   "class": "SkyWater cell",
+   "source": "SkyWater shipped data (not re-characterized)",
+   "note": "kept as in the stock Spectre library"
+  },
+  "sedfxtp_4": {
+   "class": "SkyWater cell",
+   "source": "SkyWater shipped data (not re-characterized)",
+   "note": "kept as in the stock Spectre library"
+  },
+  "xnor2_1": {
+   "class": "sky130_faster resized",
+   "layout": "B2.2",
+   "timing": {
+    "file": "xnor2_1/tt_025C_1v80_ccsnoise/result.json",
+    "sha256": "946b1b07a8737167c7729f9f7823bcf4f776a92dd6fae776f760ffe8813f4b00",
+    "stimulus": "both edges",
+    "netlist_sha256": "229fe639b6a4e12774b0e43a18b4a6432b3799e49f07b61bc9e1b96c41553dfc",
+    "gds_sha256": "239c8541b7ad45a15fdb93603fa7da9289288cf25e64539187c96933eaafed33"
+   },
+   "mpw": null,
+   "power": {
+    "file": "libB2/xnor2_1/tt_025C_1v80_ccsnoise.json",
+    "sha256": "8ab477ef10ba93a46ca01df84075787d8eb53c2e0bceee96088e5a3ddff10bda"
+   },
+   "leakage": {
+    "file": "libB2/xnor2_1/tt_025C_1v80_ccsnoise.json",
+    "sha256": "a27f154083c99996fffe5f8537d94ade835488eda115ae2f05df760050a35258"
+   },
+   "log": [
+    "cell_leakage_power 0.60729 -> 0.60729",
+    "internal_power ('hidden', 'A', None, None): no non-sensitizing assignment for hidden power of A when None, shipped kept",
+    "internal_power ('hidden', 'B', None, None): no non-sensitizing assignment for hidden power of B when None, shipped kept",
+    "Y max_capacitance 0.07483 -> 0.07281 (x 0.9730)"
+   ]
+  },
+  "xnor2_2": {
+   "class": "sky130_faster resized",
+   "layout": "B2.2",
+   "timing": {
+    "file": "xnor2_2/tt_025C_1v80_ccsnoise/result.json",
+    "sha256": "12af1378619b75d80f6e31ba14f6d8605db41a151bd6d8602f350fdf67cc7feb",
+    "stimulus": "both edges",
+    "netlist_sha256": "49f793a6f9b732e4bb9dce4a46891b8778b17d099de554e4992e305e576d0217",
+    "gds_sha256": "c6fbed3479f06e29dce650aaf234aff8017d73d8bb6768a07c7c24532431ee38"
+   },
+   "mpw": null,
+   "power": {
+    "file": "libB2/xnor2_2/tt_025C_1v80_ccsnoise.json",
+    "sha256": "e0609dcde3e03c9d54c9d6769d723f8fc5967e3aa4fcaf170896f47b251380b3"
+   },
+   "leakage": {
+    "file": "libB2/xnor2_2/tt_025C_1v80_ccsnoise.json",
+    "sha256": "ed58779f13dd83225d558a0168091b05d530356870324f7d07635bcf322a3132"
+   },
+   "log": [
+    "cell_leakage_power 0.42491 -> 0.42491",
+    "internal_power ('hidden', 'A', None, None): no non-sensitizing assignment for hidden power of A when None, shipped kept",
+    "internal_power ('hidden', 'B', None, None): no non-sensitizing assignment for hidden power of B when None, shipped kept",
+    "Y max_capacitance 0.12932 -> 0.12972 (x 1.0031)"
+   ]
+  },
+  "xnor2_4": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "xnor3_1": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "xnor3_2": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "xnor3_4": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "xor2_1": {
+   "class": "sky130_faster resized",
+   "layout": "B2.2",
+   "timing": {
+    "file": "xor2_1/tt_025C_1v80_ccsnoise/result.json",
+    "sha256": "b4b1a6cc818acdca7f047f0e497a421944c49e4f01faf4fc2cc340dd4f925355",
+    "stimulus": "each output edge in its own transient from the DC state (input rise and input fall are two runs; one input edge at 0.3 ns)",
+    "netlist_sha256": "a3b6fa1aede5d12f74c86a1f54492930294c06ed9fb3400b1e6f18657941f00d",
+    "gds_sha256": "c2bb17c501ab5937ffc0ccfa7a062362f0e26ccc74b8d7fcfc07184a7fd756eb"
+   },
+   "mpw": null,
+   "power": {
+    "file": "libB2/xor2_1/tt_025C_1v80_ccsnoise.json",
+    "sha256": "b4340dba197d84d24aa6bb50e417bdb13becbc16bed372502f377ec64fd55467"
+   },
+   "leakage": {
+    "file": "libB2/xor2_1/tt_025C_1v80_ccsnoise.json",
+    "sha256": "882568d9db09695e4b2122f6281a86df7c1a3768a7009a4c052632f4fd4ea636"
+   },
+   "log": [
+    "cell_leakage_power 0.12627 -> 0.12627",
+    "internal_power ('hidden', 'A', None, None): no non-sensitizing assignment for hidden power of A when None, shipped kept",
+    "internal_power ('hidden', 'B', None, None): no non-sensitizing assignment for hidden power of B when None, shipped kept",
+    "X max_capacitance 0.07094 -> 0.06468 (x 0.9118)"
+   ]
+  },
+  "xor2_2": {
+   "class": "sky130_faster hand-drawn",
+   "layout": "B2.5",
+   "timing": {
+    "file": "xor2_2/tt_025C_1v80_ccsnoise/result.json",
+    "sha256": "687f790c19430916c6ff2b1da467428feefe03b166d35410814437ba1833751d",
+    "stimulus": "both edges",
+    "netlist_sha256": "44eac6261a7b347c94804bed937abbfbf0a093447df655468738af80172bdd88",
+    "gds_sha256": "248f14c09faa2005a3e5af2a88a7a5b112899be47a8e516fe683130e06a9c8ea"
+   },
+   "mpw": null,
+   "power": {
+    "file": "b25/xor2_2/tt_025C_1v80_ccsnoise.json",
+    "sha256": "4dddd53fb7b37187f1cd63df77fddb47314ad8baa5bc6baff4738f14c5bfdcc3"
+   },
+   "leakage": "in power file",
+   "log": [
+    "cell_leakage_power 0.17217 -> 0.17217",
+    "internal_power ('hidden', 'A', None, None): no non-sensitizing assignment for hidden power of A when None, shipped kept",
+    "internal_power ('hidden', 'B', None, None): no non-sensitizing assignment for hidden power of B when None, shipped kept",
+    "X max_capacitance 0.13821 -> 0.13561 (x 0.9812)"
+   ]
+  },
+  "xor2_4": {
+   "class": "sky130_faster hand-drawn",
+   "layout": "B2.5",
+   "timing": {
+    "file": "xor2_4/tt_025C_1v80_ccsnoise/result.json",
+    "sha256": "1be2b32f4faa1fa1b69f5102768876e6a42eeb0042a83f926e2cd4aa5469457c",
+    "stimulus": "both edges",
+    "netlist_sha256": "0d369d9645b04965aa621740ad5cac5dc8d8537fdd6c12e24eaa4f13c6b0e7a6",
+    "gds_sha256": "df1b4f14c4128b14ed3f266b621b1405c5e0cf61243d52672005932a2c91e0bf"
+   },
+   "mpw": null,
+   "power": {
+    "file": "b25/xor2_4/tt_025C_1v80_ccsnoise.json",
+    "sha256": "b0a31c049d3cd21084fa4b9e4a4613bf4ae182209ac7d62dff81d2752a9b7ef3"
+   },
+   "leakage": "in power file",
+   "log": [
+    "cell_leakage_power 0.31866 -> 0.31866",
+    "internal_power ('hidden', 'A', None, None): no non-sensitizing assignment for hidden power of A when None, shipped kept",
+    "internal_power ('hidden', 'B', None, None): no non-sensitizing assignment for hidden power of B when None, shipped kept",
+    "X max_capacitance 0.25341 -> 0.25407 (x 1.0026)"
+   ]
+  },
+  "xor3_1": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "xor3_2": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  },
+  "xor3_4": {
+   "class": "SkyWater cell",
+   "source": "stock_spectre",
+   "note": "stock Spectre library group"
+  }
+ },
+ "out_sha256": "7b32aa1fde900f0b4b192b53ccda76173f628ac6667fecb68c541de753f5bd69"
+}

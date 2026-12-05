@@ -4,559 +4,559 @@
   "kept": 0,
   "left_out": 0,
   "problems": 0,
-  "pincap_window": "ramp",
+  "pincap_window": "settle",
   "corner": "ss_150C_1v60"
  },
  "cells": {
   "sky130_fd_sc_hs__a2111o_1": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 0.11105 -> 0.08875 (x 0.7992)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a2111o_2": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 0.19943 -> 0.17291 (x 0.8670)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a2111o_4": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 0.34795 -> 0.32313 (x 0.9287)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a2111oi_1": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "Y max_capacitance 0.01856 -> 0.01531 (x 0.8248)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a2111oi_2": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "Y max_capacitance 0.03426 -> 0.0289 (x 0.8437)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a2111oi_4": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "Y max_capacitance 0.05927 -> 0.05189 (x 0.8755)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a211o_1": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 0.11148 -> 0.08906 (x 0.7989)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a211o_2": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 0.20043 -> 0.17374 (x 0.8668)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a211o_4": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 0.35034 -> 0.32608 (x 0.9307)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a211oi_1": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "Y max_capacitance 0.0279 -> 0.02449 (x 0.8779)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a211oi_2": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "Y max_capacitance 0.05175 -> 0.04566 (x 0.8823)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a211oi_4": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "Y max_capacitance 0.08816 -> 0.0822 (x 0.9324)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a21bo_1": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 0.09483 -> 0.08197 (x 0.8644)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a21bo_2": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 0.16488 -> 0.15202 (x 0.9220)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a21bo_4": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 0.29822 -> 0.28827 (x 0.9666)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a21boi_1": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "Y max_capacitance 0.04586 -> 0.04063 (x 0.8859)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a21boi_2": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "Y max_capacitance 0.08319 -> 0.07779 (x 0.9351)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a21boi_4": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "Y max_capacitance 0.14611 -> 0.14361 (x 0.9829)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a21o_1": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 0.11176 -> 0.08944 (x 0.8003)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a21o_2": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 0.20284 -> 0.17603 (x 0.8679)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a21o_4": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 0.35135 -> 0.3273 (x 0.9315)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a21oi_1": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "Y max_capacitance 0.05035 -> 0.04459 (x 0.8856)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a21oi_2": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "Y max_capacitance 0.08215 -> 0.07914 (x 0.9634)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a21oi_4": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "Y max_capacitance 0.13862 -> 0.1375 (x 0.9919)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a221o_1": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 0.10092 -> 0.08888 (x 0.8807)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a221o_2": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 0.18658 -> 0.17321 (x 0.9284)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a221o_4": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 0.27154 -> 0.26662 (x 0.9819)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a221oi_1": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "Y max_capacitance 0.02742 -> 0.02151 (x 0.7844)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a221oi_2": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "Y max_capacitance 0.03988 -> 0.03398 (x 0.8521)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a221oi_4": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "Y max_capacitance 0.06957 -> 0.05954 (x 0.8559)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a222o_1": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 0.0993 -> 0.08875 (x 0.8938)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a222o_2": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 0.15868 -> 0.15164 (x 0.9556)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a222oi_1": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "Y max_capacitance 0.02489 -> 0.01954 (x 0.7849)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a222oi_2": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "Y max_capacitance 0.03923 -> 0.03291 (x 0.8389)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a22o_1": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 0.09671 -> 0.08736 (x 0.9034)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a22o_2": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 0.17805 -> 0.1677 (x 0.9419)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a22o_4": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 0.36404 -> 0.33763 (x 0.9274)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a22oi_1": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "Y max_capacitance 0.04694 -> 0.04164 (x 0.8871)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a22oi_2": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "Y max_capacitance 0.07243 -> 0.06967 (x 0.9618)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a22oi_4": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "Y max_capacitance 0.12764 -> 0.12064 (x 0.9451)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a2bb2o_1": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 0.09893 -> 0.08727 (x 0.8821)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a2bb2o_2": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 0.16332 -> 0.15267 (x 0.9348)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a2bb2o_4": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 0.33481 -> 0.32696 (x 0.9765)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a2bb2oi_1": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "Y max_capacitance 0.04283 -> 0.03793 (x 0.8855)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a2bb2oi_2": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "Y max_capacitance 0.08075 -> 0.07554 (x 0.9355)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a2bb2oi_4": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "Y max_capacitance 0.1417 -> 0.13779 (x 0.9724)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a311o_1": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 0.09881 -> 0.08893 (x 0.9000)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a311o_2": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 0.1603 -> 0.15156 (x 0.9455)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a311o_4": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 0.2663 -> 0.26101 (x 0.9801)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a311oi_1": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "Y max_capacitance 0.02494 -> 0.02232 (x 0.8949)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a311oi_2": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "Y max_capacitance 0.04893 -> 0.0431 (x 0.8808)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a311oi_4": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "Y max_capacitance 0.08265 -> 0.07565 (x 0.9153)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a31o_1": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 0.09941 -> 0.0894 (x 0.8993)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a31o_2": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 0.18462 -> 0.17541 (x 0.9501)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a31o_4": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 0.35774 -> 0.33651 (x 0.9407)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a31oi_1": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "Y max_capacitance 0.0427 -> 0.03982 (x 0.9326)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a31oi_2": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "Y max_capacitance 0.07614 -> 0.07581 (x 0.9956)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a31oi_4": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "Y max_capacitance 0.12972 -> 0.12576 (x 0.9695)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a32o_1": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 0.09473 -> 0.08648 (x 0.9129)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a32o_2": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 0.15831 -> 0.15167 (x 0.9581)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a32o_4": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 0.34572 -> 0.32232 (x 0.9323)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a32oi_1": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "Y max_capacitance 0.03933 -> 0.03569 (x 0.9075)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a32oi_2": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "Y max_capacitance 0.07116 -> 0.06707 (x 0.9425)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a32oi_4": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "Y max_capacitance 0.11463 -> 0.10722 (x 0.9354)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a41o_1": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 0.10804 -> 0.08732 (x 0.8082)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a41o_2": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 0.18889 -> 0.16884 (x 0.8938)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a41o_4": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 0.28789 -> 0.28386 (x 0.9860)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a41oi_1": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "Y max_capacitance 0.0386 -> 0.03651 (x 0.9459)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a41oi_2": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "Y max_capacitance 0.07292 -> 0.06913 (x 0.9480)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__a41oi_4": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "Y max_capacitance 0.1228 -> 0.11884 (x 0.9677)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__and2_1": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 0.09956 -> 0.08767 (x 0.8805)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__and2_2": [
    "source: B2.5 open build",
    "X max_capacitance 0.19886 -> 0.18498 (x 0.9302)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__and2_4": [
    "source: B2.5 open build",
    "X max_capacitance 0.3721 -> 0.35722 (x 0.9600)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__and2b_1": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 0.09977 -> 0.08967 (x 0.8988)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__and2b_2": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 0.154 -> 0.1537 (x 0.9980)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__and2b_4": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 0.33569 -> 0.32842 (x 0.9783)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__and3_1": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 0.10183 -> 0.09082 (x 0.8918)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__and3_2": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 0.18145 -> 0.17206 (x 0.9482)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__and3_4": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 0.3374 -> 0.3283 (x 0.9730)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__and3b_1": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 0.09756 -> 0.08711 (x 0.8929)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__and3b_2": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 0.16086 -> 0.15239 (x 0.9473)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__and3b_4": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 0.32743 -> 0.32537 (x 0.9937)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__and4_1": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 0.09738 -> 0.08674 (x 0.8907)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__and4_2": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 0.15634 -> 0.15189 (x 0.9715)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__and4_4": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 0.32515 -> 0.32204 (x 0.9904)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__and4b_1": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 0.09742 -> 0.08725 (x 0.8956)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__and4b_2": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 0.15277 -> 0.15162 (x 0.9925)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__and4b_4": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 0.27974 -> 0.28283 (x 1.0110)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__and4bb_1": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 0.08738 -> 0.07931 (x 0.9076)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__and4bb_2": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 0.17161 -> 0.17072 (x 0.9948)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__and4bb_4": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 0.31939 -> 0.31229 (x 0.9778)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__buf_16": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 1.26873 -> 1.33766 (x 1.0543)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__buf_1": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 0.10112 -> 0.08791 (x 0.8693)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__buf_2": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 0.16508 -> 0.16156 (x 0.9787)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__buf_4": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 0.34206 -> 0.33292 (x 0.9733)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__buf_8": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 0.6281 -> 0.6374 (x 1.0148)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__bufbuf_16": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 1.25649 -> 1.32754 (x 1.0565)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__bufbuf_8": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 0.62864 -> 0.63759 (x 1.0142)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__bufinv_16": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "Y max_capacitance 1.26908 -> 1.34485 (x 1.0597)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__bufinv_8": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "Y max_capacitance 0.53465 -> 0.5504 (x 1.0295)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__clkbuf_16": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 1.27608 -> 1.33831 (x 1.0488)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__clkbuf_1": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 0.09865 -> 0.08817 (x 0.8937)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__clkbuf_2": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 0.16271 -> 0.15257 (x 0.9377)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__clkbuf_4": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 0.33963 -> 0.32878 (x 0.9681)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__clkbuf_8": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 0.62897 -> 0.64032 (x 1.0180)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__clkinv_16": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "Y max_capacitance 1.56819 -> 1.53159 (x 0.9767)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__clkinv_1": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "Y max_capacitance 0.09522 -> 0.10038 (x 1.0542)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__clkinv_2": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "Y max_capacitance 0.19245 -> 0.19951 (x 1.0367)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__clkinv_4": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "Y max_capacitance 0.39116 -> 0.39089 (x 0.9993)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__clkinv_8": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "Y max_capacitance 0.75962 -> 0.75144 (x 0.9892)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__conb_1": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)"
@@ -567,774 +567,774 @@
    "CLK min_pulse_width_low: not measured, shipped 0.27448 kept",
    "Q max_capacitance 0.16394 -> 0.15413 (x 0.9402)",
    "Q_N max_capacitance 0.19162 -> 0.17749 (x 0.9262)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__dfxtp_1": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "CLK min_pulse_width_high: not measured, shipped 0.28229 kept",
    "CLK min_pulse_width_low: not measured, shipped 0.28229 kept",
    "Q max_capacitance 0.1004 -> 0.08742 (x 0.8707)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__dfxtp_2": [
    "source: B2.5 open build",
    "CLK min_pulse_width_high: not measured, shipped 0.22387 kept",
    "CLK min_pulse_width_low: not measured, shipped 0.26656 kept",
    "Q max_capacitance 0.20384 -> 0.1897 (x 0.9306)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__dfxtp_4": [
    "source: B2.5 open build",
    "CLK min_pulse_width_high: not measured, shipped 0.24049 kept",
    "CLK min_pulse_width_low: not measured, shipped 0.29914 kept",
    "Q max_capacitance 0.37119 -> 0.36616 (x 0.9864)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__dlygate4sd1_1": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 0.09919 -> 0.08786 (x 0.8858)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__dlygate4sd2_1": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 0.09922 -> 0.08793 (x 0.8862)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__dlygate4sd3_1": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 0.0993 -> 0.08776 (x 0.8838)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__fa_1": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "COUT max_capacitance 0.11054 -> 0.08896 (x 0.8047)",
    "SUM max_capacitance 0.09811 -> 0.08852 (x 0.9022)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__fa_2": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "COUT max_capacitance 0.14771 -> 0.15274 (x 1.0340)",
    "SUM max_capacitance 0.17448 -> 0.16783 (x 0.9619)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__fa_4": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "COUT max_capacitance 0.33043 -> 0.32745 (x 0.9910)",
    "SUM max_capacitance 0.31276 -> 0.32563 (x 1.0411)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__ha_1": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "COUT max_capacitance 0.09802 -> 0.08771 (x 0.8948)",
    "SUM max_capacitance 0.09006 -> 0.08207 (x 0.9113)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__ha_2": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "COUT max_capacitance 0.15738 -> 0.15185 (x 0.9649)",
    "SUM max_capacitance 0.15459 -> 0.15876 (x 1.0270)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__ha_4": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "COUT max_capacitance 0.27895 -> 0.2882 (x 1.0332)",
    "SUM max_capacitance 0.32281 -> 0.32472 (x 1.0059)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__inv_16": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "Y max_capacitance 1.308 -> 1.3394 (x 1.0240)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__inv_1": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "Y max_capacitance 0.10845 -> 0.0953 (x 0.8788)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__inv_2": [
    "source: B2.5 open build",
    "Y max_capacitance 0.21462 -> 0.19441 (x 0.9058)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__inv_4": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "Y max_capacitance 0.38575 -> 0.37097 (x 0.9617)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__inv_8": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "Y max_capacitance 0.64928 -> 0.64936 (x 1.0001)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__maj3_1": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 0.09832 -> 0.08955 (x 0.9108)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__maj3_2": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 0.18628 -> 0.17714 (x 0.9509)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__maj3_4": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 0.32974 -> 0.32801 (x 0.9948)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__mux2_1": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 0.09766 -> 0.0896 (x 0.9175)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__mux2_2": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 0.16345 -> 0.15306 (x 0.9364)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__mux2_4": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 0.28019 -> 0.28677 (x 1.0235)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__mux2i_1": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "Y max_capacitance 0.04868 -> 0.03987 (x 0.8190)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__mux2i_2": [
    "source: B2.5 open build",
    "Y max_capacitance 0.09477 -> 0.09223 (x 0.9732)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__mux2i_4": [
    "source: B2.5 open build",
    "Y max_capacitance 0.17643 -> 0.1729 (x 0.9800)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__mux4_2": [
    "source: B2.5 open build",
    "X max_capacitance 0.19584 -> 0.18208 (x 0.9298)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__nand2_1": [
    "source: B2.5 open build",
    "Y max_capacitance 0.09785 -> 0.0889 (x 0.9085)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__nand2_2": [
    "source: B2.5 open build",
    "Y max_capacitance 0.19487 -> 0.1864 (x 0.9565)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__nand2_4": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "Y max_capacitance 0.17162 -> 0.16452 (x 0.9586)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__nand2_8": [
    "source: B2.5 open build",
    "Y max_capacitance 0.46062 -> 0.43367 (x 0.9415)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__nand2_12": [
    "source: B2.5 open build",
    "Y max_capacitance 0.65479 -> 0.62007 (x 0.9470)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__nand2_16": [
    "source: B2.5 open build",
    "Y max_capacitance 0.90911 -> 0.86579 (x 0.9524)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__nand2b_1": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "Y max_capacitance 0.08914 -> 0.08644 (x 0.9697)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__nand2b_2": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "Y max_capacitance 0.15501 -> 0.14993 (x 0.9673)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__nand2b_4": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "Y max_capacitance 0.17405 -> 0.16688 (x 0.9588)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__nand3_1": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "Y max_capacitance 0.06486 -> 0.0665 (x 1.0253)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__nand3_2": [
    "source: B2.5 open build",
    "Y max_capacitance 0.13765 -> 0.1338 (x 0.9720)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__nand3_4": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "Y max_capacitance 0.15883 -> 0.15933 (x 1.0031)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__nand3b_1": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "Y max_capacitance 0.06777 -> 0.06708 (x 0.9899)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__nand3b_2": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "Y max_capacitance 0.11605 -> 0.11682 (x 1.0066)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__nand3b_4": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "Y max_capacitance 0.13976 -> 0.14145 (x 1.0121)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__nand4_1": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "Y max_capacitance 0.0486 -> 0.0476 (x 0.9795)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__nand4_2": [
    "source: B2.5 open build",
    "Y max_capacitance 0.12151 -> 0.11476 (x 0.9444)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__nand4_4": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "Y max_capacitance 0.14423 -> 0.14318 (x 0.9927)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__nand4b_1": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "Y max_capacitance 0.04942 -> 0.04763 (x 0.9637)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__nand4b_2": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "Y max_capacitance 0.08318 -> 0.08048 (x 0.9676)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__nand4b_4": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "Y max_capacitance 0.15788 -> 0.14852 (x 0.9407)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__nand4bb_1": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "Y max_capacitance 0.0467 -> 0.04668 (x 0.9996)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__nand4bb_2": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "Y max_capacitance 0.08266 -> 0.07929 (x 0.9592)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__nand4bb_4": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "Y max_capacitance 0.14842 -> 0.13839 (x 0.9324)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__nor2_1": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "Y max_capacitance 0.05129 -> 0.04513 (x 0.8798)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__nor2_2": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "Y max_capacitance 0.08733 -> 0.08281 (x 0.9483)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__nor2_4": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "Y max_capacitance 0.15565 -> 0.15291 (x 0.9824)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__nor2_8": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "Y max_capacitance 0.27636 -> 0.27978 (x 1.0124)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__nor2b_1": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "Y max_capacitance 0.0477 -> 0.04411 (x 0.9248)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__nor2b_2": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "Y max_capacitance 0.08556 -> 0.08023 (x 0.9378)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__nor2b_4": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "Y max_capacitance 0.15662 -> 0.15936 (x 1.0175)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__nor3_1": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "Y max_capacitance 0.03073 -> 0.0268 (x 0.8722)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__nor3_2": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "Y max_capacitance 0.05562 -> 0.05283 (x 0.9499)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__nor3_4": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "Y max_capacitance 0.0867 -> 0.08455 (x 0.9752)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__nor3b_1": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "Y max_capacitance 0.02899 -> 0.02638 (x 0.9099)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__nor3b_2": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "Y max_capacitance 0.0546 -> 0.04764 (x 0.8725)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__nor3b_4": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "Y max_capacitance 0.08842 -> 0.08178 (x 0.9249)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__nor4_1": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "Y max_capacitance 0.02054 -> 0.01749 (x 0.8516)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__nor4_2": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "Y max_capacitance 0.03665 -> 0.03428 (x 0.9353)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__nor4_4": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "Y max_capacitance 0.0637 -> 0.05592 (x 0.8778)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__nor4b_1": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "Y max_capacitance 0.01931 -> 0.01724 (x 0.8928)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__nor4b_2": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "Y max_capacitance 0.03456 -> 0.0282 (x 0.8158)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__nor4b_4": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "Y max_capacitance 0.05976 -> 0.05029 (x 0.8416)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o2111a_1": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 0.09765 -> 0.08715 (x 0.8924)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o2111a_2": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 0.18123 -> 0.1729 (x 0.9541)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o2111a_4": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 0.32968 -> 0.32102 (x 0.9737)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o2111ai_1": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "Y max_capacitance 0.04172 -> 0.03686 (x 0.8834)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o2111ai_2": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "Y max_capacitance 0.07628 -> 0.06621 (x 0.8679)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o2111ai_4": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "Y max_capacitance 0.11902 -> 0.11275 (x 0.9473)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o211a_1": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 0.1012 -> 0.09197 (x 0.9087)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o211a_2": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 0.18309 -> 0.17482 (x 0.9548)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o211a_4": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 0.3278 -> 0.324 (x 0.9884)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o211ai_1": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "Y max_capacitance 0.04288 -> 0.03868 (x 0.9021)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o211ai_2": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "Y max_capacitance 0.07934 -> 0.07113 (x 0.8965)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o211ai_4": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "Y max_capacitance 0.13916 -> 0.13257 (x 0.9526)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o21a_1": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 0.10031 -> 0.08963 (x 0.8935)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o21a_2": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 0.1806 -> 0.17309 (x 0.9584)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o21a_4": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 0.33512 -> 0.33164 (x 0.9896)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o21ai_1": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "Y max_capacitance 0.04872 -> 0.04558 (x 0.9356)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o21ai_2": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "Y max_capacitance 0.08836 -> 0.08451 (x 0.9564)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o21ai_4": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "Y max_capacitance 0.14465 -> 0.13477 (x 0.9317)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o21ba_1": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 0.09276 -> 0.08185 (x 0.8824)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o21ba_2": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 0.15715 -> 0.15674 (x 0.9974)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o21ba_4": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 0.28986 -> 0.29388 (x 1.0139)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o21bai_1": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "Y max_capacitance 0.04541 -> 0.04182 (x 0.9209)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o21bai_2": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "Y max_capacitance 0.08102 -> 0.07783 (x 0.9606)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o21bai_4": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "Y max_capacitance 0.14662 -> 0.14235 (x 0.9709)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o221a_1": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 0.09475 -> 0.08666 (x 0.9146)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o221a_2": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 0.17965 -> 0.17064 (x 0.9498)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o221a_4": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 0.32894 -> 0.32598 (x 0.9910)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o221ai_1": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "Y max_capacitance 0.03891 -> 0.03519 (x 0.9044)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o221ai_2": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "Y max_capacitance 0.0704 -> 0.06374 (x 0.9055)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o221ai_4": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "Y max_capacitance 0.12764 -> 0.12247 (x 0.9595)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o22a_1": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 0.10236 -> 0.09297 (x 0.9083)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o22a_2": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 0.18217 -> 0.17592 (x 0.9657)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o22a_4": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 0.32642 -> 0.32839 (x 1.0060)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o22ai_1": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "Y max_capacitance 0.046 -> 0.04101 (x 0.8915)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o22ai_2": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "Y max_capacitance 0.08276 -> 0.07201 (x 0.8701)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o22ai_4": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "Y max_capacitance 0.12152 -> 0.11276 (x 0.9279)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o2bb2a_1": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 0.09967 -> 0.08965 (x 0.8995)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o2bb2a_2": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 0.17908 -> 0.16891 (x 0.9432)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o2bb2a_4": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 0.33216 -> 0.32836 (x 0.9886)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o2bb2ai_1": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "Y max_capacitance 0.045 -> 0.04176 (x 0.9281)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o2bb2ai_2": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "Y max_capacitance 0.08413 -> 0.08104 (x 0.9633)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o2bb2ai_4": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "Y max_capacitance 0.14718 -> 0.14062 (x 0.9554)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o311a_1": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 0.0969 -> 0.08834 (x 0.9116)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o311a_2": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 0.17885 -> 0.17294 (x 0.9670)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o311a_4": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 0.33654 -> 0.33159 (x 0.9853)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o311ai_1": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "Y max_capacitance 0.02573 -> 0.02244 (x 0.8722)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o311ai_2": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "Y max_capacitance 0.04584 -> 0.03799 (x 0.8288)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o311ai_4": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "Y max_capacitance 0.08611 -> 0.07549 (x 0.8766)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o31a_1": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 0.09599 -> 0.08758 (x 0.9124)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o31a_2": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 0.1598 -> 0.15313 (x 0.9582)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o31a_4": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 0.34164 -> 0.33117 (x 0.9693)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o31ai_1": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "Y max_capacitance 0.02727 -> 0.02414 (x 0.8852)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o31ai_2": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "Y max_capacitance 0.04937 -> 0.04305 (x 0.8719)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o31ai_4": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "Y max_capacitance 0.08663 -> 0.0806 (x 0.9303)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o32a_1": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 0.09492 -> 0.08686 (x 0.9151)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o32a_2": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 0.18245 -> 0.17336 (x 0.9502)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o32a_4": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 0.33261 -> 0.32798 (x 0.9861)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o32ai_1": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "Y max_capacitance 0.02434 -> 0.02005 (x 0.8237)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o32ai_2": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "Y max_capacitance 0.04538 -> 0.03417 (x 0.7530)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o32ai_4": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "Y max_capacitance 0.07646 -> 0.0599 (x 0.7834)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o41ai_1": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "Y max_capacitance 0.01829 -> 0.01586 (x 0.8670)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o41ai_2": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "Y max_capacitance 0.03395 -> 0.02692 (x 0.7929)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__o41ai_4": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "Y max_capacitance 0.05987 -> 0.05107 (x 0.8531)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__or2_1": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 0.1007 -> 0.09009 (x 0.8947)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__or2_2": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 0.16305 -> 0.15347 (x 0.9413)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__or2_4": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 0.33101 -> 0.32659 (x 0.9866)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__or2b_1": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 0.09996 -> 0.08979 (x 0.8983)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__or2b_2": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 0.15381 -> 0.15241 (x 0.9909)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__or2b_4": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 0.33896 -> 0.3318 (x 0.9789)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__or3_1": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 0.1004 -> 0.09067 (x 0.9031)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__or3_2": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 0.18102 -> 0.17372 (x 0.9597)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__or3_4": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 0.33006 -> 0.32653 (x 0.9893)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__or3b_1": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 0.09862 -> 0.0893 (x 0.9055)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__or3b_2": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 0.15434 -> 0.15382 (x 0.9966)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__or3b_4": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 0.33039 -> 0.32698 (x 0.9897)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__or4_1": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 0.09545 -> 0.08764 (x 0.9182)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__or4_2": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 0.18002 -> 0.17321 (x 0.9622)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__or4_4": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 0.35236 -> 0.32975 (x 0.9358)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__or4b_1": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 0.09592 -> 0.0875 (x 0.9122)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__or4b_2": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 0.15403 -> 0.15359 (x 0.9971)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__or4b_4": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
    "X max_capacitance 0.34331 -> 0.33144 (x 0.9654)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__xnor2_1": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
@@ -1343,7 +1343,7 @@
    "internal_power B related None when None: no qualifying state for power arc B -> None; written as 0 (the switching arcs carry the energy)",
    "internal_power B related None when None: no qualifying state for power arc B -> None; written as 0 (the switching arcs carry the energy)",
    "Y max_capacitance 0.0468 -> 0.04521 (x 0.9660)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__xnor2_2": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
@@ -1352,7 +1352,7 @@
    "internal_power B related None when None: no qualifying state for power arc B -> None; written as 0 (the switching arcs carry the energy)",
    "internal_power B related None when None: no qualifying state for power arc B -> None; written as 0 (the switching arcs carry the energy)",
    "Y max_capacitance 0.08507 -> 0.08327 (x 0.9789)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__xnor2_4": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
@@ -1361,7 +1361,7 @@
    "internal_power B related None when None: no qualifying state for power arc B -> None; written as 0 (the switching arcs carry the energy)",
    "internal_power B related None when None: no qualifying state for power arc B -> None; written as 0 (the switching arcs carry the energy)",
    "Y max_capacitance 0.13468 -> 0.13094 (x 0.9722)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__xnor3_1": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
@@ -1372,7 +1372,7 @@
    "internal_power C related None when None: no qualifying state for power arc C -> None; written as 0 (the switching arcs carry the energy)",
    "internal_power C related None when None: no qualifying state for power arc C -> None; written as 0 (the switching arcs carry the energy)",
    "X max_capacitance 0.10145 -> 0.08645 (x 0.8522)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__xnor3_2": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
@@ -1383,7 +1383,7 @@
    "internal_power C related None when None: no qualifying state for power arc C -> None; written as 0 (the switching arcs carry the energy)",
    "internal_power C related None when None: no qualifying state for power arc C -> None; written as 0 (the switching arcs carry the energy)",
    "X max_capacitance 0.18765 -> 0.16936 (x 0.9025)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__xnor3_4": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
@@ -1394,7 +1394,7 @@
    "internal_power C related None when None: no qualifying state for power arc C -> None; written as 0 (the switching arcs carry the energy)",
    "internal_power C related None when None: no qualifying state for power arc C -> None; written as 0 (the switching arcs carry the energy)",
    "X max_capacitance 0.33948 -> 0.32207 (x 0.9487)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__xor2_1": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
@@ -1403,7 +1403,7 @@
    "internal_power B related None when None: no qualifying state for power arc B -> None; written as 0 (the switching arcs carry the energy)",
    "internal_power B related None when None: no qualifying state for power arc B -> None; written as 0 (the switching arcs carry the energy)",
    "X max_capacitance 0.04678 -> 0.04276 (x 0.9141)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__xor2_2": [
    "source: B2.5 open build",
@@ -1412,7 +1412,7 @@
    "internal_power B related None when None: no qualifying state for power arc B -> None; written as 0 (the switching arcs carry the energy)",
    "internal_power B related None when None: no qualifying state for power arc B -> None; written as 0 (the switching arcs carry the energy)",
    "X max_capacitance 0.09208 -> 0.08937 (x 0.9706)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__xor2_4": [
    "source: B2.5 open build",
@@ -1421,7 +1421,7 @@
    "internal_power B related None when None: no qualifying state for power arc B -> None; written as 0 (the switching arcs carry the energy)",
    "internal_power B related None when None: no qualifying state for power arc B -> None; written as 0 (the switching arcs carry the energy)",
    "X max_capacitance 0.16877 -> 0.16857 (x 0.9988)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__xor3_1": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
@@ -1432,7 +1432,7 @@
    "internal_power C related None when None: no qualifying state for power arc C -> None; written as 0 (the switching arcs carry the energy)",
    "internal_power C related None when None: no qualifying state for power arc C -> None; written as 0 (the switching arcs carry the energy)",
    "X max_capacitance 0.10396 -> 0.08861 (x 0.8523)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__xor3_2": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
@@ -1443,7 +1443,7 @@
    "internal_power C related None when None: no qualifying state for power arc C -> None; written as 0 (the switching arcs carry the energy)",
    "internal_power C related None when None: no qualifying state for power arc C -> None; written as 0 (the switching arcs carry the energy)",
    "X max_capacitance 0.18821 -> 0.17415 (x 0.9253)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__xor3_4": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",
@@ -1454,7 +1454,7 @@
    "internal_power C related None when None: no qualifying state for power arc C -> None; written as 0 (the switching arcs carry the energy)",
    "internal_power C related None when None: no qualifying state for power arc C -> None; written as 0 (the switching arcs carry the energy)",
    "X max_capacitance 0.33954 -> 0.32243 (x 0.9496)",
-   "pin capacitance: ramp window, slew 0.02602 ns, max over sensitizing side-input states, rise and fall separately"
+   "pin capacitance: settle window (charge until the cell has settled, Miller charge included), fastest slew, zero load, max over sensitizing side-input states, rise and fall separately (B2.6; B2.5: ramp window)"
   ],
   "sky130_fd_sc_hs__diode_2": [
    "source: B2 open build (same code and settings, byte-identical extracted netlist)",

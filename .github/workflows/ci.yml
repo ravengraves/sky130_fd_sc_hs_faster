@@ -1,7 +1,7 @@
 name: CI
 
 # Tool-free checks of the library: checksums, Liberty / LEF / CDL / GDS / OA consistency, Liberty timing against
-# release B2.2, Markdown links, the scrub check and syntax.
+# release B2.6 and a Spectre note per cell, Markdown links, the scrub check and syntax.
 # Needs no Cadence tools and no SPICE models. The same commands run locally:
 #   python3 -m venv .venv && .venv/bin/pip install -r tests/requirements.txt
 #   PATH=$PWD/.venv/bin:$PATH bash tests/run_ci_checks.sh
@@ -45,7 +45,7 @@ jobs:
       - name: GDS cells against LEF sizes and the cell list
         run: bash tests/run_ci_checks.sh gds
 
-      - name: Liberty timing unchanged against release B2.2 (power-only update)
+      - name: Liberty timing and non-power content against release B2.6; Spectre note per cell
         run: bash tests/run_ci_checks.sh digest
 
       - name: Markdown links and images

@@ -1,8 +1,45 @@
-# sky130_faster B2.5: details
+# sky130_faster B2.6: details
 
-Background to the [README](../README.md): the maf32 results in full, how the 34 cells were made and characterized,
+Background to the [README](../README.md): what changed in the timing reference in B2.6, the maf32 results in full, how the 34 cells were made and characterized,
 the pin-access re-draws (and2_2 in B2.3, seven more cells in B2.4), the B2.5 re-draws and the known limits. Release history: [CHANGELOG.md](../CHANGELOG.md) and
 [release_notes.md](release_notes.md).
+
+## What changed in the timing reference (B2.6)
+
+**Up to B2.5, `lib/` was referenced to SkyWater's shipped tables.** SkyWater's own cells carried SkyWater's shipped
+timing, and each of the 34 cells carried SkyWater's table of its stock counterpart times (our cell / SkyWater's cell),
+both simulated with Spectre on Quantus extractions. That kept the library on SkyWater's scale and made only the
+difference between our cell and SkyWater's a simulation result.
+
+**SkyWater's shipped tables are faster than simulation of the drawn layouts.** Spectre on Quantus field-solver
+extractions of SkyWater's own layouts is about 1.2 times SkyWater's tables overall and 1.3 to 1.4 times at light load:
+the tables lack most of each cell's own wire and diffusion capacitance, and that capacitance is most of the delay of a
+lightly loaded cell. Two independent extractions (Quantus and SolfEDA's field solver) agree within 1 to 4 %.
+
+**Whole maf32 paths confirm it.** Two critical paths of a routed B2.5 maf32 run were simulated at transistor level:
+Spectre, every cell on the path and every receiver on its nets as a Quantus-extracted netlist, every net as its full
+SPEF RC from the routed design, SS 1.60 V -40 C. Innovus with the B2.5 `lib/` timed them 29 to 32 % faster than
+Spectre (4.98 against 7.29 ns and 5.08 against 7.19 ns). The open Liberty with settle-window pin capacitance timed
+them within 1 % (+0.6 % and -0.9 %).
+
+**So every period quoted from B2.0 to B2.5 is about 30 % optimistic** against SPICE of the drawn layouts. This
+applies to the stock side of those comparisons as well (it used SkyWater's tables): the earlier "B2.x against stock"
+ratios remain meaningful as relative comparisons, because both sides carried the same reference, but their absolute
+periods do not hold.
+
+**B2.6 writes absolute values.** Every number of `lib/` that was measured is this project's Spectre measurement,
+with nothing scaled to SkyWater:
+
+- the 34 sky130_faster cells: Spectre 25.1 on Quantus field-solver extractions of the cells as drawn in this release,
+  at the corner temperature;
+- SkyWater's other cells: the same measurement of SkyWater's layouts, from the stock Spectre library that this
+  release also ships (`lib/stock_spectre/`), so that stock and sky130_faster are compared like for like;
+- input pin capacitance: the **settle window** (the input charge drawn until the cell has settled, Miller charge
+  included). The ramp window (charge drawn during the input's own transition) leaves out the Miller charge that a
+  real receiver draws inside its driver's edge; on the two maf32 paths it timed 7 to 8 % fast.
+
+Not changed: functions, pins, `when` conditions, templates, index grids, areas and every other attribute of the
+Liberty files.
 
 ## maf32 results in full
 
@@ -307,13 +344,16 @@ nand2_12 -44 %; about 2,800 nand2_8 and 850 nand2_12 instances).
 - **Extraction.** Quantus 25.1, `extract -type rc_coupled` with the probabilistic field solver (high accuracy, via
   capacitance), at the temperature of each Liberty corner (-40, 25, 100, 150 C), with this kit's `qrcTechFile` and
   layer setup.
-- **Timing.** Spectre 25.1 with the kit's transistor models, on SkyWater's table grids (input slew x load). The same
-  measurement of SkyWater's own layout of each cell is the reference: each delay and transition entry is SkyWater's
-  shipped value x (our cell / SkyWater's cell). Where either delay is below 20 ps the difference is used instead
-  (shipped + ours - SkyWater's), blended linearly into the ratio up to 40 ps. Hold = shipped + difference; setup, pin
-  capacitance, maximum capacitance and minimum pulse width are scaled the same way. The library thus stays on
-  SkyWater's scale, and only the difference between our cell and SkyWater's comes from our simulation. The two new
-  cells are referenced the same way to this library's nand2_8 at equal electrical effort.
+- **Timing (since B2.6: absolute).** Spectre 25.1 (`+mt=1`) with the kit's transistor models on the Quantus
+  extraction at the corner's temperature, on SkyWater's table grids (input slew x load): delay at 50 %, transition
+  20-80 %, setup and hold by pass / fail search, minimum pulse width, `max_capacitance`. Every value of `lib/` is this
+  measurement, written as measured: nothing is scaled to SkyWater's shipped tables
+  ([What changed in the timing reference](#what-changed-in-the-timing-reference-b26)). SkyWater's other cells carry
+  the same measurement of SkyWater's own layouts, from `lib/stock_spectre/`. Input pin capacitance is the settle
+  window: the charge drawn from the input from just before its edge until the cell has settled (Miller charge
+  included), at the fastest slew and no load, the maximum over the sensitizing states. Up to B2.5 each entry was
+  SkyWater's shipped value x (our cell / SkyWater's cell), below 20 ps the difference, so that only the difference
+  between the two cells came from simulation.
 - **Timing validation.** Independent Spectre runs at sampled table points of every replaced cell and its stock cell, at
   the four flow corners: calibrated delay 0 of 16,887 points off by more than 2 % and 2 ps; calibrated transition 15
   of 16,888 (at most 4.8 % and under 10 ps). Flip-flop setup and hold within 11.1 ps of the rule applied to Spectre's
@@ -374,14 +414,15 @@ pin of the next; chains with nand2_2, and2_4, nand3_2 or dfxtp_4 in them are fas
 
 ## Known limits
 
-- **Liberty of the 34 cells:** NLDM tables only (no CCS data, also not in `lib/ccs/`). Their timing is this flow's
-  measurement referenced to SkyWater's tables, not SkyWater's own characterization. Minimum pulse widths, the CCS
-  files and the SS 100 C file were not validated by simulation. The SS 100 C file carries this flow's uncalibrated
-  timing for the replaced cells and no power for the 34 cells.
-- **Delay tables in two forms.** Where both delays are at least 40 ps an entry is the ratio form, below 20 ps the
-  difference form. On the 0.67 to 1.5 ns input-slew rows of the TT and FF files the step between two neighbouring
-  grid points can be visibly larger than the table's own slope (largest 20 ps at TT, 37 ps at FF; none at the SS
-  corners). Every row still rises with load. A design within its transition limits rarely reads these rows.
+- **Liberty:** NLDM tables only. B2.6 removed `lib/ccs/` (SkyWater's CCS-noise data, which no longer matched the
+  NLDM tables). Minimum pulse widths were not validated by simulation.
+- **Not re-characterized** (keep SkyWater's shipped data, listed in each file's header): the don't-use cells that were
+  never characterized by this flow (their timing is SkyWater's, on SkyWater's scale, about 20 % faster than a Spectre
+  measurement would give), so a design should keep them don't-use; and the XOR / XNOR input (hidden) power, which
+  cannot be sensitized without switching the output.
+- **Interpolated points.** The combinational cells characterized from the DC state (SkyWater's cells, nand2_12,
+  nand2_16) were simulated on a 7 x 8 subset of each timing table (7 slews, 7 loads plus the first non-zero load);
+  the other entries are monotone (PCHIP) interpolation, validated against full-grid runs. Flip-flops use the full grid.
 - **Power:** see the exceptions above. The power of the uncharacterized don't-use stock cells is SkyWater's, which is
   on a different (non-physical) scale from the rest; a design that uses them mixes the two.
 - **Pin access:** several pins of the replaced cells still have fewer legal via positions than stock (the fewest:

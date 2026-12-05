@@ -1,6 +1,6 @@
 # sky130_faster: a faster sky130_fd_sc_hs standard-cell library for Cadence
 
-**Release B2.5 (2026.12.02).** SkyWater's open 130 nm high-speed standard-cell library `sky130_fd_sc_hs` (1.8 V,
+**Release B2.6 (2026.12.05).** SkyWater's open 130 nm high-speed standard-cell library `sky130_fd_sc_hs` (1.8 V,
 392 cells) set up for Cadence (Genus, Innovus, Pegasus, Quantus, Spectre, Virtuoso), with **32 cells replaced by
 faster designs** and **two new cells** (nand2_12, nand2_16). It is a drop-in replacement: the replaced cells keep
 SkyWater's names, pins, functions and footprints, so RTL and flow scripts need no change.
@@ -8,8 +8,13 @@ SkyWater's names, pins, functions and footprints, so RTL and flow scripts need n
 - **32 replaced cells:** hand-drawn layouts (inv, nand2/3/4, and2, xor2, dfxtp; nand2_8 two sites narrower than
   stock), SkyWater's circuits with resized transistors (xor2_1, xnor2, mux2, mux2i_1, a21oi, a22oi,
   a222oi, o21ai, o22ai), and transmission-gate multiplexers with buffered inputs (mux2i_2, mux2i_4, mux4_2).
-- **Timing** of the 34 cells: Spectre on Quantus field-solver extractions, referenced to SkyWater's shipped tables.
-- **Power:** absolute Spectre measurements for the 34 cells and 253 of SkyWater's own cells.
+- **Spectre-referenced Liberty (B2.6):** every measured value of `lib/` (timing, pin capacitance, power) is an
+  absolute Spectre measurement on Quantus field-solver extractions of the cells as drawn, for the 34 cells and for
+  SkyWater's own cells, with settle-window input capacitance; nothing is scaled to SkyWater's shipped tables. Those
+  tables are faster than simulation of the layouts, so **the periods quoted up to B2.5 were about 30 % optimistic**
+  ([what changed](docs/details.md#what-changed-in-the-timing-reference-b26)).
+- **Stock cells at Spectre values** in [`lib/stock_spectre/`](lib/stock_spectre/): SkyWater's cells measured the same
+  way, the reference for every comparison in this README.
 - **diode_2**, SkyWater's antenna diode, has a Liberty entry.
 - **Pin access (B2.4):** seven cells re-drawn so that every signal pin on li1 has at least 126 legal via positions
   (B2.3: down to 1), for routers other than Innovus; OpenROAD routes maf32 without violations.
@@ -70,47 +75,51 @@ cells. Per-trial data, power by component, the flow and the earlier B2.4 and B2.
 
 ## The 34 cells
 
-Layout pictures of every cell, stock against ours: [Cell layouts](#cell-layouts) below. Delay: change of the slowest
-arc (the cell's largest delay; flip-flops CLK to Q) at 60 ps / 10 fF, negative is faster; the mean over all arcs is in
-the details. Input cap: largest per-pin change. Pin access: contact positions on the
+Layout pictures of every cell, stock against ours: [Cell layouts](#cell-layouts) below. Both sides of every
+&Delta; are Spectre values: our cell from `lib/`, the stock cell from `lib/stock_spectre/` (Spectre on Quantus
+field-solver extractions of SkyWater's layouts), with settle-window input capacitance on both sides; up to B2.5 the
+stock side was SkyWater's shipped Liberty. Delay: change of the slowest arc (the cell's largest delay; flip-flops CLK
+to Q) at 60 ps / 10 fF, negative is faster; the mean over all arcs is in the details. Input cap: largest per-pin
+change. Against B2.5's table (stock side SkyWater's shipped Liberty) one sign changed: xnor2_2's slowest arc at TT, now
++2.4 % (B2.5 -1.8 %). Pin access: contact positions on the
 weakest signal pin (higher is better; "met1": reached directly on met1). Details: [docs/cell_specs.md](docs/cell_specs.md).
 
 | Cell | &Delta; delay, slowest arc (TT / SS &minus;40 &deg;C) | &Delta; input cap | Pin access | Sites |
 |---|---:|---:|---|---:|
-| **inv_2** | &minus;6.3 / &minus;6.3 % | &minus;3.7 % (A) | A 544&rarr;Y 204 | 3&rarr;3 |
-| **inv_4** | &minus;6.0 / &minus;7.5 % | &minus;7.1 % (A) | Y 4016&rarr;A 731 | 5&rarr;5 |
-| **nand2_1** | &minus;5.4 / &minus;5.4 % | &minus;3.2 % (B) | A 357&rarr;342 | 3&rarr;3 |
-| **nand2_2** | &minus;13.6 / &minus;14.4 % | &minus;2.3 % (A) | A 459&rarr;B 985 | 5&rarr;5 |
-| **nand2_8** | &minus;36.7 / &minus;46.0 % | &minus;1.2 % (A) | B 5373&rarr;350 | 17&rarr;15 |
-| **nand3_2** | &minus;10.5 / &minus;7.5 % | +19.8 % (A) | A 323&rarr;met1 | 7&rarr;7 |
-| **nand4_2** | &minus;17.6 / &minus;3.4 % | +30.6 % (A) | A 459&rarr;D 232 | 10&rarr;10 |
-| **and2_2** | &minus;7.4 / &minus;3.3 % | +16.7 % (A) | A 544&rarr;X 160 | 5&rarr;5 |
-| **and2_4** | &minus;13.0 / &minus;16.9 % | +13.3 % (A) | A 289&rarr;B 184 | 9&rarr;9 |
-| **xor2_1** | &minus;12.3 / &minus;12.7 % | +2.8 % (B) | A 1377&rarr;1377 | 8&rarr;8 |
-| **xor2_2** | &minus;18.8 / &minus;18.3 % | +43.4 % (A) | A 2159&rarr;177 | 10&rarr;10 |
-| **xor2_4** | &minus;22.1 / &minus;23.1 % | +19.2 % (A) | X 3088&rarr;B 436 | 18&rarr;18 |
-| **xnor2_1** | &minus;6.2 / &minus;4.9 % | +3.2 % (B) | A 459&rarr;459 | 7&rarr;7 |
-| **xnor2_2** | &minus;1.8 / &minus;4.2 % | +3.4 % (A) | A 952&rarr;952 | 11&rarr;11 |
-| **mux2_1** | &minus;6.8 / &minus;5.6 % | +15.0 % (S) | S 459&rarr;459 | 9&rarr;9 |
-| **mux2_2** | &minus;5.2 / &minus;3.5 % | +11.4 % (S) | A0 357&rarr;357 | 11&rarr;11 |
-| **mux2i_1** | &minus;9.1 / &minus;8.2 % | +2.9 % (S) | A1 357&rarr;357 | 8&rarr;8 |
-| **mux2i_2** | &minus;43.4 / &minus;37.7 % | +16.4 % (S) | A0 1533&rarr;Y 126 | 13&rarr;13 |
-| **mux2i_4** | &minus;43.3 / &minus;43.2 % | +24.3 % (S) | A0 1995&rarr;Y 178 | 21&rarr;21 |
-| **mux4_2** | &minus;22.5 / &minus;28.4 % | +7.3 % (A3) | A1 306&rarr;X 369 | 22&rarr;22 |
-| **a21oi_1** | &minus;5.9 / &minus;4.8 % | +4.7 % (A2) | B1 180&rarr;180 | 4&rarr;4 |
-| **a21oi_2** | &minus;4.3 / &minus;3.5 % | +5.8 % (B1) | B1 306&rarr;306 | 8&rarr;8 |
-| **a22oi_1** | &minus;5.8 / &minus;4.6 % | +5.0 % (B2) | A1 459&rarr;459 | 6&rarr;6 |
-| **a22oi_2** | &minus;4.4 / &minus;3.3 % | +4.9 % (A2) | B2 323&rarr;323 | 10&rarr;10 |
-| **a222oi_1** | &minus;7.8 / &minus;6.0 % | +5.4 % (C2) | A2 748&rarr;748 | 9&rarr;9 |
-| **a222oi_2** | &minus;6.0 / &minus;4.7 % | +5.9 % (B2) | A2 289&rarr;289 | 14&rarr;14 |
-| **o21ai_1** | &minus;6.3 / &minus;4.8 % | +5.0 % (A2) | A2 459&rarr;459 | 5&rarr;5 |
-| **o21ai_2** | &minus;5.1 / &minus;4.1 % | +5.2 % (A2) | B1 357&rarr;357 | 7&rarr;7 |
-| **o22ai_1** | &minus;6.7 / &minus;5.2 % | +5.2 % (B1) | B1 357&rarr;357 | 6&rarr;6 |
-| **o22ai_2** | &minus;5.2 / &minus;4.1 % | +4.8 % (B2) | B2 459&rarr;459 | 10&rarr;10 |
-| **dfxtp_2** | &minus;8.3 / &minus;9.5 % | +58.5 % (D) | CLK 704&rarr;Q 247 | 18&rarr;18 |
-| **dfxtp_4** | &minus;11.9 / &minus;13.5 % | +50.3 % (D) | CLK 704&rarr;442 | 20&rarr;20 |
-| **nand2_12** (vs nand2_8) | &minus;40.9 / &minus;48.5 % | +48.1 % (A) | B 5373&rarr;met1 | 17&rarr;21 |
-| **nand2_16** (vs nand2_8) | &minus;43.9 / &minus;50.8 % | +107.2 % (A) | B 5373&rarr;met1 | 17&rarr;29 |
+| **inv_2** | &minus;6.3 / &minus;6.2 % | &minus;3.7 % (A) | A 544&rarr;Y 204 | 3&rarr;3 |
+| **inv_4** | &minus;6.0 / &minus;7.4 % | &minus;7.1 % (A) | Y 4016&rarr;A 731 | 5&rarr;5 |
+| **nand2_1** | &minus;5.4 / &minus;5.3 % | &minus;3.2 % (B) | A 357&rarr;342 | 3&rarr;3 |
+| **nand2_2** | &minus;16.2 / &minus;16.9 % | &minus;2.2 % (A) | A 459&rarr;B 985 | 5&rarr;5 |
+| **nand2_8** | &minus;38.0 / &minus;44.2 % | &minus;1.2 % (A) | B 5373&rarr;350 | 17&rarr;15 |
+| **nand3_2** | &minus;18.1 / &minus;17.5 % | +19.7 % (A) | A 323&rarr;met1 | 7&rarr;7 |
+| **nand4_2** | &minus;24.0 / &minus;4.3 % | +30.3 % (A) | A 459&rarr;D 232 | 10&rarr;10 |
+| **and2_2** | &minus;7.4 / &minus;3.2 % | +16.3 % (A) | A 544&rarr;X 160 | 5&rarr;5 |
+| **and2_4** | &minus;13.8 / &minus;17.4 % | +13.0 % (A) | A 289&rarr;B 184 | 9&rarr;9 |
+| **xor2_1** | &minus;10.5 / &minus;12.7 % | +2.8 % (B) | A 1377&rarr;1377 | 8&rarr;8 |
+| **xor2_2** | &minus;27.5 / &minus;31.7 % | +42.3 % (A) | A 2159&rarr;177 | 10&rarr;10 |
+| **xor2_4** | &minus;27.7 / &minus;24.9 % | +18.1 % (A) | X 3088&rarr;B 436 | 18&rarr;18 |
+| **xnor2_1** | &minus;7.2 / &minus;6.1 % | +3.1 % (B) | A 459&rarr;459 | 7&rarr;7 |
+| **xnor2_2** | +2.4 / &minus;6.5 % | +3.7 % (B) | A 952&rarr;952 | 11&rarr;11 |
+| **mux2_1** | &minus;6.7 / &minus;5.6 % | +14.8 % (S) | S 459&rarr;459 | 9&rarr;9 |
+| **mux2_2** | &minus;5.2 / &minus;3.5 % | +11.0 % (S) | A0 357&rarr;357 | 11&rarr;11 |
+| **mux2i_1** | &minus;9.0 / &minus;8.2 % | +2.9 % (S) | A1 357&rarr;357 | 8&rarr;8 |
+| **mux2i_2** | &minus;42.6 / &minus;40.4 % | +16.5 % (S) | A0 1533&rarr;Y 126 | 13&rarr;13 |
+| **mux2i_4** | &minus;43.9 / &minus;42.1 % | +24.3 % (S) | A0 1995&rarr;Y 178 | 21&rarr;21 |
+| **mux4_2** | &minus;17.6 / &minus;28.9 % | +7.2 % (A3) | A1 306&rarr;X 369 | 22&rarr;22 |
+| **a21oi_1** | &minus;8.2 / &minus;7.6 % | +4.2 % (B1) | B1 180&rarr;180 | 4&rarr;4 |
+| **a21oi_2** | &minus;7.5 / &minus;7.4 % | +5.4 % (B1) | B1 306&rarr;306 | 8&rarr;8 |
+| **a22oi_1** | &minus;8.5 / &minus;8.0 % | +5.0 % (B2) | A1 459&rarr;459 | 6&rarr;6 |
+| **a22oi_2** | &minus;7.5 / &minus;7.3 % | +5.0 % (B2) | B2 323&rarr;323 | 10&rarr;10 |
+| **a222oi_1** | &minus;12.2 / &minus;11.8 % | +5.1 % (C2) | A2 748&rarr;748 | 9&rarr;9 |
+| **a222oi_2** | &minus;11.4 / &minus;11.8 % | +5.4 % (C1) | A2 289&rarr;289 | 14&rarr;14 |
+| **o21ai_1** | &minus;7.2 / &minus;6.0 % | +4.8 % (A2) | A2 459&rarr;459 | 5&rarr;5 |
+| **o21ai_2** | &minus;6.9 / &minus;6.2 % | +5.3 % (A2) | B1 357&rarr;357 | 7&rarr;7 |
+| **o22ai_1** | &minus;7.8 / &minus;6.5 % | +5.1 % (A2) | B1 357&rarr;357 | 6&rarr;6 |
+| **o22ai_2** | &minus;7.0 / &minus;6.2 % | +5.0 % (A2) | B2 459&rarr;459 | 10&rarr;10 |
+| **dfxtp_2** | &minus;8.3 / &minus;9.5 % | +58.7 % (D) | CLK 704&rarr;Q 247 | 18&rarr;18 |
+| **dfxtp_4** | &minus;12.3 / &minus;13.5 % | +50.7 % (D) | CLK 704&rarr;442 | 20&rarr;20 |
+| **nand2_12** (vs nand2_8) | &minus;40.6 / &minus;46.9 % | +48.1 % (A) | B 5373&rarr;met1 | 17&rarr;21 |
+| **nand2_16** (vs nand2_8) | &minus;42.4 / &minus;48.7 % | +107.2 % (A) | B 5373&rarr;met1 | 17&rarr;29 |
 
 Pin access: since B2.4 every signal pin on li1 has at least 126 contact positions. B2.4 re-drew the seven cells
 that had a pin below 100 (and2_4, dfxtp_2, dfxtp_4, mux4_2, nand2_2, nand4_2, xor2_4; B2.3 had 1 to 92 positions on
@@ -125,7 +134,9 @@ The Liberty files carry every arc.
 
 SkyWater's cell (Original) and ours (New) at one scale, drawn by SolfEDA (`python/render_cells.py`). Magenta:
 where a router can land a contact on each li1 signal pin, with the count. Click a picture for the full-size
-SVG of our cell; both SVGs are linked under it.
+SVG of our cell; both SVGs are linked under it. &Delta; delay and &Delta; input cap: our cell (`lib/`) against
+the stock cell at Spectre values (`lib/stock_spectre/`), both Spectre on Quantus extractions with
+settle-window input capacitance; 60 ps / 10 fF, negative is faster.
 
 <img src="docs/figures/layout/legend.png" width="100%" alt="layer colours">
 
@@ -134,7 +145,7 @@ SVG of our cell; both SVGs are linked under it.
 [<img src="docs/figures/layout/inv_2_pair.png" width="100%" alt="inv_2: stock and new layout">](docs/figures/layout/full/inv_2_ours.svg)
 Full size: [stock](docs/figures/layout/full/inv_2_stock.svg), [new](docs/figures/layout/full/inv_2_ours.svg)
 
-- &Delta; delay, slowest arc (TT / SS &minus;40 &deg;C): &minus;6.3 / &minus;6.3 %
+- &Delta; delay, slowest arc (TT / SS &minus;40 &deg;C): &minus;6.3 / &minus;6.2 %
 - &Delta; input cap: &minus;3.7 % (A)
 - Pin access: A 544&rarr;Y 204 (weakest pin)
 - Sites: 3&rarr;3
@@ -144,7 +155,7 @@ Full size: [stock](docs/figures/layout/full/inv_2_stock.svg), [new](docs/figures
 [<img src="docs/figures/layout/inv_4_pair.png" width="100%" alt="inv_4: stock and new layout">](docs/figures/layout/full/inv_4_ours.svg)
 Full size: [stock](docs/figures/layout/full/inv_4_stock.svg), [new](docs/figures/layout/full/inv_4_ours.svg)
 
-- &Delta; delay, slowest arc (TT / SS &minus;40 &deg;C): &minus;6.0 / &minus;7.5 %
+- &Delta; delay, slowest arc (TT / SS &minus;40 &deg;C): &minus;6.0 / &minus;7.4 %
 - &Delta; input cap: &minus;7.1 % (A)
 - Pin access: Y 4016&rarr;A 731 (weakest pin)
 - Sites: 5&rarr;5
@@ -154,7 +165,7 @@ Full size: [stock](docs/figures/layout/full/inv_4_stock.svg), [new](docs/figures
 [<img src="docs/figures/layout/nand2_1_pair.png" width="100%" alt="nand2_1: stock and new layout">](docs/figures/layout/full/nand2_1_ours.svg)
 Full size: [stock](docs/figures/layout/full/nand2_1_stock.svg), [new](docs/figures/layout/full/nand2_1_ours.svg)
 
-- &Delta; delay, slowest arc (TT / SS &minus;40 &deg;C): &minus;5.4 / &minus;5.4 %
+- &Delta; delay, slowest arc (TT / SS &minus;40 &deg;C): &minus;5.4 / &minus;5.3 %
 - &Delta; input cap: &minus;3.2 % (B)
 - Pin access: A 357&rarr;342 (weakest pin)
 - Sites: 3&rarr;3
@@ -164,8 +175,8 @@ Full size: [stock](docs/figures/layout/full/nand2_1_stock.svg), [new](docs/figur
 [<img src="docs/figures/layout/nand2_2_pair.png" width="100%" alt="nand2_2: stock and new layout">](docs/figures/layout/full/nand2_2_ours.svg)
 Full size: [stock](docs/figures/layout/full/nand2_2_stock.svg), [new](docs/figures/layout/full/nand2_2_ours.svg)
 
-- &Delta; delay, slowest arc (TT / SS &minus;40 &deg;C): &minus;13.6 / &minus;14.4 %
-- &Delta; input cap: &minus;2.3 % (A)
+- &Delta; delay, slowest arc (TT / SS &minus;40 &deg;C): &minus;16.2 / &minus;16.9 %
+- &Delta; input cap: &minus;2.2 % (A)
 - Pin access: A 459&rarr;B 985 (weakest pin)
 - Sites: 5&rarr;5
 
@@ -174,7 +185,7 @@ Full size: [stock](docs/figures/layout/full/nand2_2_stock.svg), [new](docs/figur
 [<img src="docs/figures/layout/nand2_8_pair.png" width="100%" alt="nand2_8: stock and new layout">](docs/figures/layout/full/nand2_8_ours.svg)
 Full size: [stock](docs/figures/layout/full/nand2_8_stock.svg), [new](docs/figures/layout/full/nand2_8_ours.svg)
 
-- &Delta; delay, slowest arc (TT / SS &minus;40 &deg;C): &minus;36.7 / &minus;46.0 %
+- &Delta; delay, slowest arc (TT / SS &minus;40 &deg;C): &minus;38.0 / &minus;44.2 %
 - &Delta; input cap: &minus;1.2 % (A)
 - Pin access: B 5373&rarr;350 (weakest pin)
 - Sites: 17&rarr;15
@@ -184,8 +195,8 @@ Full size: [stock](docs/figures/layout/full/nand2_8_stock.svg), [new](docs/figur
 [<img src="docs/figures/layout/nand3_2_pair.png" width="100%" alt="nand3_2: stock and new layout">](docs/figures/layout/full/nand3_2_ours.svg)
 Full size: [stock](docs/figures/layout/full/nand3_2_stock.svg), [new](docs/figures/layout/full/nand3_2_ours.svg)
 
-- &Delta; delay, slowest arc (TT / SS &minus;40 &deg;C): &minus;10.5 / &minus;7.5 %
-- &Delta; input cap: +19.8 % (A)
+- &Delta; delay, slowest arc (TT / SS &minus;40 &deg;C): &minus;18.1 / &minus;17.5 %
+- &Delta; input cap: +19.7 % (A)
 - Pin access: A 323&rarr;met1 (weakest pin)
 - Sites: 7&rarr;7
 
@@ -194,8 +205,8 @@ Full size: [stock](docs/figures/layout/full/nand3_2_stock.svg), [new](docs/figur
 [<img src="docs/figures/layout/nand4_2_pair.png" width="100%" alt="nand4_2: stock and new layout">](docs/figures/layout/full/nand4_2_ours.svg)
 Full size: [stock](docs/figures/layout/full/nand4_2_stock.svg), [new](docs/figures/layout/full/nand4_2_ours.svg)
 
-- &Delta; delay, slowest arc (TT / SS &minus;40 &deg;C): &minus;17.6 / &minus;3.4 %
-- &Delta; input cap: +30.6 % (A)
+- &Delta; delay, slowest arc (TT / SS &minus;40 &deg;C): &minus;24.0 / &minus;4.3 %
+- &Delta; input cap: +30.3 % (A)
 - Pin access: A 459&rarr;D 232 (weakest pin)
 - Sites: 10&rarr;10
 
@@ -204,8 +215,8 @@ Full size: [stock](docs/figures/layout/full/nand4_2_stock.svg), [new](docs/figur
 [<img src="docs/figures/layout/and2_2_pair.png" width="100%" alt="and2_2: stock and new layout">](docs/figures/layout/full/and2_2_ours.svg)
 Full size: [stock](docs/figures/layout/full/and2_2_stock.svg), [new](docs/figures/layout/full/and2_2_ours.svg)
 
-- &Delta; delay, slowest arc (TT / SS &minus;40 &deg;C): &minus;7.4 / &minus;3.3 %
-- &Delta; input cap: +16.7 % (A)
+- &Delta; delay, slowest arc (TT / SS &minus;40 &deg;C): &minus;7.4 / &minus;3.2 %
+- &Delta; input cap: +16.3 % (A)
 - Pin access: A 544&rarr;X 160 (weakest pin)
 - Sites: 5&rarr;5
 
@@ -214,8 +225,8 @@ Full size: [stock](docs/figures/layout/full/and2_2_stock.svg), [new](docs/figure
 [<img src="docs/figures/layout/and2_4_pair.png" width="100%" alt="and2_4: stock and new layout">](docs/figures/layout/full/and2_4_ours.svg)
 Full size: [stock](docs/figures/layout/full/and2_4_stock.svg), [new](docs/figures/layout/full/and2_4_ours.svg)
 
-- &Delta; delay, slowest arc (TT / SS &minus;40 &deg;C): &minus;13.0 / &minus;16.9 %
-- &Delta; input cap: +13.3 % (A)
+- &Delta; delay, slowest arc (TT / SS &minus;40 &deg;C): &minus;13.8 / &minus;17.4 %
+- &Delta; input cap: +13.0 % (A)
 - Pin access: A 289&rarr;B 184 (weakest pin)
 - Sites: 9&rarr;9
 
@@ -224,7 +235,7 @@ Full size: [stock](docs/figures/layout/full/and2_4_stock.svg), [new](docs/figure
 [<img src="docs/figures/layout/xor2_1_pair.png" width="100%" alt="xor2_1: stock and new layout">](docs/figures/layout/full/xor2_1_ours.svg)
 Full size: [stock](docs/figures/layout/full/xor2_1_stock.svg), [new](docs/figures/layout/full/xor2_1_ours.svg)
 
-- &Delta; delay, slowest arc (TT / SS &minus;40 &deg;C): &minus;12.3 / &minus;12.7 %
+- &Delta; delay, slowest arc (TT / SS &minus;40 &deg;C): &minus;10.5 / &minus;12.7 %
 - &Delta; input cap: +2.8 % (B)
 - Pin access: A 1377&rarr;1377 (weakest pin)
 - Sites: 8&rarr;8
@@ -234,8 +245,8 @@ Full size: [stock](docs/figures/layout/full/xor2_1_stock.svg), [new](docs/figure
 [<img src="docs/figures/layout/xor2_2_pair.png" width="100%" alt="xor2_2: stock and new layout">](docs/figures/layout/full/xor2_2_ours.svg)
 Full size: [stock](docs/figures/layout/full/xor2_2_stock.svg), [new](docs/figures/layout/full/xor2_2_ours.svg)
 
-- &Delta; delay, slowest arc (TT / SS &minus;40 &deg;C): &minus;18.8 / &minus;18.3 %
-- &Delta; input cap: +43.4 % (A)
+- &Delta; delay, slowest arc (TT / SS &minus;40 &deg;C): &minus;27.5 / &minus;31.7 %
+- &Delta; input cap: +42.3 % (A)
 - Pin access: A 2159&rarr;177 (weakest pin)
 - Sites: 10&rarr;10
 
@@ -244,8 +255,8 @@ Full size: [stock](docs/figures/layout/full/xor2_2_stock.svg), [new](docs/figure
 [<img src="docs/figures/layout/xor2_4_pair.png" width="100%" alt="xor2_4: stock and new layout">](docs/figures/layout/full/xor2_4_ours.svg)
 Full size: [stock](docs/figures/layout/full/xor2_4_stock.svg), [new](docs/figures/layout/full/xor2_4_ours.svg)
 
-- &Delta; delay, slowest arc (TT / SS &minus;40 &deg;C): &minus;22.1 / &minus;23.1 %
-- &Delta; input cap: +19.2 % (A)
+- &Delta; delay, slowest arc (TT / SS &minus;40 &deg;C): &minus;27.7 / &minus;24.9 %
+- &Delta; input cap: +18.1 % (A)
 - Pin access: X 3088&rarr;B 436 (weakest pin)
 - Sites: 18&rarr;18
 
@@ -254,8 +265,8 @@ Full size: [stock](docs/figures/layout/full/xor2_4_stock.svg), [new](docs/figure
 [<img src="docs/figures/layout/xnor2_1_pair.png" width="100%" alt="xnor2_1: stock and new layout">](docs/figures/layout/full/xnor2_1_ours.svg)
 Full size: [stock](docs/figures/layout/full/xnor2_1_stock.svg), [new](docs/figures/layout/full/xnor2_1_ours.svg)
 
-- &Delta; delay, slowest arc (TT / SS &minus;40 &deg;C): &minus;6.2 / &minus;4.9 %
-- &Delta; input cap: +3.2 % (B)
+- &Delta; delay, slowest arc (TT / SS &minus;40 &deg;C): &minus;7.2 / &minus;6.1 %
+- &Delta; input cap: +3.1 % (B)
 - Pin access: A 459&rarr;459 (weakest pin)
 - Sites: 7&rarr;7
 
@@ -264,8 +275,8 @@ Full size: [stock](docs/figures/layout/full/xnor2_1_stock.svg), [new](docs/figur
 [<img src="docs/figures/layout/xnor2_2_pair.png" width="100%" alt="xnor2_2: stock and new layout">](docs/figures/layout/full/xnor2_2_ours.svg)
 Full size: [stock](docs/figures/layout/full/xnor2_2_stock.svg), [new](docs/figures/layout/full/xnor2_2_ours.svg)
 
-- &Delta; delay, slowest arc (TT / SS &minus;40 &deg;C): &minus;1.8 / &minus;4.2 %
-- &Delta; input cap: +3.4 % (A)
+- &Delta; delay, slowest arc (TT / SS &minus;40 &deg;C): +2.4 / &minus;6.5 %
+- &Delta; input cap: +3.7 % (B)
 - Pin access: A 952&rarr;952 (weakest pin)
 - Sites: 11&rarr;11
 
@@ -274,8 +285,8 @@ Full size: [stock](docs/figures/layout/full/xnor2_2_stock.svg), [new](docs/figur
 [<img src="docs/figures/layout/mux2_1_pair.png" width="100%" alt="mux2_1: stock and new layout">](docs/figures/layout/full/mux2_1_ours.svg)
 Full size: [stock](docs/figures/layout/full/mux2_1_stock.svg), [new](docs/figures/layout/full/mux2_1_ours.svg)
 
-- &Delta; delay, slowest arc (TT / SS &minus;40 &deg;C): &minus;6.8 / &minus;5.6 %
-- &Delta; input cap: +15.0 % (S)
+- &Delta; delay, slowest arc (TT / SS &minus;40 &deg;C): &minus;6.7 / &minus;5.6 %
+- &Delta; input cap: +14.8 % (S)
 - Pin access: S 459&rarr;459 (weakest pin)
 - Sites: 9&rarr;9
 
@@ -285,7 +296,7 @@ Full size: [stock](docs/figures/layout/full/mux2_1_stock.svg), [new](docs/figure
 Full size: [stock](docs/figures/layout/full/mux2_2_stock.svg), [new](docs/figures/layout/full/mux2_2_ours.svg)
 
 - &Delta; delay, slowest arc (TT / SS &minus;40 &deg;C): &minus;5.2 / &minus;3.5 %
-- &Delta; input cap: +11.4 % (S)
+- &Delta; input cap: +11.0 % (S)
 - Pin access: A0 357&rarr;357 (weakest pin)
 - Sites: 11&rarr;11
 
@@ -294,7 +305,7 @@ Full size: [stock](docs/figures/layout/full/mux2_2_stock.svg), [new](docs/figure
 [<img src="docs/figures/layout/mux2i_1_pair.png" width="100%" alt="mux2i_1: stock and new layout">](docs/figures/layout/full/mux2i_1_ours.svg)
 Full size: [stock](docs/figures/layout/full/mux2i_1_stock.svg), [new](docs/figures/layout/full/mux2i_1_ours.svg)
 
-- &Delta; delay, slowest arc (TT / SS &minus;40 &deg;C): &minus;9.1 / &minus;8.2 %
+- &Delta; delay, slowest arc (TT / SS &minus;40 &deg;C): &minus;9.0 / &minus;8.2 %
 - &Delta; input cap: +2.9 % (S)
 - Pin access: A1 357&rarr;357 (weakest pin)
 - Sites: 8&rarr;8
@@ -304,8 +315,8 @@ Full size: [stock](docs/figures/layout/full/mux2i_1_stock.svg), [new](docs/figur
 [<img src="docs/figures/layout/mux2i_2_pair.png" width="100%" alt="mux2i_2: stock and new layout">](docs/figures/layout/full/mux2i_2_ours.svg)
 Full size: [stock](docs/figures/layout/full/mux2i_2_stock.svg), [new](docs/figures/layout/full/mux2i_2_ours.svg)
 
-- &Delta; delay, slowest arc (TT / SS &minus;40 &deg;C): &minus;43.4 / &minus;37.7 %
-- &Delta; input cap: +16.4 % (S)
+- &Delta; delay, slowest arc (TT / SS &minus;40 &deg;C): &minus;42.6 / &minus;40.4 %
+- &Delta; input cap: +16.5 % (S)
 - Pin access: A0 1533&rarr;Y 126 (weakest pin)
 - Sites: 13&rarr;13
 
@@ -314,7 +325,7 @@ Full size: [stock](docs/figures/layout/full/mux2i_2_stock.svg), [new](docs/figur
 [<img src="docs/figures/layout/mux2i_4_pair.png" width="100%" alt="mux2i_4: stock and new layout">](docs/figures/layout/full/mux2i_4_ours.svg)
 Full size: [stock](docs/figures/layout/full/mux2i_4_stock.svg), [new](docs/figures/layout/full/mux2i_4_ours.svg)
 
-- &Delta; delay, slowest arc (TT / SS &minus;40 &deg;C): &minus;43.3 / &minus;43.2 %
+- &Delta; delay, slowest arc (TT / SS &minus;40 &deg;C): &minus;43.9 / &minus;42.1 %
 - &Delta; input cap: +24.3 % (S)
 - Pin access: A0 1995&rarr;Y 178 (weakest pin)
 - Sites: 21&rarr;21
@@ -324,8 +335,8 @@ Full size: [stock](docs/figures/layout/full/mux2i_4_stock.svg), [new](docs/figur
 [<img src="docs/figures/layout/mux4_2_pair.png" width="100%" alt="mux4_2: stock and new layout">](docs/figures/layout/full/mux4_2_ours.svg)
 Full size: [stock](docs/figures/layout/full/mux4_2_stock.svg), [new](docs/figures/layout/full/mux4_2_ours.svg)
 
-- &Delta; delay, slowest arc (TT / SS &minus;40 &deg;C): &minus;22.5 / &minus;28.4 %
-- &Delta; input cap: +7.3 % (A3)
+- &Delta; delay, slowest arc (TT / SS &minus;40 &deg;C): &minus;17.6 / &minus;28.9 %
+- &Delta; input cap: +7.2 % (A3)
 - Pin access: A1 306&rarr;X 369 (weakest pin)
 - Sites: 22&rarr;22
 
@@ -334,8 +345,8 @@ Full size: [stock](docs/figures/layout/full/mux4_2_stock.svg), [new](docs/figure
 [<img src="docs/figures/layout/a21oi_1_pair.png" width="100%" alt="a21oi_1: stock and new layout">](docs/figures/layout/full/a21oi_1_ours.svg)
 Full size: [stock](docs/figures/layout/full/a21oi_1_stock.svg), [new](docs/figures/layout/full/a21oi_1_ours.svg)
 
-- &Delta; delay, slowest arc (TT / SS &minus;40 &deg;C): &minus;5.9 / &minus;4.8 %
-- &Delta; input cap: +4.7 % (A2)
+- &Delta; delay, slowest arc (TT / SS &minus;40 &deg;C): &minus;8.2 / &minus;7.6 %
+- &Delta; input cap: +4.2 % (B1)
 - Pin access: B1 180&rarr;180 (weakest pin)
 - Sites: 4&rarr;4
 
@@ -344,8 +355,8 @@ Full size: [stock](docs/figures/layout/full/a21oi_1_stock.svg), [new](docs/figur
 [<img src="docs/figures/layout/a21oi_2_pair.png" width="100%" alt="a21oi_2: stock and new layout">](docs/figures/layout/full/a21oi_2_ours.svg)
 Full size: [stock](docs/figures/layout/full/a21oi_2_stock.svg), [new](docs/figures/layout/full/a21oi_2_ours.svg)
 
-- &Delta; delay, slowest arc (TT / SS &minus;40 &deg;C): &minus;4.3 / &minus;3.5 %
-- &Delta; input cap: +5.8 % (B1)
+- &Delta; delay, slowest arc (TT / SS &minus;40 &deg;C): &minus;7.5 / &minus;7.4 %
+- &Delta; input cap: +5.4 % (B1)
 - Pin access: B1 306&rarr;306 (weakest pin)
 - Sites: 8&rarr;8
 
@@ -354,7 +365,7 @@ Full size: [stock](docs/figures/layout/full/a21oi_2_stock.svg), [new](docs/figur
 [<img src="docs/figures/layout/a22oi_1_pair.png" width="100%" alt="a22oi_1: stock and new layout">](docs/figures/layout/full/a22oi_1_ours.svg)
 Full size: [stock](docs/figures/layout/full/a22oi_1_stock.svg), [new](docs/figures/layout/full/a22oi_1_ours.svg)
 
-- &Delta; delay, slowest arc (TT / SS &minus;40 &deg;C): &minus;5.8 / &minus;4.6 %
+- &Delta; delay, slowest arc (TT / SS &minus;40 &deg;C): &minus;8.5 / &minus;8.0 %
 - &Delta; input cap: +5.0 % (B2)
 - Pin access: A1 459&rarr;459 (weakest pin)
 - Sites: 6&rarr;6
@@ -364,8 +375,8 @@ Full size: [stock](docs/figures/layout/full/a22oi_1_stock.svg), [new](docs/figur
 [<img src="docs/figures/layout/a22oi_2_pair.png" width="100%" alt="a22oi_2: stock and new layout">](docs/figures/layout/full/a22oi_2_ours.svg)
 Full size: [stock](docs/figures/layout/full/a22oi_2_stock.svg), [new](docs/figures/layout/full/a22oi_2_ours.svg)
 
-- &Delta; delay, slowest arc (TT / SS &minus;40 &deg;C): &minus;4.4 / &minus;3.3 %
-- &Delta; input cap: +4.9 % (A2)
+- &Delta; delay, slowest arc (TT / SS &minus;40 &deg;C): &minus;7.5 / &minus;7.3 %
+- &Delta; input cap: +5.0 % (B2)
 - Pin access: B2 323&rarr;323 (weakest pin)
 - Sites: 10&rarr;10
 
@@ -374,8 +385,8 @@ Full size: [stock](docs/figures/layout/full/a22oi_2_stock.svg), [new](docs/figur
 [<img src="docs/figures/layout/a222oi_1_pair.png" width="100%" alt="a222oi_1: stock and new layout">](docs/figures/layout/full/a222oi_1_ours.svg)
 Full size: [stock](docs/figures/layout/full/a222oi_1_stock.svg), [new](docs/figures/layout/full/a222oi_1_ours.svg)
 
-- &Delta; delay, slowest arc (TT / SS &minus;40 &deg;C): &minus;7.8 / &minus;6.0 %
-- &Delta; input cap: +5.4 % (C2)
+- &Delta; delay, slowest arc (TT / SS &minus;40 &deg;C): &minus;12.2 / &minus;11.8 %
+- &Delta; input cap: +5.1 % (C2)
 - Pin access: A2 748&rarr;748 (weakest pin)
 - Sites: 9&rarr;9
 
@@ -384,8 +395,8 @@ Full size: [stock](docs/figures/layout/full/a222oi_1_stock.svg), [new](docs/figu
 [<img src="docs/figures/layout/a222oi_2_pair.png" width="100%" alt="a222oi_2: stock and new layout">](docs/figures/layout/full/a222oi_2_ours.svg)
 Full size: [stock](docs/figures/layout/full/a222oi_2_stock.svg), [new](docs/figures/layout/full/a222oi_2_ours.svg)
 
-- &Delta; delay, slowest arc (TT / SS &minus;40 &deg;C): &minus;6.0 / &minus;4.7 %
-- &Delta; input cap: +5.9 % (B2)
+- &Delta; delay, slowest arc (TT / SS &minus;40 &deg;C): &minus;11.4 / &minus;11.8 %
+- &Delta; input cap: +5.4 % (C1)
 - Pin access: A2 289&rarr;289 (weakest pin)
 - Sites: 14&rarr;14
 
@@ -394,8 +405,8 @@ Full size: [stock](docs/figures/layout/full/a222oi_2_stock.svg), [new](docs/figu
 [<img src="docs/figures/layout/o21ai_1_pair.png" width="100%" alt="o21ai_1: stock and new layout">](docs/figures/layout/full/o21ai_1_ours.svg)
 Full size: [stock](docs/figures/layout/full/o21ai_1_stock.svg), [new](docs/figures/layout/full/o21ai_1_ours.svg)
 
-- &Delta; delay, slowest arc (TT / SS &minus;40 &deg;C): &minus;6.3 / &minus;4.8 %
-- &Delta; input cap: +5.0 % (A2)
+- &Delta; delay, slowest arc (TT / SS &minus;40 &deg;C): &minus;7.2 / &minus;6.0 %
+- &Delta; input cap: +4.8 % (A2)
 - Pin access: A2 459&rarr;459 (weakest pin)
 - Sites: 5&rarr;5
 
@@ -404,8 +415,8 @@ Full size: [stock](docs/figures/layout/full/o21ai_1_stock.svg), [new](docs/figur
 [<img src="docs/figures/layout/o21ai_2_pair.png" width="100%" alt="o21ai_2: stock and new layout">](docs/figures/layout/full/o21ai_2_ours.svg)
 Full size: [stock](docs/figures/layout/full/o21ai_2_stock.svg), [new](docs/figures/layout/full/o21ai_2_ours.svg)
 
-- &Delta; delay, slowest arc (TT / SS &minus;40 &deg;C): &minus;5.1 / &minus;4.1 %
-- &Delta; input cap: +5.2 % (A2)
+- &Delta; delay, slowest arc (TT / SS &minus;40 &deg;C): &minus;6.9 / &minus;6.2 %
+- &Delta; input cap: +5.3 % (A2)
 - Pin access: B1 357&rarr;357 (weakest pin)
 - Sites: 7&rarr;7
 
@@ -414,8 +425,8 @@ Full size: [stock](docs/figures/layout/full/o21ai_2_stock.svg), [new](docs/figur
 [<img src="docs/figures/layout/o22ai_1_pair.png" width="100%" alt="o22ai_1: stock and new layout">](docs/figures/layout/full/o22ai_1_ours.svg)
 Full size: [stock](docs/figures/layout/full/o22ai_1_stock.svg), [new](docs/figures/layout/full/o22ai_1_ours.svg)
 
-- &Delta; delay, slowest arc (TT / SS &minus;40 &deg;C): &minus;6.7 / &minus;5.2 %
-- &Delta; input cap: +5.2 % (B1)
+- &Delta; delay, slowest arc (TT / SS &minus;40 &deg;C): &minus;7.8 / &minus;6.5 %
+- &Delta; input cap: +5.1 % (A2)
 - Pin access: B1 357&rarr;357 (weakest pin)
 - Sites: 6&rarr;6
 
@@ -424,8 +435,8 @@ Full size: [stock](docs/figures/layout/full/o22ai_1_stock.svg), [new](docs/figur
 [<img src="docs/figures/layout/o22ai_2_pair.png" width="100%" alt="o22ai_2: stock and new layout">](docs/figures/layout/full/o22ai_2_ours.svg)
 Full size: [stock](docs/figures/layout/full/o22ai_2_stock.svg), [new](docs/figures/layout/full/o22ai_2_ours.svg)
 
-- &Delta; delay, slowest arc (TT / SS &minus;40 &deg;C): &minus;5.2 / &minus;4.1 %
-- &Delta; input cap: +4.8 % (B2)
+- &Delta; delay, slowest arc (TT / SS &minus;40 &deg;C): &minus;7.0 / &minus;6.2 %
+- &Delta; input cap: +5.0 % (A2)
 - Pin access: B2 459&rarr;459 (weakest pin)
 - Sites: 10&rarr;10
 
@@ -435,7 +446,7 @@ Full size: [stock](docs/figures/layout/full/o22ai_2_stock.svg), [new](docs/figur
 Full size: [stock](docs/figures/layout/full/dfxtp_2_stock.svg), [new](docs/figures/layout/full/dfxtp_2_ours.svg)
 
 - &Delta; delay, slowest arc (TT / SS &minus;40 &deg;C): &minus;8.3 / &minus;9.5 %
-- &Delta; input cap: +58.5 % (D)
+- &Delta; input cap: +58.7 % (D)
 - Pin access: CLK 704&rarr;Q 247 (weakest pin)
 - Sites: 18&rarr;18
 
@@ -444,8 +455,8 @@ Full size: [stock](docs/figures/layout/full/dfxtp_2_stock.svg), [new](docs/figur
 [<img src="docs/figures/layout/dfxtp_4_pair.png" width="100%" alt="dfxtp_4: stock and new layout">](docs/figures/layout/full/dfxtp_4_ours.svg)
 Full size: [stock](docs/figures/layout/full/dfxtp_4_stock.svg), [new](docs/figures/layout/full/dfxtp_4_ours.svg)
 
-- &Delta; delay, slowest arc (TT / SS &minus;40 &deg;C): &minus;11.9 / &minus;13.5 %
-- &Delta; input cap: +50.3 % (D)
+- &Delta; delay, slowest arc (TT / SS &minus;40 &deg;C): &minus;12.3 / &minus;13.5 %
+- &Delta; input cap: +50.7 % (D)
 - Pin access: CLK 704&rarr;442 (weakest pin)
 - Sites: 20&rarr;20
 
@@ -460,7 +471,7 @@ Compared with stock nand2_8, the nearest stock cell:
 [<img src="docs/figures/layout/nand2_12_pair.png" width="100%" alt="nand2_12: stock and new layout">](docs/figures/layout/full/nand2_12_ours.svg)
 Full size: [stock](docs/figures/layout/full/nand2_12_stock.svg), [new](docs/figures/layout/full/nand2_12_ours.svg)
 
-- &Delta; delay, slowest arc (TT / SS &minus;40 &deg;C): &minus;40.9 / &minus;48.5 %
+- &Delta; delay, slowest arc (TT / SS &minus;40 &deg;C): &minus;40.6 / &minus;46.9 %
 - &Delta; input cap: +48.1 % (A)
 - Pin access: B 5373&rarr;met1 (weakest pin)
 - Sites: 17&rarr;21
@@ -476,7 +487,7 @@ Compared with stock nand2_8, the nearest stock cell:
 [<img src="docs/figures/layout/nand2_16_pair.png" width="100%" alt="nand2_16: stock and new layout">](docs/figures/layout/full/nand2_16_ours.svg)
 Full size: [stock](docs/figures/layout/full/nand2_16_stock.svg), [new](docs/figures/layout/full/nand2_16_ours.svg)
 
-- &Delta; delay, slowest arc (TT / SS &minus;40 &deg;C): &minus;43.9 / &minus;50.8 %
+- &Delta; delay, slowest arc (TT / SS &minus;40 &deg;C): &minus;42.4 / &minus;48.7 %
 - &Delta; input cap: +107.2 % (A)
 - Pin access: B 5373&rarr;met1 (weakest pin)
 - Sites: 17&rarr;29
@@ -561,7 +572,7 @@ Installing SolfEDA: [python/README.md](python/README.md).
 
 | Path | What |
 |---|---|
-| `lib/` | Liberty `sky130_fd_sc_hs__<corner>.lib.gz`: SS 150 C, SS 100 C, SS -40 C, TT 25 C, FF -40 C; `ccs/` with CCS noise; `open/` the open Liberty (SolfEDA + ngspice, four corners, [README](lib/open/README.md)) |
+| `lib/` | Liberty `sky130_fd_sc_hs__<corner>.lib.gz`: SS 150 C, SS 100 C, SS -40 C, TT 25 C, FF -40 C, Spectre values (B2.6), provenance of every cell group in `provenance_<corner>.json`; `stock_spectre/` SkyWater's cells at Spectre values ([README](lib/stock_spectre/README.md)); `open/` the open Liberty (SolfEDA + ngspice, four corners, [README](lib/open/README.md)) |
 | `lef/` | tech LEF (`sky130_fd_sc_hs.tlef`, Innovus variant `sky130_fd_sc_hs_innovus.tlef`), cell LEF `sky130_fd_sc_hs_cells.lef`; `abstract/` Abstract Generator LEF |
 | `gds/` | merged library GDS `sky130_fd_sc_hs.gds`; `cells/` one GDS per cell |
 | `cdl/` | library CDL (LVS netlist) |

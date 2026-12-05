@@ -2,6 +2,6 @@ sky130_fd_sc_hs_cadence 2026.11.27
 sky130_fd_sc_hs 1d051f49bfe4e2fe9108d702a8bc2e9c081005a4
 sky130_fd_pr f62031a1be9aefe902d6d54cddd6f59b57627436
 sky130_cds e7194f64aa375e540fa1e46ab23d8a10d917b83c
-sky130_faster 2026.12.02-B2.5 (32 cells replaced and nand2_12, nand2_16 added; timing referenced to SkyWater's tables; power measured with Spectre (physical) for 287 cells; and2_2 (B2.3) and and2_4, dfxtp_2, dfxtp_4, mux4_2, nand2_2, nand4_2, xor2_4 (B2.4) re-drawn for pin access, nand4_2 on SkyWater's 10 sites; inv_2, nand2_1, nand2_2, nand2_8, nand3_2, nand4_2, and2_2, and2_4, xor2_2, xor2_4, mux2i_2, mux2i_4, mux4_2, dfxtp_2, dfxtp_4, nand2_12 and nand2_16 (B2.5) re-drawn with simpler layouts; diode_2 Liberty entry added; README.md, CHANGELOG.md, docs/release_notes.md)
+sky130_faster 2026.12.05-B2.6 (32 cells replaced and nand2_12, nand2_16 added; Spectre-referenced Liberty: absolute Spectre values on Quantus extractions for 306 of 379 cells at five corners, settle-window pin capacitance, nothing scaled to SkyWater's tables; lib/stock_spectre (SkyWater's cells at Spectre values) added; lib/ccs removed; layouts as B2.5; README.md, CHANGELOG.md, docs/release_notes.md)
 solfeda 9c13cc429d54aa96e0387fa8f001ecda75b37b70 (python/ cell generators)
-solfeda open-liberty branch on 2878629 (solfeda.libchar; lib/open open Liberty; the B2.5 cells characterized with the same libchar code and settings)
+solfeda open-liberty branch on 2878629 (solfeda.libchar; lib/open open Liberty; the B2.5 cells characterized with the same libchar code and settings; B2.6 pin capacitance re-written with the settle window from the same records)

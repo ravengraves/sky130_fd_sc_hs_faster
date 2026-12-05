@@ -18,7 +18,7 @@ step_manifest() { step "MANIFEST.sha256"; sha256sum --quiet -c MANIFEST.sha256 &
 step_views() { step "Liberty, LEF, CDL, OA views"; $PYTHON tests/check_release.py liberty lef cdl oa; done_ views; }
 step_gds() { step "GDS against LEF sizes and the cell list"; $PYTHON tests/check_release.py gds; done_ gds; }
 step_links() { step "Markdown links and images"; $PYTHON tests/check_release.py links; done_ links; }
-step_digest() { step "Liberty timing and non-power content against release B2.2"; $PYTHON tests/check_release.py digest; done_ digest; }
+step_digest() { step "Liberty timing and non-power content against release B2.6; Spectre note per cell"; $PYTHON tests/check_release.py digest; done_ digest; }
 step_scrub() { step "scrub: no machine paths, addresses, host or user names"; $PYTHON tests/check_scrub.py; done_ scrub; }
 step_syntax() {
   step "syntax: py_compile, bash -n, Tcl"

@@ -2,6 +2,52 @@
 
 Full notes, with every measured value: [docs/release_notes.md](docs/release_notes.md).
 
+## 2026.12.05-B2.6
+
+- **Spectre-referenced Liberty.** Every measured value of `lib/` (timing, setup / hold, minimum pulse width,
+  `max_capacitance`, pin capacitance, internal power, leakage) is now an absolute Spectre 25.1 measurement on Quantus
+  field-solver extractions of the cells as drawn, at all five corners (SS 100 C included); nothing is scaled to
+  SkyWater's shipped tables. 306 of the 379 cells per file: the 34 cells of this project, 255 of SkyWater's cells from
+  the stock Spectre library (the 253 of B2.3's power data and the enable flip-flops edfxtp_1 / edfxbp_1),
+  16 don't-use cells characterized for this release (clkdlyinv3sd1-3_1, clkdlyinv5sd1-3_1, dlymetal6s2s / 4s / 6s_1,
+  fah_1 / 2 / 4, fahcin_1, fahcon_1, decap_4 / 8) and diode_2. The other 73 don't-use cells keep SkyWater's data and are
+  listed in each file's header. Structure (functions, `when`, templates, grids, areas) is unchanged. Each cell group
+  says where its values come from; `lib/provenance_<corner>.json` gives every input file's sha256.
+- **What changed in the timing reference:** up to B2.5 SkyWater's cells carried SkyWater's shipped timing, and this
+  project's cells shipped x (our cell / SkyWater's cell). SkyWater's tables are faster than simulation of the drawn
+  layouts (about 1.2 times overall, 1.3 to 1.4 times at light load), and on two routed maf32 paths simulated with
+  Spectre, Innovus with the B2.5 Liberty was 29 to 32 % fast. **Every period quoted for B2.0 to B2.5 (and for stock
+  with SkyWater's Liberty) is about 30 % optimistic**; the earlier relative comparisons used the same reference on
+  both sides. Details: [docs/details.md](docs/details.md#what-changed-in-the-timing-reference-b26).
+- **Input pin capacitance: settle window** (input charge until the cell has settled, Miller charge included), in
+  `lib/`, `lib/stock_spectre/` and `lib/open/`.
+- **Against B2.5's `lib/`** (per corner, median over cells of each cell's median ratio): delay at loads below 5 fF
+  1.31 to 1.37, 5 to 20 fF 1.16 to 1.26, above 20 fF 1.08 to 1.17; transition 1.07 to 1.18; pin capacitance 1.28 to
+  1.30 (TT, SS -40 C, SS 150 C, FF -40 C). This project's cells and SkyWater's change alike; the 73 kept cells are
+  unchanged. At SS 100 C the 34 cells' timing is unchanged (B2.5 already carried their uncalibrated measurement there)
+  and their power is new.
+- **New: `lib/stock_spectre/`**, SkyWater's cells at Spectre values (376 cells, five corners; 287 characterized, 89
+  don't-use cells with SkyWater's data), the reference of every comparison in the README. Values as delivered by its
+  build; only the per-cell comments are reworded.
+- **Removed: `lib/ccs/`** (SkyWater's CCS-noise data, which no longer matched the NLDM tables).
+- **Per-cell deltas** (README cell table, Cell layouts, `docs/cell_specs.md`) now compare our cell in `lib/` with the
+  stock cell in `lib/stock_spectre/`, both Spectre with settle-window pin capacitance (B2.5: against SkyWater's
+  shipped Liberty).Most deltas move by less than a point; the
+  sign changes for xnor2_2's slowest arc at TT (B2.5 -1.8 %, now +2.4 %) and two near-zero values (xnor2_2 mean delay
+  at SS -40 C +0.1 -> -0.6 %, mux2_2 A0 capacitance 0.0 -> -0.3 %).
+- **`lib/open/`** (library names `_solfeda_B26`): input pin capacitance re-written with the settle window from the
+  same per-cell records (2,805 values per corner); every other value is B2.5's. It now agrees with `lib/` within about
+  2 % (delay 0.977 to 0.987, pin capacitance 0.994 to 0.995, median per corner).
+- **maf32 restated with Spectre Liberty on both sides** (README "Results"; B2.5's trials move to `docs/details.md` as
+  history): one synthesis per library at 7.0 ns, the same recipe, CTS maximum transition 0.26 ns (0.21 is below what
+  CCOpt reaches with settle-window pin capacitance). At 7.0 ns: all 4 trials of this library clean, best 6.463 ns,
+  against 2 of 5 stock trials, best 6.898 ns (-6.3 %; mean -6.5 %). Tightest clean target: 6.6 ns against 6.8 ns.
+  Cell area +8.8 %, power and energy per cycle at TT +40 %. Re-timed with the open Liberty, the same databases give
+  0.986 to 1.008 times the period.
+- **CI:** the Liberty digest reference moves from B2.2 to B2.6 (`tests/data/liberty_digest_B2.6.json`), the
+  five `lib/` files only; a new check requires a Spectre note in every cell group except the cells the header lists as
+  SkyWater's data, and that no input pin repeats a capacitance attribute.
+
 ## 2026.12.02-B2.5
 
 - **Seventeen cells re-drawn with simpler layouts:** inv_2, nand2_1, nand2_2, nand2_8, nand3_2, nand4_2, and2_2, and2_4,

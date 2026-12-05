@@ -14,11 +14,13 @@ gds       each gds/cells/<cell>.gds has one top cell of that name whose cell bou
 cdl       one .subckt per LEF macro
 oa        a layout and a symbol view for every cell in cadence/oa/sky130_fd_sc_hs
 links     every relative link and image of every Markdown file in the repository resolves
-digest    the timing groups and all non-power content of every cell in the eight sky130_fd_sc_hs Liberty files
-          equal the digests recorded from release 2026.11.29-B2.2 (tests/data/liberty_digest_B2.2.json), except
-          the cells listed there as re-characterized since, and the cell set is B2.2's plus the cells listed there as
-          added; i.e. B2.3 changed power data only, and B2.3 to B2.5 the listed cells (and2_2; the seven cells
-          re-drawn for pin access in B2.4; the 17 cells re-drawn in B2.5)
+digest    the timing groups and all non-power content of every cell in the five sky130_fd_sc_hs Liberty files of
+          lib/ equal the digests recorded from release 2026.12.05-B2.6 (tests/data/liberty_digest_B2.6.json), except
+          the cells listed there as re-characterized since, and the cell set is B2.6's plus the cells listed there as
+          added. B2.6 replaced every measured number (Spectre-referenced Liberty), so the reference moved from B2.2
+          to B2.6. Also: every cell group of those files says where its values come from (a B2.6 Spectre note), except
+          the cells the file header lists as keeping SkyWater's shipped data; and no input pin repeats a
+          capacitance attribute
 
   python3 tests/check_release.py --write-digest DIR   writes that digest file from DIR/lib (maintainers)
 
@@ -40,9 +42,12 @@ PHYSICAL_ONLY = {'fill_1', 'fill_2', 'fill_4', 'fill_8', 'fill_diode_2', 'fill_d
                  'tap_1', 'tap_2', 'tapmet1_2', 'tapvgnd2_1', 'tapvgnd_1', 'tapvpwrvgnd_1'}
 FDSC_LIBS = ['lib/sky130_fd_sc_hs__ff_n40C_1v95_ccsnoise.lib.gz', 'lib/sky130_fd_sc_hs__ss_100C_1v60.lib.gz',
              'lib/sky130_fd_sc_hs__ss_150C_1v60.lib.gz', 'lib/sky130_fd_sc_hs__ss_n40C_1v60_ccsnoise.lib.gz',
-             'lib/sky130_fd_sc_hs__tt_025C_1v80_ccsnoise.lib.gz', 'lib/ccs/sky130_fd_sc_hs__ff_n40C_1v95_ccsnoise.lib.gz',
-             'lib/ccs/sky130_fd_sc_hs__ss_n40C_1v60_ccsnoise.lib.gz', 'lib/ccs/sky130_fd_sc_hs__tt_025C_1v80_ccsnoise.lib.gz']
-DIGEST = ROOT / 'tests/data/liberty_digest_B2.2.json'
+             'lib/sky130_fd_sc_hs__tt_025C_1v80_ccsnoise.lib.gz']
+DIGEST = ROOT / 'tests/data/liberty_digest_B2.6.json'
+# B2.6 cell notes: the 34 cells ('sky130_faster ... absolute Spectre'), SkyWater's cells ('SkyWater cell ... absolute
+# Spectre'), diode_2 (its B2.3 Spectre note)
+SPECTRE_NOTE = re.compile(r'/\* (sky130_faster [^*]*absolute Spectre|SkyWater cell [^*]*absolute Spectre|sky130_faster '
+                          r'2026-11-29: stock antenna-diode cell)')
 POWER_GROUPS = {'internal_power', 'leakage_power'}
 # Known differences of the base kit (2026.11.18 on), not of this library: the merged library GDS carries xor3_1
 # before its met1 fix (docs/patches/cell-fixes.txt); gds/cells and the LEF have the fixed cell.
@@ -389,7 +394,7 @@ def step_digest(R, ctx):
         cells = ctx['lib'].get(f) or parse_liberty(R / f)
         extra = {c[len(PREFIX):] for c in cells} - {c[len(PREFIX):] for c in ref['files'][f]}
         if extra != added:
-            err('digest: %s cells added since B2.2: %s, expected %s' % (f, sorted(extra), sorted(added)))
+            err('digest: %s cells added since B2.6: %s, expected %s' % (f, sorted(extra), sorted(added)))
             bad += 1
         for c, d in ref['files'][f].items():
             if c[len(PREFIX):] in skip:
@@ -398,17 +403,41 @@ def step_digest(R, ctx):
                 err('digest: %s %s missing' % (f, c))
                 bad += 1
             elif cells[c]['timing'][:len(d['timing'])] != d['timing']:
-                err('digest: %s %s timing groups differ from B2.2' % (f, c))
+                err('digest: %s %s timing groups differ from B2.6' % (f, c))
                 bad += 1
             elif cells[c]['nonpower'][:len(d['nonpower'])] != d['nonpower']:
-                err('digest: %s %s non-power content differs from B2.2' % (f, c))
+                err('digest: %s %s non-power content differs from B2.6' % (f, c))
                 bad += 1
-    print('digest: %d files, cells other than %s: %d differ from B2.2; added: %s'
+    print('digest: %d files, cells other than %s: %d differ from B2.6; added: %s'
           % (len(FDSC_LIBS), sorted(skip) or '-', bad, sorted(added) or '-'))
+    for f in FDSC_LIBS:
+        text = read(R / f)
+        head = re.search(r'keep SkyWater\'s shipped data, because they were not characterized \([^)]*\): ([^.]*)\.', text)
+        shipped = set(head.group(1).split(', ')) if head else set()
+        starts = [(m.start(), m.group(1)) for m in re.finditer(r'\n  cell \("%s(\w+)"\)' % PREFIX, text)]
+        noted, missing = 0, []
+        for k, (pos, c) in enumerate(starts):
+            body = text[pos:starts[k + 1][0] if k + 1 < len(starts) else len(text)]
+            first = re.search(r'/\*.*?\*/', body[:4000], re.S)
+            if first and SPECTRE_NOTE.match(first.group(0)):
+                noted += 1
+            elif c not in shipped:
+                missing.append(c)
+        if missing or noted + len(shipped) != len(starts):
+            err('reference: %s: %d cells without a B2.6 Spectre note and not listed as shipped: %s'
+                % (f, len(missing), missing[:8]))
+        print('reference: %s: %d cells with a Spectre note, %d listed as SkyWater shipped data' % (f, noted, len(shipped)))
+        dup = 0
+        for pin in re.split(r'\n    pin \(', text)[1:]:
+            pin = pin.split('\n    }', 1)[0]
+            for attr in ('capacitance', 'rise_capacitance', 'fall_capacitance'):
+                dup += len(re.findall(r'\n      %s :' % attr, pin)) > 1
+        if dup:
+            err('reference: %s: %d pins repeat a capacitance attribute (the last one would win)' % (f, dup))
 
 
 def write_digest(libdir, recharacterized, added):
-    out = {'source': 'release 2026.11.29-B2.2', 'recharacterized_since': recharacterized, 'added_since': added,
+    out = {'source': 'release 2026.12.05-B2.6', 'recharacterized_since': recharacterized, 'added_since': added,
            'files': {}}
     for f in FDSC_LIBS:
         cells = parse_liberty(Path(libdir) / f)
@@ -428,9 +457,9 @@ def main():
     ap.add_argument('steps', nargs='*')
     a = ap.parse_args()
     if a.write_digest:
-        write_digest(a.write_digest, {c: 'timing and power re-characterized after B2.2'
+        write_digest(a.write_digest, {c: 'timing and power re-characterized after B2.6'
                                       for c in a.recharacterized.split(',') if c},
-                     {c: 'Liberty group added after B2.2' for c in a.added.split(',') if c})
+                     {c: 'Liberty group added after B2.6' for c in a.added.split(',') if c})
         return
     R = Path(a.release)
     if a.write_manifest:

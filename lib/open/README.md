@@ -6,9 +6,10 @@ Liberty files of this release made with **open tools only**:
 - ngspice simulates the extracted cells.
 - No Quantus, no Spectre and no calibration to SkyWater's shipped tables are involved, so every value is absolute.
 
-The Liberty in [`lib/`](..) keeps its timing referenced to SkyWater's shipped tables
-([docs/details.md](../../docs/details.md)). Use this folder when you want timing that matches simulation of the drawn
-layouts, or a library made without commercial tools, for example with Yosys and OpenROAD.
+Since B2.6 the Liberty in [`lib/`](..) is absolute as well: Spectre on Quantus field-solver extractions of the same
+layouts ([docs/details.md](../../docs/details.md#what-changed-in-the-timing-reference-b26)). The two agree within about
+2 % in delay (see [Checks](#checks)). Use this folder for a library made without commercial tools, for example with
+Yosys and OpenROAD.
 
 ## Files
 
@@ -23,7 +24,7 @@ layouts, or a library made without commercial tools, for example with Yosys and 
 - **File names:** they are those of `lib/`, so a flow can switch by pointing at this folder.
   - `_ccsnoise` is part of the corner's name in `lib/`; neither set has CCS data.
   - There is no SS 100 C file.
-- **Library names:** they end in `_solfeda_B25`, for example `sky130_fd_sc_hs__tt_025C_1v80_ccsnoise_solfeda_B25`, so
+- **Library names:** they end in `_solfeda_B26`, for example `sky130_fd_sc_hs__tt_025C_1v80_ccsnoise_solfeda_B26`, so
   both sets can be loaded side by side.
 - **Reused cells:** B2.5 re-characterized only the 17 cells it re-drew (inv_2, nand2_1, nand2_2, nand2_8, nand3_2,
   nand4_2, and2_2, and2_4, xor2_2, xor2_4, mux2i_2, mux2i_4, mux4_2, dfxtp_2, dfxtp_4, nand2_12, nand2_16). The other
@@ -32,6 +33,11 @@ layouts, or a library made without commercial tools, for example with Yosys and 
   valid because those cells' extracted netlists are byte-identical in the three builds at all three temperatures; in
   B2.4, 159 (SS 150 C) and 148 (FF -40 C) of them were also re-run and came out bit-identical. Each cell's source is in
   the report.
+- **B2.6: settle-window pin capacitance.** B2.6 re-wrote every input pin capacitance (2,805 values per corner) with the
+  settle window, from the same per-cell records; every other value is B2.5's. The records' ramp-window values reproduce
+  the B2.5 files (2,804 of 2,805 per corner; one 0.01 fF rounding tie). Why: on two real maf32 paths simulated with
+  Spectre, the ramp-window files timed 7 to 8 % fast and the settle-window files within 1 %
+  ([docs/details.md](../../docs/details.md#what-changed-in-the-timing-reference-b26)).
 
 ## Cells
 
@@ -76,7 +82,7 @@ python -m solfeda.libchar extract WORK --release KIT --cells-file CELLS --temps 
 python -m solfeda.libchar char WORK --liberty lib/sky130_fd_sc_hs__tt_025C_1v80_ccsnoise.lib.gz --view tt \
     --cells-file CELLS --release KIT --jobs 16
 python -m solfeda.libchar write WORK --liberty lib/sky130_fd_sc_hs__tt_025C_1v80_ccsnoise.lib.gz --view tt \
-    --out sky130_fd_sc_hs__tt_025C_1v80_ccsnoise.lib          # --pincap-window ramp is the default
+    --out sky130_fd_sc_hs__tt_025C_1v80_ccsnoise.lib          # --pincap-window settle is the default
 ```
 
 `KIT` is the base Cadence kit tree with this release's 34 cells in place. `extract` takes each cell's GDS and CDL from
@@ -104,14 +110,18 @@ ngspice 45.2 with the KLU solver and SkyWater's `sky130_fd_pr` model cards of th
   - CLK to Q on the full grid, with a data slew of 100 ps.
   - Setup and hold by a search for a 10 % CLK-to-Q pushout, at 1 ps resolution and 5 fF, on a 5 x 5 subset of the
     constraint grid, PCHIP-filled.
-- **Input pin capacitance, ramp window:**
-  - The charge drawn from the input source only while its own ramp runs, divided by VDD.
-  - Measured at slew `index_1[2]` (0.026 ns), with the outputs loaded by `index_2[1]`, as the maximum over the
-    sensitizing side-input states, rise and fall separately. `capacitance` is their mean.
-  - This is what NLDM timers (OpenSTA, Genus, Innovus) expect, and it reproduces SkyWater's values: for example
-    inv_1 A is 3.13 fF against SkyWater's 2.95 fF.
-  - The settle window, which adds the Miller charge after the input has crossed, comes out about 27 % higher. It is
-    available as `--pincap-window settle`.
+- **Input pin capacitance, settle window (since B2.6):**
+  - The charge drawn from the input source from just before its ramp until the cell has settled, divided by VDD, so
+    the Miller charge that flows after the input has crossed is included.
+  - Measured at the fastest slew `index_1[0]` with no output load, as the maximum over the sensitizing side-input
+    states, rise and fall separately. `capacitance` is their mean.
+  - A real receiver draws that Miller charge inside its driver's edge: it barely moves the driver's 50 % point but
+    stretches the second half of the edge, and the next stage's delay follows. With the settle window, NLDM timing of
+    real maf32 paths and of gate chains tracks Spectre within 0 to 9 % (paths within 1 %); with the ramp window it was
+    7 to 28 % fast.
+  - The ramp window (the charge drawn only while the input's own ramp runs, at slew `index_1[2]` and load
+    `index_2[1]`; B2.5's files) is about 23 to 29 % lower (median per corner over the 935 input pins). It is still
+    available as `--pincap-window ramp`.
 - **Internal energy:**
   - Supply energy less leakage and less the load's C VDD^2 on a rise, on 7 x 7 points (loads up to
     `max_capacitance`), PCHIP-filled.
@@ -150,16 +160,18 @@ Writing their groups into the B2.4 files took about 1 min per corner.
   - OpenSTA gives one warning, STA-1171 (`default_fanout_load` is 0), which comes from the library header, as in
     SkyWater's files.
   - `tests/check_release.py liberty` parses them in CI.
-- **Against Spectre on Quantus field-solver extractions of the same layouts** (median absolute error, per corner):
+- **Against Spectre on Quantus field-solver extractions of the same layouts** (B2.5 files, median absolute error, per
+  corner):
   - delay 1.3 to 2.0 %; on average the open values are 0.5 to 2.8 % faster;
   - internal energy 0.8 to 1.2 %;
   - pin capacitance 0.6 to 0.7 % (SkyWater's cells).
-- **Against `lib/`** (median):
-  - **Delay is 12 to 19 % slower** in these files, 16 to 21 % on average. `lib/` is referenced to SkyWater's shipped
-    tables, and those are faster than simulation of the extracted layouts: for SkyWater's own cells, these files are
-    14 to 20 % slower than SkyWater's Liberty, and Spectre on Quantus extractions shows the same gap.
-  - **Internal energy agrees to 0.5 to 0.7 %**, because the power in `lib/` is Spectre-measured too.
-  - Pin capacitance differs by 5 to 7 %.
+- **Against `lib/`** (B2.6; per corner, median over the 276 cells of each cell's median ratio open / `lib/`):
+  - **delay 0.977 to 0.987**, transition 0.974 to 0.978: these files are 1 to 2 % faster than the Spectre values of
+    `lib/`, the difference between the two extractions and simulators;
+  - **pin capacitance 0.994 to 0.995**: both use the settle window;
+  - internal energy agrees to 0.5 to 0.7 % (B2.5 measurement; unchanged).
+  - Up to B2.5, `lib/` was referenced to SkyWater's shipped tables, and these files were 12 to 19 % slower than it
+    (median): SkyWater's tables are faster than simulation of the extracted layouts.
 - **Reproducibility:** a second, independent build on another machine with other GPUs repeated the B2 open build for
   the 269 cells B2.4 did not change.
   - **Netlists:** the extracted netlists are byte-identical at all three temperatures.
