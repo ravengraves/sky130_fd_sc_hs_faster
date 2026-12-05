@@ -1,9 +1,16 @@
 #!/usr/bin/env python3
 """Tables and the summary figure of the maf32 comparison (README.md, "Results") from runs.json.
 
-  python3 docs/maf32/make_tables.py                   Markdown tables on stdout (stock against B2.5), docs/maf32/maf32_summary.png
-  python3 docs/maf32/make_tables.py --history [B24|B2]  the same tables for an earlier release's runs (stock against B2.4
-                                                        (default) or B2.3; no figure)
+  python3 docs/maf32/make_tables.py                   Markdown tables on stdout (stock against B2.6, both with Spectre
+                                                        Liberty), docs/maf32/maf32_summary.png
+  python3 docs/maf32/make_tables.py --history [B25|B24|B2]  the same tables for an earlier release's runs (SkyWater's
+                                                        shipped stock Liberty against B2.5 (default), B2.4 or B2.3; no
+                                                        figure). Those Liberty files were referenced to SkyWater's
+                                                        shipped tables, about 30 % optimistic against Spectre.
+
+B2.6: both libraries are synthesized once at 7.0 ns; the summary compares the place-and-route trials at that common
+7.0 ns target; the minimum-period table adds the trials at tighter targets (the same netlist, the clock latencies of the
+schedule moved with the target).
 
 runs.json holds one record per place-and-route trial (written from the flow's reports): the library, the target
 period, the floorplan utilization, setup WNS / TNS per view, hold WNS, the achieved period (target - worst setup
@@ -17,9 +24,11 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 VIEWS = [('fdsc_cold_view', 'SS 1.60 V -40 C'), ('fdsc_slow_view', 'SS 1.60 V 150 C'), ('fdsc_typ_view', 'TT 1.80 V 25 C')]
-NAMES = {'stock': 'Stock (SkyWater)', 'B2': 'sky130_faster B2.3', 'B24': 'sky130_faster B2.4', 'B25': 'sky130_faster B2.5'}
-LIBS = [('stock', NAMES['stock']), ('B25', NAMES['B25'])]
-HISTORY = {k: [('stock', NAMES['stock']), (k, NAMES[k])] for k in ('B24', 'B2')}
+NAMES = {'stock': 'Stock (SkyWater)', 'B2': 'sky130_faster B2.3', 'B24': 'sky130_faster B2.4', 'B25': 'sky130_faster B2.5',
+         'stockSp': 'Stock (Spectre)', 'B26': 'sky130_faster B2.6'}
+LIBS = [('stockSp', NAMES['stockSp']), ('B26', NAMES['B26'])]
+HISTORY = {k: [('stock', NAMES['stock']), (k, NAMES[k])] for k in ('B25', 'B24', 'B2')}
+COMMON = 7.0                                  # B2.6: the common target of both libraries' summary, ns
 
 
 def f(x, fmt):
@@ -77,8 +86,9 @@ def summary(runs):
     line('Cell instances (without fill and taps)', lambda rs: mm([r['instances'] for r in rs], '{:,.0f}'))
     line('**Total power, TT, physical Liberty**', lambda rs: mmb([total(r, 'physical') for r in rs], '{:.1f}') + ' mW')
     line('**Energy per cycle, TT, physical Liberty**', lambda rs: mmb([energy(r, 'physical') for r in rs], '{:.0f}') + ' pJ')
-    line('Total power, TT, each run\'s own Liberty', lambda rs: mm([total(r, 'own') for r in rs], '{:.1f}') + ' mW')
-    line('Energy per cycle, TT, own Liberty', lambda rs: mm([energy(r, 'own') for r in rs], '{:.0f}') + ' pJ')
+    if any(r['power']['own'] != r['power']['physical'] for r in runs):
+        line('Total power, TT, each run\'s own Liberty', lambda rs: mm([total(r, 'own') for r in rs], '{:.1f}') + ' mW')
+        line('Energy per cycle, TT, own Liberty', lambda rs: mm([energy(r, 'own') for r in rs], '{:.0f}') + ' pJ')
     line('Pegasus DRC / full-chip LVS', lambda rs: '%s / %s' % (
         'all 0' if all(r['pegasus_drc'] == '0' for r in rs) else ', '.join(r['pegasus_drc'] for r in rs),
         'all MATCH' if all(r['lvs'] == 'MATCH' for r in rs) else ', '.join(r['lvs'] for r in rs)))
@@ -87,15 +97,47 @@ def summary(runs):
     return '\n'.join(rows)
 
 
+def min_period(runs):
+    """B2.6: every target tried per library, and the tightest clean target and best clean achieved period."""
+    rows = ['| | ' + ' | '.join(name for _, name in LIBS) + ' |', '|---|' + '---:|' * len(LIBS)]
+    by = {k: [r for r in runs if r['library'] == k] for k, _ in LIBS}
+    targets = sorted({r['period_ns'] for r in runs}, reverse=True)
+    for t in targets:
+        def cell(rs, t=t):
+            x = [r for r in rs if r['period_ns'] == t]
+            if not x:
+                return '-'
+            return '%d / %d clean; best %.3f ns' % (len(x), sum(r['clean'] for r in x), min(r['achieved_ns'] for r in x))
+        rows.append('| Target %.1f ns: trials / clean; best achieved | %s |' % (t, ' | '.join(cell(by[k]) for k, _ in LIBS)))
+    best = lambda rs: min((r for r in rs if r['clean']), key=lambda r: r['achieved_ns'], default=None)
+    rows.append('| **Tightest clean target** | %s |' % ' | '.join(
+        f(min((r['period_ns'] for r in by[k] if r['clean']), default=None), '**{:.1f} ns**') for k, _ in LIBS))
+    rows.append('| **Best clean achieved period** | %s |' % ' | '.join(
+        f(best(by[k])['achieved_ns'] if best(by[k]) else None, '**{:.3f} ns**') + (' (`%s`)' % best(by[k])['run'] if best(by[k]) else '')
+        for k, _ in LIBS))
+    return '\n'.join(rows)
+
+
+def open_sta(runs):
+    """B2.6: the same routed design re-timed with the open Liberty (lib/open), against lib/."""
+    rows = ['| Run | Target ns | Achieved, lib/ ns | Achieved, lib/open ns | open / lib/ |', '|---|---:|---:|---:|---:|']
+    for r in runs:
+        o = r.get('open_liberty_sta')
+        if o:
+            rows.append('| `%s` | %.1f | %.3f | %.3f | %.3f |' % (r['run'], r['period_ns'], o['achieved_ns_lib'],
+                                                                 o['achieved_ns_open'], o['achieved_ns_open'] / o['achieved_ns_lib']))
+    return '\n'.join(rows)
+
+
 def per_run(runs):
-    rows = ['| Library | Run | Util | Achieved ns | Clean | Setup WNS ns: SS -40 / SS 150 / TT | Hold WNS ns | '
+    rows = ['| Library | Run (target) | Util | Achieved ns | Clean | Setup WNS ns: SS -40 / SS 150 / TT | Hold WNS ns | '
             'Cell area um2 | Core area um2 | Instances | Power TT mW: physical (own) | Energy/cycle pJ: physical (own) | '
             'Internal / switching / leakage mW, physical | Pegasus / LVS |',
             '|---|---|---:|---:|---|---|---:|---:|---:|---:|---:|---:|---|---|']
     for r in runs:
         ph = r['power']['physical'].get('fdsc_typ_view')
-        rows.append('| %s | `%s` | %.3f | %.3f | %s | %s | %+.3f | %s | %s | %s | %s (%s) | %s (%s) | %s | %s / %s |' % (
-            NAMES[r['library']], r['run'], r['util'], r['achieved_ns'], 'yes' if r['clean'] else 'no',
+        rows.append('| %s | `%s` (%.1f ns) | %.3f | %.3f | %s | %s | %+.3f | %s | %s | %s | %s (%s) | %s (%s) | %s | %s / %s |' % (
+            NAMES[r['library']], r['run'], r['period_ns'], r['util'], r['achieved_ns'], 'yes' if r['clean'] else 'no',
             ' / '.join('%+.3f' % r['setup'][v]['wns_ns'] for v, _ in VIEWS), r['hold_wns_ns'],
             f(r['cell_area_um2'], '{:,.0f}'), f(r['core_area_um2'], '{:,.0f}'), f(r['instances'], '{:,}'),
             f(total(r, 'physical'), '{:.1f}'), f(total(r, 'own'), '{:.1f}'),
@@ -130,14 +172,15 @@ def figure(runs, out):
     ink, muted, axis, blue = '#0b0b0b', '#52514e', '#c3c2b7', '#2a78d6'
     plt.rcParams.update({'font.size': 9, 'axes.spines.top': False, 'axes.spines.right': False})
     names = [name.replace(' (', '\n(').replace('faster ', 'faster\n') for _, name in LIBS]
-    by = [[r for r in runs if r['library'] == k] for k, _ in LIBS]
-    best = lambda rs: min(r['achieved_ns'] for r in rs)
+    allby = [[r for r in runs if r['library'] == k] for k, _ in LIBS]
+    by = [[r for r in rs if r['period_ns'] == COMMON] for rs in allby]
+    best = lambda rs: min(r['achieved_ns'] for r in rs if r['clean'])
     measures = [
-        ('Best achieved clock period (ns)', [best(rs) for rs in by], '{:.3f}'),
-        ('Cell area, mean of trials (um2)', [st.mean(r['cell_area_um2'] for r in rs) for rs in by], '{:,.0f}'),
-        ('Total power at TT, physical, mean (mW)',
+        ('Best clean achieved clock period (ns)', [best(rs) for rs in allby], '{:.3f}'),
+        ('Cell area, %.1f ns trials, mean (um2)' % COMMON, [st.mean(r['cell_area_um2'] for r in rs) for rs in by], '{:,.0f}'),
+        ('Power at TT, %.1f ns trials, mean (mW)' % COMMON,
          [st.mean(total(r, 'physical') for r in rs) if all(total(r, 'physical') for r in rs) else 0 for rs in by], '{:.1f}'),
-        ('Energy per cycle at TT, physical, mean (pJ)',
+        ('Energy/cycle at TT, %.1f ns trials (pJ)' % COMMON,
          [st.mean(energy(r, 'physical') for r in rs) if all(energy(r, 'physical') for r in rs) else 0 for rs in by], '{:.0f}'),
     ]
     fig, axes = plt.subplots(2, 2, figsize=(9, 3.9))
@@ -180,8 +223,21 @@ def main():
         LIBS = HISTORY[sys.argv[i + 1] if len(sys.argv) > i + 1 and sys.argv[i + 1] in HISTORY else 'B24']
         sys.argv.append('--no-figure')
     runs = [r for r in runs if r['library'] in dict(LIBS)]
-    print('### Summary\n')
+    hist = '--no-figure' in sys.argv and '--history' in sys.argv
+    allruns = runs
+    if not hist:
+        runs = [r for r in runs if r['period_ns'] == COMMON]
+        print('### Summary: the trials at the common %.1f ns target\n' % COMMON)
+    else:
+        print('### Summary\n')
     print(summary(runs))
+    if not hist:
+        print('\n### Minimum period: every target tried\n')
+        print(min_period(allruns))
+        print('\n### Same design re-timed with the open Liberty (B2.6: lib/open/; stock: the open stock Liberty) '
+              'against the Spectre Liberty it was routed with\n')
+        print(open_sta(allruns))
+        runs = allruns
     print('\n### Per trial\n')
     print(per_run(runs))
     print('\n### Power by component (means of the trials; the run\'s own clock, vectorless activity)\n')

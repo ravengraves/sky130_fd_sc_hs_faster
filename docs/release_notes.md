@@ -2,8 +2,66 @@
 
 sky130_faster is SkyWater's `sky130_fd_sc_hs` library for Cadence (built on the `sky130_fd_sc_hs` Cadence kit,
 release 2026.11.27) with 32 cells replaced by faster designs and two new cells. B2.3 was its first public release;
-B2.4 re-draws seven of the cells for router pin access; B2.5 re-draws seventeen with simpler layouts. The versions
+B2.4 re-draws seven of the cells for router pin access; B2.5 re-draws seventeen with simpler layouts; B2.6 makes the Liberty
+Spectre-referenced (absolute values, settle-window pin capacitance) and adds the stock cells at Spectre values. The versions
 before B2.3 (B2, B2.1, B2.2) were internal; their changes are summarized here because the later releases contain them.
+
+## sky130_faster 2026.12.05-B2.6: Spectre-referenced Liberty
+
+**What changed against B2.5.** No layout changed: GDS, LEF, CDL, OA, extracted netlists and the Verilog are B2.5's.
+The Liberty changed:
+
+- **`lib/*.lib.gz` (five corners).** Every measured value is an absolute Spectre 25.1 (`+mt=1`) measurement on the
+  Quantus field-solver extraction of the cell at the corner temperature; nothing is scaled to SkyWater's shipped
+  tables ([details.md](details.md#what-changed-in-the-timing-reference-b26)). Per file, 306 of 379 cells:
+  - the 34 cells of this project: the B2.5 records (both edges in one transient for the hand-drawn and resized cells,
+    each edge from the DC state for mux2i_2, mux2i_4, mux4_2, nand2_12 and nand2_16), written as measured instead of
+    as SkyWater's table x (ours / SkyWater's); power and leakage as in B2.5. SS 100 C now carries this measurement too,
+    with power measured for this release (B2.5's SS 100 C file had uncalibrated timing and no power for these cells);
+  - 255 of SkyWater's cells: the groups of the stock Spectre library (`lib/stock_spectre/`), same records and method;
+  - 16 don't-use cells characterized for this release with the stock library's method (delay inverters and buffers,
+    full adders fah / fahcin / fahcon, decap_4 / 8); the full adders' input (hidden) power cannot be sensitized and
+    keeps SkyWater's value, as for the XOR cells;
+  - diode_2: its B2.3 group.
+
+  The other 73 don't-use cells keep SkyWater's data (listed in each header). The structure of every group is
+  checked to equal B2.5's apart from the numbers. `lib/provenance_<corner>.json`: per cell, the source of its
+  values and the sha256 of every record, netlist and GDS used.
+- **Input pin capacitance: settle window,** the input charge from 0.25 ns (just before the input edge) until the
+  cell has settled, at the fastest slew and no load, the maximum over the sensitizing states; Miller charge
+  included. The ramp window of B2.5's open Liberty left it out and timed real paths 7 to 8 % fast.
+- **`lib/stock_spectre/` (new):** SkyWater's 376 cells at the five corners, 287 characterized (the 285 flow cells and
+  edfxtp_1 / edfxbp_1), the 89 don't-use cells with SkyWater's data; its README gives the method.
+- **`lib/ccs/` removed;** **`lib/open/`:** settle-window pin capacitance, library names `_solfeda_B26`.
+
+**Against B2.5's `lib/`** (median over cells of each cell's median ratio B2.6 / B2.5; delay = `cell_rise` /
+`cell_fall` entries of at least 5 ps by load band):
+
+| Corner | Cells | Delay, load < 5 fF | 5 to 20 fF | > 20 fF | Transition | Pin capacitance |
+|---|---|---:|---:|---:|---:|---:|
+| SS -40 C | SkyWater's cells (Spectre) | 1.322 | 1.239 | 1.172 | 1.165 | 1.302 |
+| SS -40 C | the 34 cells | 1.313 | 1.163 | 1.092 | 1.119 | 1.281 |
+| SS 150 C | SkyWater's cells (Spectre) | 1.331 | 1.255 | 1.151 | 1.168 | 1.279 |
+| SS 150 C | the 34 cells | 1.315 | 1.207 | 1.097 | 1.143 | 1.280 |
+| TT 25 C | SkyWater's cells (Spectre) | 1.354 | 1.243 | 1.145 | 1.118 | 1.282 |
+| TT 25 C | the 34 cells | 1.342 | 1.178 | 1.077 | 1.076 | 1.283 |
+| FF -40 C | SkyWater's cells (Spectre) | 1.368 | 1.247 | 1.134 | 1.110 | 1.295 |
+| FF -40 C | the 34 cells | 1.364 | 1.184 | 1.079 | 1.073 | 1.292 |
+| SS 100 C | SkyWater's cells (Spectre) | 1.325 | 1.256 | 1.159 | 1.175 | 1.285 |
+| SS 100 C | the 34 cells | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 |
+
+The 73 cells that keep SkyWater's data are 1.000 everywhere. At SS 100 C the 34 cells are unchanged (median): B2.5's SS 100 C
+file already carried their uncalibrated Spectre measurement (now joined by measured power). The ratio is largest at
+light load, where a cell's own parasitics dominate its delay, and smaller toward large loads.
+
+**Checks.** The four flow corners of the 287 stock cells equal the earlier stock build exactly (comments aside); the
+B2.6 files equal a first build from that earlier stock library in every cell but the 18 added (the 16 above and the
+two enable flip-flops). Genus reads every file with 0 errors. CI: the Liberty digest now records B2.6 and every
+cell group must carry a Spectre note or be listed as SkyWater's data.
+
+**maf32.** Re-run with Spectre Liberty on both sides (README "Results"; [details.md](details.md#maf32-results-in-full)):
+at the common 7.0 ns target the best clean trial is 6.463 ns against stock's 6.898 ns (-6.3 %); the tightest clean
+target 6.6 ns against 6.8 ns.
 
 ## sky130_faster 2026.12.02-B2.5: seventeen cells re-drawn with simpler layouts
 

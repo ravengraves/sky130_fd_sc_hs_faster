@@ -1,5 +1,5 @@
 {
- "note": "maf32 (two-stage binary32 fused multiply-add), Genus 25.15 + Innovus 20.16, kit 2026.11.27. Setup views SS 1.60 V -40 C (fdsc_cold_view), SS 1.60 V 150 C (fdsc_slow_view), TT 1.80 V 25 C (fdsc_typ_view); hold view FF 1.95 V -40 C (fdsc_fast_view). achieved = target - worst setup WNS. clean = all setup and hold WNS >= 0, Pegasus DRC 0, LVS MATCH. Power: Innovus report_power after post-route extraction, vectorless (primary inputs 0.2, sequential 0.1), at the run clock; mW. The B2 runs (sky130_faster B2.3) used the B2 timing views with the and2_2 layout of B2.2. The B24 runs (sky130_faster B2.4, 2026-12-01) used the B2.4 release in full; its own Liberty carries physical power, so their own and physical power are the same reports. The B25 runs (sky130_faster B2.5, 2026-12-02) used the B2.5 release in full, the same way.",
+ "note": "maf32 (two-stage binary32 fused multiply-add), Genus 25.15 + Innovus 20.16, kit 2026.11.27. Setup views SS 1.60 V -40 C (fdsc_cold_view), SS 1.60 V 150 C (fdsc_slow_view), TT 1.80 V 25 C (fdsc_typ_view); hold view FF 1.95 V -40 C (fdsc_fast_view). achieved = target - worst setup WNS. clean = all setup and hold WNS >= 0, Pegasus DRC 0, LVS MATCH. Power: Innovus report_power after post-route extraction, vectorless (primary inputs 0.2, sequential 0.1), at the run clock; mW. The B2 runs (sky130_faster B2.3) used the B2 timing views with the and2_2 layout of B2.2. The B24 runs (sky130_faster B2.4, 2026-12-01) used the B2.4 release in full; its own Liberty carries physical power, so their own and physical power are the same reports. The B25 runs (sky130_faster B2.5, 2026-12-02) used the B2.5 release in full, the same way. B2.6 (libraries stockSp = SkyWater's cells with this project's Spectre Liberty, lib/stock_spectre/; B26 = sky130_faster B2.6, lib/): both Spectre-referenced with settle-window pin capacitance. Each library synthesized once at 7.0 ns (SCHED recipe: Genus retiming, per-view latencies; stockSp also a second netlist, sf_STKspL26_p66, with the result-stage latency 1.6 ns later), placed and routed at 7.0 ns and at tighter targets with the CCOpt insertion-delay targets LAT1 / LAT2 moved with the target (recipe 1.43 / 2.01; L 1.58 / 2.75; M 1.78 / 3.05; N 1.98 / 3.45; P 2.11 / 3.45 (stock) or 2.18 / 3.85 (B26)); CTS target_max_trans 0.26 ns (0.21 is below what CCOpt can reach with these pin capacitances). Their power is that of the run's own Liberty (Spectre power), so \"own\" and \"physical\" are the same. open_liberty_sta: the routed database re-timed with the open Liberty (B26: lib/open/; stockSp: the open stock Liberty built the same way). The earlier libraries (stock, B2, B24, B25) were referenced to SkyWater's shipped tables, about 30 % optimistic against Spectre; compare them only with each other.",
  "runs": [
   {
    "library": "stock",
@@ -2183,6 +2183,1800 @@
    "liberty": {
     "own": "B2.5 (physical power)",
     "physical": "B2.5 (physical power)"
+   }
+  },
+  {
+   "library": "stockSp",
+   "run": "sf_STKsp26_p70",
+   "period_ns": 7.0,
+   "util": 0.55,
+   "synthesis_period_ns": 7.0,
+   "setup": {
+    "fdsc_slow_view": {
+     "wns_ns": 0.033,
+     "tns_ns": 0.0
+    },
+    "fdsc_cold_view": {
+     "wns_ns": -0.245,
+     "tns_ns": -6.493
+    },
+    "fdsc_typ_view": {
+     "wns_ns": 2.096,
+     "tns_ns": 0.0
+    }
+   },
+   "hold_wns_ns": 0.047,
+   "achieved_ns": 7.245,
+   "clean": false,
+   "cell_area_um2": 195704.899,
+   "core_area_um2": 260695.843,
+   "chip_area_um2": 295048.656,
+   "instances": 18528,
+   "placement_density_pct": 81.825,
+   "innovus_verify_drc": 2,
+   "innovus_antenna": 0,
+   "pegasus_drc": "0",
+   "lvs": "MATCH",
+   "power": {
+    "own": {
+     "fdsc_typ_view": {
+      "internal_mW": 29.31030245,
+      "switching_mW": 27.84822601,
+      "leakage_mW": 0.01153603,
+      "total_mW": 57.17006449
+     },
+     "fdsc_slow_view": {
+      "internal_mW": 25.12670947,
+      "switching_mW": 22.5875485,
+      "leakage_mW": 0.10452588,
+      "total_mW": 47.81878385
+     },
+     "fdsc_cold_view": {
+      "internal_mW": 21.85022876,
+      "switching_mW": 21.46159928,
+      "leakage_mW": 8.09e-06,
+      "total_mW": 43.31183613
+     },
+     "fdsc_fast_view": {
+      "internal_mW": 33.79300943,
+      "switching_mW": 32.06820929,
+      "leakage_mW": 0.0152226,
+      "total_mW": 65.87644132
+     }
+    },
+    "physical": {
+     "fdsc_typ_view": {
+      "internal_mW": 29.31030245,
+      "switching_mW": 27.84822601,
+      "leakage_mW": 0.01153603,
+      "total_mW": 57.17006449
+     },
+     "fdsc_slow_view": {
+      "internal_mW": 25.12670947,
+      "switching_mW": 22.5875485,
+      "leakage_mW": 0.10452588,
+      "total_mW": 47.81878385
+     },
+     "fdsc_cold_view": {
+      "internal_mW": 21.85022876,
+      "switching_mW": 21.46159928,
+      "leakage_mW": 8.09e-06,
+      "total_mW": 43.31183613
+     },
+     "fdsc_fast_view": {
+      "internal_mW": 33.79300943,
+      "switching_mW": 32.06820929,
+      "leakage_mW": 0.0152226,
+      "total_mW": 65.87644132
+     }
+    }
+   },
+   "liberty": {
+    "own": "stock Spectre (Spectre timing and power)",
+    "physical": "stock Spectre (Spectre timing and power)"
+   }
+  },
+  {
+   "library": "stockSp",
+   "run": "sf_STKsp26_p70_u549",
+   "period_ns": 7.0,
+   "util": 0.549,
+   "synthesis_period_ns": 7.0,
+   "setup": {
+    "fdsc_slow_view": {
+     "wns_ns": 0.073,
+     "tns_ns": 0.0
+    },
+    "fdsc_cold_view": {
+     "wns_ns": -0.118,
+     "tns_ns": -2.686
+    },
+    "fdsc_typ_view": {
+     "wns_ns": 2.176,
+     "tns_ns": 0.0
+    }
+   },
+   "hold_wns_ns": 0.051,
+   "achieved_ns": 7.118,
+   "clean": false,
+   "cell_area_um2": 199181.419,
+   "core_area_um2": 261184.954,
+   "chip_area_um2": 295569.024,
+   "instances": 18966,
+   "placement_density_pct": 83.193,
+   "innovus_verify_drc": 2,
+   "innovus_antenna": 1,
+   "pegasus_drc": "0",
+   "lvs": "MATCH",
+   "power": {
+    "own": {
+     "fdsc_typ_view": {
+      "internal_mW": 29.58187207,
+      "switching_mW": 27.74351632,
+      "leakage_mW": 0.0118177,
+      "total_mW": 57.33720609
+     },
+     "fdsc_slow_view": {
+      "internal_mW": 25.36599508,
+      "switching_mW": 22.51401392,
+      "leakage_mW": 0.10691092,
+      "total_mW": 47.98691992
+     },
+     "fdsc_cold_view": {
+      "internal_mW": 22.05726685,
+      "switching_mW": 21.37337059,
+      "leakage_mW": 8.26e-06,
+      "total_mW": 43.43064569
+     },
+     "fdsc_fast_view": {
+      "internal_mW": 34.09563712,
+      "switching_mW": 31.93553057,
+      "leakage_mW": 0.01558122,
+      "total_mW": 66.04674892
+     }
+    },
+    "physical": {
+     "fdsc_typ_view": {
+      "internal_mW": 29.58187207,
+      "switching_mW": 27.74351632,
+      "leakage_mW": 0.0118177,
+      "total_mW": 57.33720609
+     },
+     "fdsc_slow_view": {
+      "internal_mW": 25.36599508,
+      "switching_mW": 22.51401392,
+      "leakage_mW": 0.10691092,
+      "total_mW": 47.98691992
+     },
+     "fdsc_cold_view": {
+      "internal_mW": 22.05726685,
+      "switching_mW": 21.37337059,
+      "leakage_mW": 8.26e-06,
+      "total_mW": 43.43064569
+     },
+     "fdsc_fast_view": {
+      "internal_mW": 34.09563712,
+      "switching_mW": 31.93553057,
+      "leakage_mW": 0.01558122,
+      "total_mW": 66.04674892
+     }
+    }
+   },
+   "liberty": {
+    "own": "stock Spectre (Spectre timing and power)",
+    "physical": "stock Spectre (Spectre timing and power)"
+   }
+  },
+  {
+   "library": "stockSp",
+   "run": "sf_STKsp26_p70_u551",
+   "period_ns": 7.0,
+   "util": 0.551,
+   "synthesis_period_ns": 7.0,
+   "setup": {
+    "fdsc_slow_view": {
+     "wns_ns": -0.271,
+     "tns_ns": -1.59
+    },
+    "fdsc_cold_view": {
+     "wns_ns": -0.613,
+     "tns_ns": -50.245
+    },
+    "fdsc_typ_view": {
+     "wns_ns": 2.016,
+     "tns_ns": 0.0
+    }
+   },
+   "hold_wns_ns": -0.06,
+   "achieved_ns": 7.6129999999999995,
+   "clean": false,
+   "cell_area_um2": 204679.915,
+   "core_area_um2": 260206.733,
+   "chip_area_um2": 294528.288,
+   "instances": 19474,
+   "placement_density_pct": 85.753,
+   "innovus_verify_drc": 3,
+   "innovus_antenna": 1,
+   "pegasus_drc": "0",
+   "lvs": "MATCH",
+   "power": {
+    "own": {
+     "fdsc_typ_view": {
+      "internal_mW": 30.03536924,
+      "switching_mW": 29.01535635,
+      "leakage_mW": 0.01216493,
+      "total_mW": 59.06289052
+     },
+     "fdsc_slow_view": {
+      "internal_mW": 25.74135004,
+      "switching_mW": 23.52041659,
+      "leakage_mW": 0.10996199,
+      "total_mW": 49.37172862
+     },
+     "fdsc_cold_view": {
+      "internal_mW": 22.42248007,
+      "switching_mW": 22.37549366,
+      "leakage_mW": 8.49e-06,
+      "total_mW": 44.79798222
+     },
+     "fdsc_fast_view": {
+      "internal_mW": 34.63374098,
+      "switching_mW": 33.42676287,
+      "leakage_mW": 0.01605155,
+      "total_mW": 68.07655541
+     }
+    },
+    "physical": {
+     "fdsc_typ_view": {
+      "internal_mW": 30.03536924,
+      "switching_mW": 29.01535635,
+      "leakage_mW": 0.01216493,
+      "total_mW": 59.06289052
+     },
+     "fdsc_slow_view": {
+      "internal_mW": 25.74135004,
+      "switching_mW": 23.52041659,
+      "leakage_mW": 0.10996199,
+      "total_mW": 49.37172862
+     },
+     "fdsc_cold_view": {
+      "internal_mW": 22.42248007,
+      "switching_mW": 22.37549366,
+      "leakage_mW": 8.49e-06,
+      "total_mW": 44.79798222
+     },
+     "fdsc_fast_view": {
+      "internal_mW": 34.63374098,
+      "switching_mW": 33.42676287,
+      "leakage_mW": 0.01605155,
+      "total_mW": 68.07655541
+     }
+    }
+   },
+   "liberty": {
+    "own": "stock Spectre (Spectre timing and power)",
+    "physical": "stock Spectre (Spectre timing and power)"
+   }
+  },
+  {
+   "library": "stockSp",
+   "run": "sf_STKsp26L_p70",
+   "period_ns": 7.0,
+   "util": 0.55,
+   "synthesis_period_ns": 7.0,
+   "setup": {
+    "fdsc_slow_view": {
+     "wns_ns": 0.149,
+     "tns_ns": 0.0
+    },
+    "fdsc_cold_view": {
+     "wns_ns": 0.059,
+     "tns_ns": 0.0
+    },
+    "fdsc_typ_view": {
+     "wns_ns": 2.275,
+     "tns_ns": 0.0
+    }
+   },
+   "hold_wns_ns": 0.05,
+   "achieved_ns": 6.941,
+   "clean": true,
+   "cell_area_um2": 171607.421,
+   "core_area_um2": 260695.843,
+   "chip_area_um2": 295048.656,
+   "instances": 15868,
+   "placement_density_pct": 71.75,
+   "innovus_verify_drc": 2,
+   "innovus_antenna": 0,
+   "pegasus_drc": "0",
+   "lvs": "MATCH",
+   "power": {
+    "own": {
+     "fdsc_typ_view": {
+      "internal_mW": 27.45599574,
+      "switching_mW": 25.2049176,
+      "leakage_mW": 0.00987117,
+      "total_mW": 52.67078452
+     },
+     "fdsc_slow_view": {
+      "internal_mW": 23.49715773,
+      "switching_mW": 20.45665481,
+      "leakage_mW": 0.09024332,
+      "total_mW": 44.04405586
+     },
+     "fdsc_cold_view": {
+      "internal_mW": 20.44614831,
+      "switching_mW": 19.41610269,
+      "leakage_mW": 7.1e-06,
+      "total_mW": 39.86225811
+     },
+     "fdsc_fast_view": {
+      "internal_mW": 31.69980628,
+      "switching_mW": 29.01143337,
+      "leakage_mW": 0.01286096,
+      "total_mW": 60.7241006
+     }
+    },
+    "physical": {
+     "fdsc_typ_view": {
+      "internal_mW": 27.45599574,
+      "switching_mW": 25.2049176,
+      "leakage_mW": 0.00987117,
+      "total_mW": 52.67078452
+     },
+     "fdsc_slow_view": {
+      "internal_mW": 23.49715773,
+      "switching_mW": 20.45665481,
+      "leakage_mW": 0.09024332,
+      "total_mW": 44.04405586
+     },
+     "fdsc_cold_view": {
+      "internal_mW": 20.44614831,
+      "switching_mW": 19.41610269,
+      "leakage_mW": 7.1e-06,
+      "total_mW": 39.86225811
+     },
+     "fdsc_fast_view": {
+      "internal_mW": 31.69980628,
+      "switching_mW": 29.01143337,
+      "leakage_mW": 0.01286096,
+      "total_mW": 60.7241006
+     }
+    }
+   },
+   "liberty": {
+    "own": "stock Spectre (Spectre timing and power)",
+    "physical": "stock Spectre (Spectre timing and power)"
+   },
+   "open_liberty_sta": {
+    "achieved_ns_lib": 6.938,
+    "achieved_ns_open": 6.923,
+    "note": "the routed database re-timed in Innovus (signoff STA, same SPEF) with the stock Spectre Liberty and with the open stock Liberty (SolfEDA, ngspice, settle window)"
+   }
+  },
+  {
+   "library": "stockSp",
+   "run": "sf_STKsp26L_p70_u549",
+   "period_ns": 7.0,
+   "util": 0.549,
+   "synthesis_period_ns": 7.0,
+   "setup": {
+    "fdsc_slow_view": {
+     "wns_ns": 0.223,
+     "tns_ns": 0.0
+    },
+    "fdsc_cold_view": {
+     "wns_ns": 0.102,
+     "tns_ns": 0.0
+    },
+    "fdsc_typ_view": {
+     "wns_ns": 2.23,
+     "tns_ns": 0.0
+    }
+   },
+   "hold_wns_ns": 0.046,
+   "achieved_ns": 6.898,
+   "clean": true,
+   "cell_area_um2": 185257.757,
+   "core_area_um2": 261184.954,
+   "chip_area_um2": 295569.024,
+   "instances": 17360,
+   "placement_density_pct": 77.378,
+   "innovus_verify_drc": 2,
+   "innovus_antenna": 0,
+   "pegasus_drc": "0",
+   "lvs": "MATCH",
+   "power": {
+    "own": {
+     "fdsc_typ_view": {
+      "internal_mW": 28.35512383,
+      "switching_mW": 26.20914485,
+      "leakage_mW": 0.01089396,
+      "total_mW": 54.57516265
+     },
+     "fdsc_slow_view": {
+      "internal_mW": 24.29324353,
+      "switching_mW": 21.26714596,
+      "leakage_mW": 0.09873089,
+      "total_mW": 45.65912038
+     },
+     "fdsc_cold_view": {
+      "internal_mW": 21.12302028,
+      "switching_mW": 20.1917866,
+      "leakage_mW": 7.64e-06,
+      "total_mW": 41.31481451
+     },
+     "fdsc_fast_view": {
+      "internal_mW": 32.71454693,
+      "switching_mW": 30.17172169,
+      "leakage_mW": 0.01433126,
+      "total_mW": 62.90059988
+     }
+    },
+    "physical": {
+     "fdsc_typ_view": {
+      "internal_mW": 28.35512383,
+      "switching_mW": 26.20914485,
+      "leakage_mW": 0.01089396,
+      "total_mW": 54.57516265
+     },
+     "fdsc_slow_view": {
+      "internal_mW": 24.29324353,
+      "switching_mW": 21.26714596,
+      "leakage_mW": 0.09873089,
+      "total_mW": 45.65912038
+     },
+     "fdsc_cold_view": {
+      "internal_mW": 21.12302028,
+      "switching_mW": 20.1917866,
+      "leakage_mW": 7.64e-06,
+      "total_mW": 41.31481451
+     },
+     "fdsc_fast_view": {
+      "internal_mW": 32.71454693,
+      "switching_mW": 30.17172169,
+      "leakage_mW": 0.01433126,
+      "total_mW": 62.90059988
+     }
+    }
+   },
+   "liberty": {
+    "own": "stock Spectre (Spectre timing and power)",
+    "physical": "stock Spectre (Spectre timing and power)"
+   },
+   "open_liberty_sta": {
+    "achieved_ns_lib": 6.902,
+    "achieved_ns_open": 6.897,
+    "note": "the routed database re-timed in Innovus (signoff STA, same SPEF) with the stock Spectre Liberty and with the open stock Liberty (SolfEDA, ngspice, settle window)"
+   }
+  },
+  {
+   "library": "stockSp",
+   "run": "sf_STKsp26M_p68",
+   "period_ns": 6.8,
+   "util": 0.55,
+   "synthesis_period_ns": 7.0,
+   "setup": {
+    "fdsc_slow_view": {
+     "wns_ns": 0.068,
+     "tns_ns": 0.0
+    },
+    "fdsc_cold_view": {
+     "wns_ns": 0.006,
+     "tns_ns": 0.0
+    },
+    "fdsc_typ_view": {
+     "wns_ns": 2.069,
+     "tns_ns": 0.0
+    }
+   },
+   "hold_wns_ns": 0.048,
+   "achieved_ns": 6.794,
+   "clean": true,
+   "cell_area_um2": 179207.813,
+   "core_area_um2": 260695.843,
+   "chip_area_um2": 295048.656,
+   "instances": 16504,
+   "placement_density_pct": 74.927,
+   "innovus_verify_drc": 1,
+   "innovus_antenna": 1,
+   "pegasus_drc": "0",
+   "lvs": "MATCH",
+   "power": {
+    "own": {
+     "fdsc_typ_view": {
+      "internal_mW": 29.10356323,
+      "switching_mW": 27.27067871,
+      "leakage_mW": 0.01030392,
+      "total_mW": 56.38454586
+     },
+     "fdsc_slow_view": {
+      "internal_mW": 24.93163189,
+      "switching_mW": 22.12848995,
+      "leakage_mW": 0.09411859,
+      "total_mW": 47.15424042
+     },
+     "fdsc_cold_view": {
+      "internal_mW": 21.66482533,
+      "switching_mW": 21.01350294,
+      "leakage_mW": 7.39e-06,
+      "total_mW": 42.67833565
+     },
+     "fdsc_fast_view": {
+      "internal_mW": 33.57881151,
+      "switching_mW": 31.39397327,
+      "leakage_mW": 0.01345524,
+      "total_mW": 64.98624002
+     }
+    },
+    "physical": {
+     "fdsc_typ_view": {
+      "internal_mW": 29.10356323,
+      "switching_mW": 27.27067871,
+      "leakage_mW": 0.01030392,
+      "total_mW": 56.38454586
+     },
+     "fdsc_slow_view": {
+      "internal_mW": 24.93163189,
+      "switching_mW": 22.12848995,
+      "leakage_mW": 0.09411859,
+      "total_mW": 47.15424042
+     },
+     "fdsc_cold_view": {
+      "internal_mW": 21.66482533,
+      "switching_mW": 21.01350294,
+      "leakage_mW": 7.39e-06,
+      "total_mW": 42.67833565
+     },
+     "fdsc_fast_view": {
+      "internal_mW": 33.57881151,
+      "switching_mW": 31.39397327,
+      "leakage_mW": 0.01345524,
+      "total_mW": 64.98624002
+     }
+    }
+   },
+   "liberty": {
+    "own": "stock Spectre (Spectre timing and power)",
+    "physical": "stock Spectre (Spectre timing and power)"
+   },
+   "open_liberty_sta": {
+    "achieved_ns_lib": 6.803,
+    "achieved_ns_open": 6.777,
+    "note": "the routed database re-timed in Innovus (signoff STA, same SPEF) with the stock Spectre Liberty and with the open stock Liberty (SolfEDA, ngspice, settle window)"
+   }
+  },
+  {
+   "library": "stockSp",
+   "run": "sf_STKsp26P_p67",
+   "period_ns": 6.7,
+   "util": 0.55,
+   "synthesis_period_ns": 7.0,
+   "setup": {
+    "fdsc_slow_view": {
+     "wns_ns": -2.02,
+     "tns_ns": -31.148
+    },
+    "fdsc_cold_view": {
+     "wns_ns": -3.308,
+     "tns_ns": -61.466
+    },
+    "fdsc_typ_view": {
+     "wns_ns": 1.294,
+     "tns_ns": 0.0
+    }
+   },
+   "hold_wns_ns": 0.041,
+   "achieved_ns": 10.008,
+   "clean": false,
+   "cell_area_um2": 177513.509,
+   "core_area_um2": 260695.843,
+   "chip_area_um2": 295048.656,
+   "instances": 16570,
+   "placement_density_pct": 74.219,
+   "innovus_verify_drc": 2,
+   "innovus_antenna": 0,
+   "pegasus_drc": "0",
+   "lvs": "MATCH",
+   "power": {
+    "own": {
+     "fdsc_typ_view": {
+      "internal_mW": 28.97544204,
+      "switching_mW": 27.69683761,
+      "leakage_mW": 0.01025571,
+      "total_mW": 56.68253536
+     },
+     "fdsc_slow_view": {
+      "internal_mW": 24.79586395,
+      "switching_mW": 22.44795399,
+      "leakage_mW": 0.09349983,
+      "total_mW": 47.33731778
+     },
+     "fdsc_cold_view": {
+      "internal_mW": 21.59278865,
+      "switching_mW": 21.36552338,
+      "leakage_mW": 7.33e-06,
+      "total_mW": 42.95831936
+     },
+     "fdsc_fast_view": {
+      "internal_mW": 33.47348636,
+      "switching_mW": 31.91257639,
+      "leakage_mW": 0.0133834,
+      "total_mW": 65.39944615
+     }
+    },
+    "physical": {
+     "fdsc_typ_view": {
+      "internal_mW": 28.97544204,
+      "switching_mW": 27.69683761,
+      "leakage_mW": 0.01025571,
+      "total_mW": 56.68253536
+     },
+     "fdsc_slow_view": {
+      "internal_mW": 24.79586395,
+      "switching_mW": 22.44795399,
+      "leakage_mW": 0.09349983,
+      "total_mW": 47.33731778
+     },
+     "fdsc_cold_view": {
+      "internal_mW": 21.59278865,
+      "switching_mW": 21.36552338,
+      "leakage_mW": 7.33e-06,
+      "total_mW": 42.95831936
+     },
+     "fdsc_fast_view": {
+      "internal_mW": 33.47348636,
+      "switching_mW": 31.91257639,
+      "leakage_mW": 0.0133834,
+      "total_mW": 65.39944615
+     }
+    }
+   },
+   "liberty": {
+    "own": "stock Spectre (Spectre timing and power)",
+    "physical": "stock Spectre (Spectre timing and power)"
+   }
+  },
+  {
+   "library": "stockSp",
+   "run": "sf_STKsp26P_p67b",
+   "period_ns": 6.7,
+   "util": 0.55,
+   "synthesis_period_ns": 7.0,
+   "setup": {
+    "fdsc_slow_view": {
+     "wns_ns": -2.02,
+     "tns_ns": -31.148
+    },
+    "fdsc_cold_view": {
+     "wns_ns": -3.308,
+     "tns_ns": -61.466
+    },
+    "fdsc_typ_view": {
+     "wns_ns": 1.294,
+     "tns_ns": 0.0
+    }
+   },
+   "hold_wns_ns": 0.041,
+   "achieved_ns": 10.008,
+   "clean": false,
+   "cell_area_um2": 177513.509,
+   "core_area_um2": 260695.843,
+   "chip_area_um2": 295048.656,
+   "instances": 16570,
+   "placement_density_pct": 74.219,
+   "innovus_verify_drc": 2,
+   "innovus_antenna": 0,
+   "pegasus_drc": "0",
+   "lvs": "MATCH",
+   "power": {
+    "own": {
+     "fdsc_typ_view": {
+      "internal_mW": 28.97544204,
+      "switching_mW": 27.69683761,
+      "leakage_mW": 0.01025571,
+      "total_mW": 56.68253536
+     },
+     "fdsc_slow_view": {
+      "internal_mW": 24.79586395,
+      "switching_mW": 22.44795399,
+      "leakage_mW": 0.09349983,
+      "total_mW": 47.33731778
+     },
+     "fdsc_cold_view": {
+      "internal_mW": 21.59278865,
+      "switching_mW": 21.36552338,
+      "leakage_mW": 7.33e-06,
+      "total_mW": 42.95831936
+     },
+     "fdsc_fast_view": {
+      "internal_mW": 33.47348636,
+      "switching_mW": 31.91257639,
+      "leakage_mW": 0.0133834,
+      "total_mW": 65.39944615
+     }
+    },
+    "physical": {
+     "fdsc_typ_view": {
+      "internal_mW": 28.97544204,
+      "switching_mW": 27.69683761,
+      "leakage_mW": 0.01025571,
+      "total_mW": 56.68253536
+     },
+     "fdsc_slow_view": {
+      "internal_mW": 24.79586395,
+      "switching_mW": 22.44795399,
+      "leakage_mW": 0.09349983,
+      "total_mW": 47.33731778
+     },
+     "fdsc_cold_view": {
+      "internal_mW": 21.59278865,
+      "switching_mW": 21.36552338,
+      "leakage_mW": 7.33e-06,
+      "total_mW": 42.95831936
+     },
+     "fdsc_fast_view": {
+      "internal_mW": 33.47348636,
+      "switching_mW": 31.91257639,
+      "leakage_mW": 0.0133834,
+      "total_mW": 65.39944615
+     }
+    }
+   },
+   "liberty": {
+    "own": "stock Spectre (Spectre timing and power)",
+    "physical": "stock Spectre (Spectre timing and power)"
+   }
+  },
+  {
+   "library": "stockSp",
+   "run": "sf_STKsp26N_p66",
+   "period_ns": 6.6,
+   "util": 0.55,
+   "synthesis_period_ns": 7.0,
+   "setup": {
+    "fdsc_slow_view": {
+     "wns_ns": -0.07,
+     "tns_ns": -0.07
+    },
+    "fdsc_cold_view": {
+     "wns_ns": -0.139,
+     "tns_ns": -1.03
+    },
+    "fdsc_typ_view": {
+     "wns_ns": 1.966,
+     "tns_ns": 0.0
+    }
+   },
+   "hold_wns_ns": 0.048,
+   "achieved_ns": 6.739,
+   "clean": false,
+   "cell_area_um2": 180582.437,
+   "core_area_um2": 260695.843,
+   "chip_area_um2": 295048.656,
+   "instances": 16897,
+   "placement_density_pct": 75.502,
+   "innovus_verify_drc": 2,
+   "innovus_antenna": 0,
+   "pegasus_drc": "0",
+   "lvs": "MATCH",
+   "power": {
+    "own": {
+     "fdsc_typ_view": {
+      "internal_mW": 29.68060466,
+      "switching_mW": 28.34368649,
+      "leakage_mW": 0.01045687,
+      "total_mW": 58.03474803
+     },
+     "fdsc_slow_view": {
+      "internal_mW": 25.44618553,
+      "switching_mW": 22.99077591,
+      "leakage_mW": 0.09508208,
+      "total_mW": 48.53204353
+     },
+     "fdsc_cold_view": {
+      "internal_mW": 22.10869088,
+      "switching_mW": 21.8444471,
+      "leakage_mW": 7.41e-06,
+      "total_mW": 43.95314538
+     },
+     "fdsc_fast_view": {
+      "internal_mW": 34.25613026,
+      "switching_mW": 32.63804213,
+      "leakage_mW": 0.01370836,
+      "total_mW": 66.90788076
+     }
+    },
+    "physical": {
+     "fdsc_typ_view": {
+      "internal_mW": 29.68060466,
+      "switching_mW": 28.34368649,
+      "leakage_mW": 0.01045687,
+      "total_mW": 58.03474803
+     },
+     "fdsc_slow_view": {
+      "internal_mW": 25.44618553,
+      "switching_mW": 22.99077591,
+      "leakage_mW": 0.09508208,
+      "total_mW": 48.53204353
+     },
+     "fdsc_cold_view": {
+      "internal_mW": 22.10869088,
+      "switching_mW": 21.8444471,
+      "leakage_mW": 7.41e-06,
+      "total_mW": 43.95314538
+     },
+     "fdsc_fast_view": {
+      "internal_mW": 34.25613026,
+      "switching_mW": 32.63804213,
+      "leakage_mW": 0.01370836,
+      "total_mW": 66.90788076
+     }
+    }
+   },
+   "liberty": {
+    "own": "stock Spectre (Spectre timing and power)",
+    "physical": "stock Spectre (Spectre timing and power)"
+   }
+  },
+  {
+   "library": "stockSp",
+   "run": "sf_STKsp26P_p66",
+   "period_ns": 6.6,
+   "util": 0.55,
+   "synthesis_period_ns": 7.0,
+   "setup": {
+    "fdsc_slow_view": {
+     "wns_ns": 0.089,
+     "tns_ns": 0.0
+    },
+    "fdsc_cold_view": {
+     "wns_ns": -0.003,
+     "tns_ns": -0.003
+    },
+    "fdsc_typ_view": {
+     "wns_ns": 2.044,
+     "tns_ns": 0.0
+    }
+   },
+   "hold_wns_ns": 0.05,
+   "achieved_ns": 6.603,
+   "clean": false,
+   "cell_area_um2": 182660.357,
+   "core_area_um2": 260695.843,
+   "chip_area_um2": 295048.656,
+   "instances": 17054,
+   "placement_density_pct": 76.371,
+   "innovus_verify_drc": 2,
+   "innovus_antenna": 0,
+   "pegasus_drc": "0",
+   "lvs": "MATCH",
+   "power": {
+    "own": {
+     "fdsc_typ_view": {
+      "internal_mW": 29.61298693,
+      "switching_mW": 27.84390433,
+      "leakage_mW": 0.01054546,
+      "total_mW": 57.46743672
+     },
+     "fdsc_slow_view": {
+      "internal_mW": 25.38330781,
+      "switching_mW": 22.5910429,
+      "leakage_mW": 0.09605448,
+      "total_mW": 48.07040519
+     },
+     "fdsc_cold_view": {
+      "internal_mW": 22.07075549,
+      "switching_mW": 21.4535285,
+      "leakage_mW": 7.52e-06,
+      "total_mW": 43.52429151
+     },
+     "fdsc_fast_view": {
+      "internal_mW": 34.19622575,
+      "switching_mW": 32.05671661,
+      "leakage_mW": 0.01378394,
+      "total_mW": 66.26672629
+     }
+    },
+    "physical": {
+     "fdsc_typ_view": {
+      "internal_mW": 29.61298693,
+      "switching_mW": 27.84390433,
+      "leakage_mW": 0.01054546,
+      "total_mW": 57.46743672
+     },
+     "fdsc_slow_view": {
+      "internal_mW": 25.38330781,
+      "switching_mW": 22.5910429,
+      "leakage_mW": 0.09605448,
+      "total_mW": 48.07040519
+     },
+     "fdsc_cold_view": {
+      "internal_mW": 22.07075549,
+      "switching_mW": 21.4535285,
+      "leakage_mW": 7.52e-06,
+      "total_mW": 43.52429151
+     },
+     "fdsc_fast_view": {
+      "internal_mW": 34.19622575,
+      "switching_mW": 32.05671661,
+      "leakage_mW": 0.01378394,
+      "total_mW": 66.26672629
+     }
+    }
+   },
+   "liberty": {
+    "own": "stock Spectre (Spectre timing and power)",
+    "physical": "stock Spectre (Spectre timing and power)"
+   },
+   "open_liberty_sta": {
+    "achieved_ns_lib": 6.601,
+    "achieved_ns_open": 6.562,
+    "note": "the routed database re-timed in Innovus (signoff STA, same SPEF) with the stock Spectre Liberty and with the open stock Liberty (SolfEDA, ngspice, settle window)"
+   }
+  },
+  {
+   "library": "stockSp",
+   "run": "sf_STKspL26_p66",
+   "period_ns": 6.6,
+   "util": 0.55,
+   "synthesis_period_ns": 7.0,
+   "setup": {
+    "fdsc_slow_view": {
+     "wns_ns": 0.005,
+     "tns_ns": 0.0
+    },
+    "fdsc_cold_view": {
+     "wns_ns": -0.109,
+     "tns_ns": -1.639
+    },
+    "fdsc_typ_view": {
+     "wns_ns": 1.987,
+     "tns_ns": 0.0
+    }
+   },
+   "hold_wns_ns": 0.05,
+   "achieved_ns": 6.709,
+   "clean": false,
+   "cell_area_um2": 174292.733,
+   "core_area_um2": 241073.885,
+   "chip_area_um2": 274149.398,
+   "instances": 16440,
+   "placement_density_pct": 78.997,
+   "innovus_verify_drc": 2,
+   "innovus_antenna": 0,
+   "pegasus_drc": "0",
+   "lvs": "MATCH",
+   "power": {
+    "own": {
+     "fdsc_typ_view": {
+      "internal_mW": 26.14476159,
+      "switching_mW": 25.9669782,
+      "leakage_mW": 0.00949138,
+      "total_mW": 52.12123118
+     },
+     "fdsc_slow_view": {
+      "internal_mW": 22.42049756,
+      "switching_mW": 21.06132633,
+      "leakage_mW": 0.08805525,
+      "total_mW": 43.56987914
+     },
+     "fdsc_cold_view": {
+      "internal_mW": 19.4813958,
+      "switching_mW": 20.01717391,
+      "leakage_mW": 7.19e-06,
+      "total_mW": 39.4985769
+     },
+     "fdsc_fast_view": {
+      "internal_mW": 30.18598824,
+      "switching_mW": 29.90323691,
+      "leakage_mW": 0.01215394,
+      "total_mW": 60.10137908
+     }
+    },
+    "physical": {
+     "fdsc_typ_view": {
+      "internal_mW": 26.14476159,
+      "switching_mW": 25.9669782,
+      "leakage_mW": 0.00949138,
+      "total_mW": 52.12123118
+     },
+     "fdsc_slow_view": {
+      "internal_mW": 22.42049756,
+      "switching_mW": 21.06132633,
+      "leakage_mW": 0.08805525,
+      "total_mW": 43.56987914
+     },
+     "fdsc_cold_view": {
+      "internal_mW": 19.4813958,
+      "switching_mW": 20.01717391,
+      "leakage_mW": 7.19e-06,
+      "total_mW": 39.4985769
+     },
+     "fdsc_fast_view": {
+      "internal_mW": 30.18598824,
+      "switching_mW": 29.90323691,
+      "leakage_mW": 0.01215394,
+      "total_mW": 60.10137908
+     }
+    }
+   },
+   "liberty": {
+    "own": "stock Spectre (Spectre timing and power)",
+    "physical": "stock Spectre (Spectre timing and power)"
+   },
+   "open_liberty_sta": {
+    "achieved_ns_lib": 6.704,
+    "achieved_ns_open": 6.7,
+    "note": "the routed database re-timed in Innovus (signoff STA, same SPEF) with the stock Spectre Liberty and with the open stock Liberty (SolfEDA, ngspice, settle window)"
+   }
+  },
+  {
+   "library": "B26",
+   "run": "sf_B26_p70",
+   "period_ns": 7.0,
+   "util": 0.55,
+   "synthesis_period_ns": 7.0,
+   "setup": {
+    "fdsc_slow_view": {
+     "wns_ns": 0.393,
+     "tns_ns": 0.0
+    },
+    "fdsc_cold_view": {
+     "wns_ns": 0.297,
+     "tns_ns": 0.0
+    },
+    "fdsc_typ_view": {
+     "wns_ns": 2.433,
+     "tns_ns": 0.0
+    }
+   },
+   "hold_wns_ns": 0.05,
+   "achieved_ns": 6.703,
+   "clean": true,
+   "cell_area_um2": 206369.424,
+   "core_area_um2": 321454.224,
+   "chip_area_um2": 359483.357,
+   "instances": 15264,
+   "placement_density_pct": 70.321,
+   "innovus_verify_drc": 2,
+   "innovus_antenna": 0,
+   "pegasus_drc": "0",
+   "lvs": "MATCH",
+   "power": {
+    "own": {
+     "fdsc_typ_view": {
+      "internal_mW": 36.83073755,
+      "switching_mW": 40.92428597,
+      "leakage_mW": 0.00978613,
+      "total_mW": 77.76480965
+     },
+     "fdsc_slow_view": {
+      "internal_mW": 31.35463213,
+      "switching_mW": 33.42264548,
+      "leakage_mW": 0.0985052,
+      "total_mW": 64.87578281
+     },
+     "fdsc_cold_view": {
+      "internal_mW": 28.041191,
+      "switching_mW": 31.47766764,
+      "leakage_mW": 9.75e-06,
+      "total_mW": 59.51886839
+     },
+     "fdsc_fast_view": {
+      "internal_mW": 41.55445699,
+      "switching_mW": 46.91010334,
+      "leakage_mW": 0.01167464,
+      "total_mW": 88.47623497
+     }
+    },
+    "physical": {
+     "fdsc_typ_view": {
+      "internal_mW": 36.83073755,
+      "switching_mW": 40.92428597,
+      "leakage_mW": 0.00978613,
+      "total_mW": 77.76480965
+     },
+     "fdsc_slow_view": {
+      "internal_mW": 31.35463213,
+      "switching_mW": 33.42264548,
+      "leakage_mW": 0.0985052,
+      "total_mW": 64.87578281
+     },
+     "fdsc_cold_view": {
+      "internal_mW": 28.041191,
+      "switching_mW": 31.47766764,
+      "leakage_mW": 9.75e-06,
+      "total_mW": 59.51886839
+     },
+     "fdsc_fast_view": {
+      "internal_mW": 41.55445699,
+      "switching_mW": 46.91010334,
+      "leakage_mW": 0.01167464,
+      "total_mW": 88.47623497
+     }
+    }
+   },
+   "liberty": {
+    "own": "B2.6 (Spectre timing and power)",
+    "physical": "B2.6 (Spectre timing and power)"
+   },
+   "open_liberty_sta": {
+    "achieved_ns_lib": 6.697,
+    "achieved_ns_open": 6.638,
+    "note": "the routed database re-timed in Innovus (signoff STA, same SPEF) with lib/ and with lib/open/"
+   }
+  },
+  {
+   "library": "B26",
+   "run": "sf_B26_p70_u549",
+   "period_ns": 7.0,
+   "util": 0.549,
+   "synthesis_period_ns": 7.0,
+   "setup": {
+    "fdsc_slow_view": {
+     "wns_ns": 0.324,
+     "tns_ns": 0.0
+    },
+    "fdsc_cold_view": {
+     "wns_ns": 0.12,
+     "tns_ns": 0.0
+    },
+    "fdsc_typ_view": {
+     "wns_ns": 2.404,
+     "tns_ns": 0.0
+    }
+   },
+   "hold_wns_ns": 0.048,
+   "achieved_ns": 6.88,
+   "clean": true,
+   "cell_area_um2": 209361.629,
+   "core_area_um2": 321997.68,
+   "chip_area_um2": 360058.07,
+   "instances": 15386,
+   "placement_density_pct": 71.209,
+   "innovus_verify_drc": 1,
+   "innovus_antenna": 0,
+   "pegasus_drc": "0",
+   "lvs": "MATCH",
+   "power": {
+    "own": {
+     "fdsc_typ_view": {
+      "internal_mW": 37.76348035,
+      "switching_mW": 41.92120577,
+      "leakage_mW": 0.00983826,
+      "total_mW": 79.69452438
+     },
+     "fdsc_slow_view": {
+      "internal_mW": 32.17177799,
+      "switching_mW": 34.23818271,
+      "leakage_mW": 0.09951794,
+      "total_mW": 66.50947865
+     },
+     "fdsc_cold_view": {
+      "internal_mW": 28.77355319,
+      "switching_mW": 32.24406363,
+      "leakage_mW": 9.91e-06,
+      "total_mW": 61.01762673
+     },
+     "fdsc_fast_view": {
+      "internal_mW": 42.58120292,
+      "switching_mW": 48.05144735,
+      "leakage_mW": 0.01168948,
+      "total_mW": 90.64433975
+     }
+    },
+    "physical": {
+     "fdsc_typ_view": {
+      "internal_mW": 37.76348035,
+      "switching_mW": 41.92120577,
+      "leakage_mW": 0.00983826,
+      "total_mW": 79.69452438
+     },
+     "fdsc_slow_view": {
+      "internal_mW": 32.17177799,
+      "switching_mW": 34.23818271,
+      "leakage_mW": 0.09951794,
+      "total_mW": 66.50947865
+     },
+     "fdsc_cold_view": {
+      "internal_mW": 28.77355319,
+      "switching_mW": 32.24406363,
+      "leakage_mW": 9.91e-06,
+      "total_mW": 61.01762673
+     },
+     "fdsc_fast_view": {
+      "internal_mW": 42.58120292,
+      "switching_mW": 48.05144735,
+      "leakage_mW": 0.01168948,
+      "total_mW": 90.64433975
+     }
+    }
+   },
+   "liberty": {
+    "own": "B2.6 (Spectre timing and power)",
+    "physical": "B2.6 (Spectre timing and power)"
+   },
+   "open_liberty_sta": {
+    "achieved_ns_lib": 6.883,
+    "achieved_ns_open": 6.874,
+    "note": "the routed database re-timed in Innovus (signoff STA, same SPEF) with lib/ and with lib/open/"
+   }
+  },
+  {
+   "library": "B26",
+   "run": "sf_B26L_p70",
+   "period_ns": 7.0,
+   "util": 0.55,
+   "synthesis_period_ns": 7.0,
+   "setup": {
+    "fdsc_slow_view": {
+     "wns_ns": 0.601,
+     "tns_ns": 0.0
+    },
+    "fdsc_cold_view": {
+     "wns_ns": 0.537,
+     "tns_ns": 0.0
+    },
+    "fdsc_typ_view": {
+     "wns_ns": 2.568,
+     "tns_ns": 0.0
+    }
+   },
+   "hold_wns_ns": 0.052,
+   "achieved_ns": 6.463,
+   "clean": true,
+   "cell_area_um2": 206943.25,
+   "core_area_um2": 321454.224,
+   "chip_area_um2": 359483.357,
+   "instances": 15332,
+   "placement_density_pct": 70.517,
+   "innovus_verify_drc": 2,
+   "innovus_antenna": 0,
+   "pegasus_drc": "0",
+   "lvs": "MATCH",
+   "power": {
+    "own": {
+     "fdsc_typ_view": {
+      "internal_mW": 36.97951292,
+      "switching_mW": 41.08318866,
+      "leakage_mW": 0.00981646,
+      "total_mW": 78.07251803
+     },
+     "fdsc_slow_view": {
+      "internal_mW": 31.47621459,
+      "switching_mW": 33.54895666,
+      "leakage_mW": 0.09877401,
+      "total_mW": 65.12394526
+     },
+     "fdsc_cold_view": {
+      "internal_mW": 28.15830796,
+      "switching_mW": 31.60236113,
+      "leakage_mW": 9.77e-06,
+      "total_mW": 59.76067886
+     },
+     "fdsc_fast_view": {
+      "internal_mW": 41.72129509,
+      "switching_mW": 47.09588188,
+      "leakage_mW": 0.01171668,
+      "total_mW": 88.82889365
+     }
+    },
+    "physical": {
+     "fdsc_typ_view": {
+      "internal_mW": 36.97951292,
+      "switching_mW": 41.08318866,
+      "leakage_mW": 0.00981646,
+      "total_mW": 78.07251803
+     },
+     "fdsc_slow_view": {
+      "internal_mW": 31.47621459,
+      "switching_mW": 33.54895666,
+      "leakage_mW": 0.09877401,
+      "total_mW": 65.12394526
+     },
+     "fdsc_cold_view": {
+      "internal_mW": 28.15830796,
+      "switching_mW": 31.60236113,
+      "leakage_mW": 9.77e-06,
+      "total_mW": 59.76067886
+     },
+     "fdsc_fast_view": {
+      "internal_mW": 41.72129509,
+      "switching_mW": 47.09588188,
+      "leakage_mW": 0.01171668,
+      "total_mW": 88.82889365
+     }
+    }
+   },
+   "liberty": {
+    "own": "B2.6 (Spectre timing and power)",
+    "physical": "B2.6 (Spectre timing and power)"
+   },
+   "open_liberty_sta": {
+    "achieved_ns_lib": 6.457,
+    "achieved_ns_open": 6.41,
+    "note": "the routed database re-timed in Innovus (signoff STA, same SPEF) with lib/ and with lib/open/"
+   }
+  },
+  {
+   "library": "B26",
+   "run": "sf_B26L_p70_u549",
+   "period_ns": 7.0,
+   "util": 0.549,
+   "synthesis_period_ns": 7.0,
+   "setup": {
+    "fdsc_slow_view": {
+     "wns_ns": 0.386,
+     "tns_ns": 0.0
+    },
+    "fdsc_cold_view": {
+     "wns_ns": 0.253,
+     "tns_ns": 0.0
+    },
+    "fdsc_typ_view": {
+     "wns_ns": 2.409,
+     "tns_ns": 0.0
+    }
+   },
+   "hold_wns_ns": 0.051,
+   "achieved_ns": 6.747,
+   "clean": true,
+   "cell_area_um2": 209860.33,
+   "core_area_um2": 321997.68,
+   "chip_area_um2": 360058.07,
+   "instances": 15426,
+   "placement_density_pct": 71.379,
+   "innovus_verify_drc": 1,
+   "innovus_antenna": 0,
+   "pegasus_drc": "0",
+   "lvs": "MATCH",
+   "power": {
+    "own": {
+     "fdsc_typ_view": {
+      "internal_mW": 37.85010281,
+      "switching_mW": 42.03500559,
+      "leakage_mW": 0.00985418,
+      "total_mW": 79.89496258
+     },
+     "fdsc_slow_view": {
+      "internal_mW": 32.24744538,
+      "switching_mW": 34.32892352,
+      "leakage_mW": 0.09966798,
+      "total_mW": 66.67603688
+     },
+     "fdsc_cold_view": {
+      "internal_mW": 28.84166542,
+      "switching_mW": 32.33302366,
+      "leakage_mW": 9.93e-06,
+      "total_mW": 61.17469901
+     },
+     "fdsc_fast_view": {
+      "internal_mW": 42.70072305,
+      "switching_mW": 48.18414278,
+      "leakage_mW": 0.01171007,
+      "total_mW": 90.89657591
+     }
+    },
+    "physical": {
+     "fdsc_typ_view": {
+      "internal_mW": 37.85010281,
+      "switching_mW": 42.03500559,
+      "leakage_mW": 0.00985418,
+      "total_mW": 79.89496258
+     },
+     "fdsc_slow_view": {
+      "internal_mW": 32.24744538,
+      "switching_mW": 34.32892352,
+      "leakage_mW": 0.09966798,
+      "total_mW": 66.67603688
+     },
+     "fdsc_cold_view": {
+      "internal_mW": 28.84166542,
+      "switching_mW": 32.33302366,
+      "leakage_mW": 9.93e-06,
+      "total_mW": 61.17469901
+     },
+     "fdsc_fast_view": {
+      "internal_mW": 42.70072305,
+      "switching_mW": 48.18414278,
+      "leakage_mW": 0.01171007,
+      "total_mW": 90.89657591
+     }
+    }
+   },
+   "liberty": {
+    "own": "B2.6 (Spectre timing and power)",
+    "physical": "B2.6 (Spectre timing and power)"
+   },
+   "open_liberty_sta": {
+    "achieved_ns_lib": 6.751,
+    "achieved_ns_open": 6.676,
+    "note": "the routed database re-timed in Innovus (signoff STA, same SPEF) with lib/ and with lib/open/"
+   }
+  },
+  {
+   "library": "B26",
+   "run": "sf_B26M_p68",
+   "period_ns": 6.8,
+   "util": 0.55,
+   "synthesis_period_ns": 7.0,
+   "setup": {
+    "fdsc_slow_view": {
+     "wns_ns": 0.207,
+     "tns_ns": 0.0
+    },
+    "fdsc_cold_view": {
+     "wns_ns": 0.137,
+     "tns_ns": 0.0
+    },
+    "fdsc_typ_view": {
+     "wns_ns": 2.222,
+     "tns_ns": 0.0
+    }
+   },
+   "hold_wns_ns": 0.052,
+   "achieved_ns": 6.663,
+   "clean": true,
+   "cell_area_um2": 216418.565,
+   "core_area_um2": 321454.224,
+   "chip_area_um2": 359483.357,
+   "instances": 16360,
+   "placement_density_pct": 73.746,
+   "innovus_verify_drc": 2,
+   "innovus_antenna": 0,
+   "pegasus_drc": "0",
+   "lvs": "MATCH",
+   "power": {
+    "own": {
+     "fdsc_typ_view": {
+      "internal_mW": 39.12128293,
+      "switching_mW": 43.17085717,
+      "leakage_mW": 0.01026605,
+      "total_mW": 82.30240615
+     },
+     "fdsc_slow_view": {
+      "internal_mW": 33.31276004,
+      "switching_mW": 35.26050836,
+      "leakage_mW": 0.10316576,
+      "total_mW": 68.67643415
+     },
+     "fdsc_cold_view": {
+      "internal_mW": 29.80537907,
+      "switching_mW": 33.203286,
+      "leakage_mW": 1.018e-05,
+      "total_mW": 63.00867526
+     },
+     "fdsc_fast_view": {
+      "internal_mW": 44.13237227,
+      "switching_mW": 49.48141822,
+      "leakage_mW": 0.0123488,
+      "total_mW": 93.62613928
+     }
+    },
+    "physical": {
+     "fdsc_typ_view": {
+      "internal_mW": 39.12128293,
+      "switching_mW": 43.17085717,
+      "leakage_mW": 0.01026605,
+      "total_mW": 82.30240615
+     },
+     "fdsc_slow_view": {
+      "internal_mW": 33.31276004,
+      "switching_mW": 35.26050836,
+      "leakage_mW": 0.10316576,
+      "total_mW": 68.67643415
+     },
+     "fdsc_cold_view": {
+      "internal_mW": 29.80537907,
+      "switching_mW": 33.203286,
+      "leakage_mW": 1.018e-05,
+      "total_mW": 63.00867526
+     },
+     "fdsc_fast_view": {
+      "internal_mW": 44.13237227,
+      "switching_mW": 49.48141822,
+      "leakage_mW": 0.0123488,
+      "total_mW": 93.62613928
+     }
+    }
+   },
+   "liberty": {
+    "own": "B2.6 (Spectre timing and power)",
+    "physical": "B2.6 (Spectre timing and power)"
+   },
+   "open_liberty_sta": {
+    "achieved_ns_lib": 6.671,
+    "achieved_ns_open": 6.727,
+    "note": "the routed database re-timed in Innovus (signoff STA, same SPEF) with lib/ and with lib/open/"
+   }
+  },
+  {
+   "library": "B26",
+   "run": "sf_B26N_p66",
+   "period_ns": 6.6,
+   "util": 0.55,
+   "synthesis_period_ns": 7.0,
+   "setup": {
+    "fdsc_slow_view": {
+     "wns_ns": 0.118,
+     "tns_ns": 0.0
+    },
+    "fdsc_cold_view": {
+     "wns_ns": 0.004,
+     "tns_ns": 0.0
+    },
+    "fdsc_typ_view": {
+     "wns_ns": 2.067,
+     "tns_ns": 0.0
+    }
+   },
+   "hold_wns_ns": 0.047,
+   "achieved_ns": 6.596,
+   "clean": true,
+   "cell_area_um2": 233953.013,
+   "core_area_um2": 321454.224,
+   "chip_area_um2": 359483.357,
+   "instances": 17908,
+   "placement_density_pct": 79.721,
+   "innovus_verify_drc": 1,
+   "innovus_antenna": 1,
+   "pegasus_drc": "0",
+   "lvs": "MATCH",
+   "power": {
+    "own": {
+     "fdsc_typ_view": {
+      "internal_mW": 41.57421264,
+      "switching_mW": 46.28954587,
+      "leakage_mW": 0.0110288,
+      "total_mW": 87.87478731
+     },
+     "fdsc_slow_view": {
+      "internal_mW": 35.42868881,
+      "switching_mW": 37.8136988,
+      "leakage_mW": 0.11110456,
+      "total_mW": 73.35349218
+     },
+     "fdsc_cold_view": {
+      "internal_mW": 31.6762006,
+      "switching_mW": 35.5993959,
+      "leakage_mW": 1.101e-05,
+      "total_mW": 67.2756075
+     },
+     "fdsc_fast_view": {
+      "internal_mW": 46.85993763,
+      "switching_mW": 53.04946742,
+      "leakage_mW": 0.0132876,
+      "total_mW": 99.92269265
+     }
+    },
+    "physical": {
+     "fdsc_typ_view": {
+      "internal_mW": 41.57421264,
+      "switching_mW": 46.28954587,
+      "leakage_mW": 0.0110288,
+      "total_mW": 87.87478731
+     },
+     "fdsc_slow_view": {
+      "internal_mW": 35.42868881,
+      "switching_mW": 37.8136988,
+      "leakage_mW": 0.11110456,
+      "total_mW": 73.35349218
+     },
+     "fdsc_cold_view": {
+      "internal_mW": 31.6762006,
+      "switching_mW": 35.5993959,
+      "leakage_mW": 1.101e-05,
+      "total_mW": 67.2756075
+     },
+     "fdsc_fast_view": {
+      "internal_mW": 46.85993763,
+      "switching_mW": 53.04946742,
+      "leakage_mW": 0.0132876,
+      "total_mW": 99.92269265
+     }
+    }
+   },
+   "liberty": {
+    "own": "B2.6 (Spectre timing and power)",
+    "physical": "B2.6 (Spectre timing and power)"
+   },
+   "open_liberty_sta": {
+    "achieved_ns_lib": 6.608,
+    "achieved_ns_open": 6.513,
+    "note": "the routed database re-timed in Innovus (signoff STA, same SPEF) with lib/ and with lib/open/"
+   }
+  },
+  {
+   "library": "B26",
+   "run": "sf_B26N_p65",
+   "period_ns": 6.5,
+   "util": 0.55,
+   "synthesis_period_ns": 7.0,
+   "setup": {
+    "fdsc_slow_view": {
+     "wns_ns": 0.127,
+     "tns_ns": 0.0
+    },
+    "fdsc_cold_view": {
+     "wns_ns": -0.209,
+     "tns_ns": -2.539
+    },
+    "fdsc_typ_view": {
+     "wns_ns": 1.896,
+     "tns_ns": 0.0
+    }
+   },
+   "hold_wns_ns": 0.021,
+   "achieved_ns": 6.709,
+   "clean": false,
+   "cell_area_um2": 241780.378,
+   "core_area_um2": 321454.224,
+   "chip_area_um2": 359483.357,
+   "instances": 18443,
+   "placement_density_pct": 82.388,
+   "innovus_verify_drc": 2,
+   "innovus_antenna": 0,
+   "pegasus_drc": "0",
+   "lvs": "MATCH",
+   "power": {
+    "own": {
+     "fdsc_typ_view": {
+      "internal_mW": 42.5973566,
+      "switching_mW": 47.95738275,
+      "leakage_mW": 0.01157283,
+      "total_mW": 90.56631218
+     },
+     "fdsc_slow_view": {
+      "internal_mW": 36.2814865,
+      "switching_mW": 39.16027355,
+      "leakage_mW": 0.11605663,
+      "total_mW": 75.55781668
+     },
+     "fdsc_cold_view": {
+      "internal_mW": 32.48534479,
+      "switching_mW": 36.89430042,
+      "leakage_mW": 1.144e-05,
+      "total_mW": 69.37965665
+     },
+     "fdsc_fast_view": {
+      "internal_mW": 48.0326905,
+      "switching_mW": 54.97679052,
+      "leakage_mW": 0.01400987,
+      "total_mW": 103.02349089
+     }
+    },
+    "physical": {
+     "fdsc_typ_view": {
+      "internal_mW": 42.5973566,
+      "switching_mW": 47.95738275,
+      "leakage_mW": 0.01157283,
+      "total_mW": 90.56631218
+     },
+     "fdsc_slow_view": {
+      "internal_mW": 36.2814865,
+      "switching_mW": 39.16027355,
+      "leakage_mW": 0.11605663,
+      "total_mW": 75.55781668
+     },
+     "fdsc_cold_view": {
+      "internal_mW": 32.48534479,
+      "switching_mW": 36.89430042,
+      "leakage_mW": 1.144e-05,
+      "total_mW": 69.37965665
+     },
+     "fdsc_fast_view": {
+      "internal_mW": 48.0326905,
+      "switching_mW": 54.97679052,
+      "leakage_mW": 0.01400987,
+      "total_mW": 103.02349089
+     }
+    }
+   },
+   "liberty": {
+    "own": "B2.6 (Spectre timing and power)",
+    "physical": "B2.6 (Spectre timing and power)"
+   },
+   "open_liberty_sta": {
+    "achieved_ns_lib": 6.728,
+    "achieved_ns_open": 6.653,
+    "note": "the routed database re-timed in Innovus (signoff STA, same SPEF) with lib/ and with lib/open/"
+   }
+  },
+  {
+   "library": "B26",
+   "run": "sf_B26P_p64",
+   "period_ns": 6.4,
+   "util": 0.55,
+   "synthesis_period_ns": 7.0,
+   "setup": {
+    "fdsc_slow_view": {
+     "wns_ns": -0.039,
+     "tns_ns": -0.048
+    },
+    "fdsc_cold_view": {
+     "wns_ns": -0.797,
+     "tns_ns": -21.244
+    },
+    "fdsc_typ_view": {
+     "wns_ns": 1.59,
+     "tns_ns": 0.0
+    }
+   },
+   "hold_wns_ns": 0.048,
+   "achieved_ns": 7.197,
+   "clean": false,
+   "cell_area_um2": 226400.573,
+   "core_area_um2": 321454.224,
+   "chip_area_um2": 359483.357,
+   "instances": 17282,
+   "placement_density_pct": 77.147,
+   "innovus_verify_drc": 2,
+   "innovus_antenna": 0,
+   "pegasus_drc": "0",
+   "lvs": "MATCH",
+   "power": {
+    "own": {
+     "fdsc_typ_view": {
+      "internal_mW": 42.04941981,
+      "switching_mW": 46.26833422,
+      "leakage_mW": 0.01045413,
+      "total_mW": 88.32820816
+     },
+     "fdsc_slow_view": {
+      "internal_mW": 35.82700497,
+      "switching_mW": 37.80339814,
+      "leakage_mW": 0.10603124,
+      "total_mW": 73.73643436
+     },
+     "fdsc_cold_view": {
+      "internal_mW": 32.0158864,
+      "switching_mW": 35.57923321,
+      "leakage_mW": 1.061e-05,
+      "total_mW": 67.59513022
+     },
+     "fdsc_fast_view": {
+      "internal_mW": 47.3890536,
+      "switching_mW": 53.01698444,
+      "leakage_mW": 0.01253679,
+      "total_mW": 100.41857484
+     }
+    },
+    "physical": {
+     "fdsc_typ_view": {
+      "internal_mW": 42.04941981,
+      "switching_mW": 46.26833422,
+      "leakage_mW": 0.01045413,
+      "total_mW": 88.32820816
+     },
+     "fdsc_slow_view": {
+      "internal_mW": 35.82700497,
+      "switching_mW": 37.80339814,
+      "leakage_mW": 0.10603124,
+      "total_mW": 73.73643436
+     },
+     "fdsc_cold_view": {
+      "internal_mW": 32.0158864,
+      "switching_mW": 35.57923321,
+      "leakage_mW": 1.061e-05,
+      "total_mW": 67.59513022
+     },
+     "fdsc_fast_view": {
+      "internal_mW": 47.3890536,
+      "switching_mW": 53.01698444,
+      "leakage_mW": 0.01253679,
+      "total_mW": 100.41857484
+     }
+    }
+   },
+   "liberty": {
+    "own": "B2.6 (Spectre timing and power)",
+    "physical": "B2.6 (Spectre timing and power)"
+   },
+   "open_liberty_sta": {
+    "achieved_ns_lib": 7.201,
+    "achieved_ns_open": 7.131,
+    "note": "the routed database re-timed in Innovus (signoff STA, same SPEF) with lib/ and with lib/open/"
    }
   }
  ]

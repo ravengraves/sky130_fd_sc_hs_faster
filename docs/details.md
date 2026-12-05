@@ -43,18 +43,162 @@ Liberty files.
 
 ## maf32 results in full
 
-`maf32` is a two-stage binary32 fused multiply-add (about 16,000 cell instances). Each library was synthesized with
-Genus and placed and routed with Innovus at its own best-effort maximum speed, in six place-and-route trials, and
-signed off with Pegasus DRC and full-chip LVS:
+`maf32` is a two-stage binary32 fused multiply-add (about 16,000 cell instances). B2.6 compares this library with
+SkyWater's cells **with both sides at Spectre values**: this library's `lib/` against `lib/stock_spectre/`, SkyWater's
+cells measured the same way (Spectre on Quantus extractions, settle-window pin capacitance). The B2.5 and earlier trials
+below (history) used Liberty referenced to SkyWater's shipped tables and are about 30 % optimistic in absolute terms
+([what changed](#what-changed-in-the-timing-reference-b26)).
 
-- **Stock** (SkyWater's cells and Liberty, kit 2026.11.27): synthesized and placed and routed at 5.3 ns. None of the
-  six trials closed 5.3 ns. A step down to 5.2 ns was planned if at least five of six closed with more than 50 ps to
-  spare; it did not apply.
-- **This library (B2.5):** synthesized and placed and routed at 4.9 ns; five of the six trials closed.
+- **Synthesis:** one Genus synthesis per library at 7.0 ns, the same target for both, with the same recipe.
+- **Place and route:** trials at 7.0 ns (floorplan utilization 0.549 to 0.551, two clock-latency schedules), then at
+  tighter targets on the same netlist until a target no longer closed. Every trial was signed off with Pegasus DRC and
+  full-chip LVS.
+- **Clock schedule:** the CCOpt insertion-delay targets of the stage-1 and result registers (LAT1 / LAT2) are part of
+  the recipe. The recipe values (1.43 / 2.01 ns) leave the stage-1 -> result paths short of time, because the result
+  register drives the outputs directly and its 2 ns output budget goes unused. Moving LAT2 later (L 1.58 / 2.75,
+  M 1.78 / 3.05, N 1.98 / 3.45 ns) gives that time to those paths. The same schedules were used for both libraries.
+- **CTS maximum transition 0.26 ns** in every trial. The recipe's 0.21 ns is below what CCOpt can reach with the larger
+  settle-window pin capacitances (it stops at 0.252 ns).
 
 The achieved period is the target minus the worst setup slack over the three setup views. "Clean" means setup and
-hold slack >= 0 in every view, Pegasus DRC 0 and LVS MATCH. Values are the mean of the six trials with the range in
+hold slack >= 0 in every view, Pegasus DRC 0 and LVS MATCH. Values are the mean of the trials with the range in
 brackets.
+
+#### The trials at the common 7.0 ns target
+
+| | Stock (Spectre) | sky130_faster B2.6 |
+|---|---:|---:|
+| Target clock period (synthesis and place and route) | 7.0 ns | 7.0 ns |
+| Trials / clean | 5 / 2 | 4 / 4 |
+| **Achieved period**, best clean trial | **6.898 ns** | **6.463 ns** |
+| **Achieved period**, best trial | **6.898 ns** | **6.463 ns** |
+| Achieved period, mean (min to max) | 7.163 (6.898 to 7.613) ns | 6.698 (6.463 to 6.880) ns |
+| Worst setup slack, SS 1.60 V -40 C | -0.163 (-0.613 to +0.102) ns | +0.302 (+0.120 to +0.537) ns |
+| Worst setup slack, SS 1.60 V 150 C | +0.041 (-0.271 to +0.223) ns | +0.426 (+0.324 to +0.601) ns |
+| Worst setup slack, TT 1.80 V 25 C | +2.159 (+2.016 to +2.275) ns | +2.454 (+2.404 to +2.568) ns |
+| Worst hold slack, FF 1.95 V -40 C (the hold view) | +0.027 (-0.060 to +0.051) ns | +0.050 (+0.048 to +0.052) ns |
+| Cell area (standard cells without fill and taps) | 191,286 (171,607 to 204,680) um2 | 208,134 (206,369 to 209,860) um2 |
+| Core area | 260,794 (260,207 to 261,185) um2 | 321,726 (321,454 to 321,998) um2 |
+| Cell instances (without fill and taps) | 18,039 (15,868 to 19,474) | 15,352 (15,264 to 15,426) |
+| **Total power, TT, physical Liberty** | **56.2** (52.7 to 59.1) mW | **78.9** (77.8 to 79.9) mW |
+| **Energy per cycle, TT, physical Liberty** | **393** (369 to 413) pJ | **552** (544 to 559) pJ |
+| Pegasus DRC / full-chip LVS | all 0 / all MATCH | all 0 / all MATCH |
+| Innovus verify_drc / process antenna | 2, 2, 3, 2, 2 / 0, 1, 1, 0, 0 | 2, 1, 2, 1 / 0, 0, 0, 0 |
+
+[![maf32: best achieved period, cell area, power and energy per cycle](maf32/maf32_summary.png)](maf32/maf32_summary_full.png)
+
+#### Minimum period: every target tried
+
+| | Stock (Spectre) | sky130_faster B2.6 |
+|---|---:|---:|
+| Target 7.0 ns: trials / clean; best achieved | 5 / 2 clean; best 6.898 ns | 4 / 4 clean; best 6.463 ns |
+| Target 6.8 ns: trials / clean; best achieved | 1 / 1 clean; best 6.794 ns | 1 / 1 clean; best 6.663 ns |
+| Target 6.7 ns: trials / clean; best achieved | 2 / 0 clean; best 10.008 ns | - |
+| Target 6.6 ns: trials / clean; best achieved | 3 / 0 clean; best 6.603 ns | 1 / 1 clean; best 6.596 ns |
+| Target 6.5 ns: trials / clean; best achieved | - | 1 / 0 clean; best 6.709 ns |
+| Target 6.4 ns: trials / clean; best achieved | - | 1 / 0 clean; best 7.197 ns |
+| **Tightest clean target** | **6.8 ns** | **6.6 ns** |
+| **Best clean achieved period** | **6.794 ns** (`sf_STKsp26M_p68`) | **6.463 ns** (`sf_B26L_p70`) |
+
+The stock 6.7 ns trial failed twice, identically, in post-route optimization (worst slack +0.09 ns before it, then
+-3.3 ns); its 6.6 ns trials missed by 3 ps and by 0.14 ns. A second stock netlist synthesized with the result-stage
+latency 1.6 ns later (`sf_STKspL26_p66`) missed 6.6 ns by 0.11 ns. B2.6 missed 6.5 ns by 0.21 ns and 6.4 ns
+(schedule 2.18 / 3.85 ns) by 0.80 ns.
+
+#### Same design re-timed with the open Liberty
+
+Each routed database re-timed in Innovus (signoff STA, the run's own SPEF) with the open Liberty instead of the
+Spectre Liberty it was built with: B2.6 runs with `lib/open/`, stock runs with the open stock Liberty made the same
+way (SolfEDA extraction, ngspice, settle window). Worst-view achieved period:
+
+| Run | Target ns | Achieved, lib/ ns | Achieved, lib/open ns | open / lib/ |
+|---|---:|---:|---:|---:|
+| `sf_STKsp26L_p70` | 7.0 | 6.938 | 6.923 | 0.998 |
+| `sf_STKsp26L_p70_u549` | 7.0 | 6.902 | 6.897 | 0.999 |
+| `sf_STKsp26M_p68` | 6.8 | 6.803 | 6.777 | 0.996 |
+| `sf_STKsp26P_p66` | 6.6 | 6.601 | 6.562 | 0.994 |
+| `sf_STKspL26_p66` | 6.6 | 6.704 | 6.700 | 0.999 |
+| `sf_B26_p70` | 7.0 | 6.697 | 6.638 | 0.991 |
+| `sf_B26_p70_u549` | 7.0 | 6.883 | 6.874 | 0.999 |
+| `sf_B26L_p70` | 7.0 | 6.457 | 6.410 | 0.993 |
+| `sf_B26L_p70_u549` | 7.0 | 6.751 | 6.676 | 0.989 |
+| `sf_B26M_p68` | 6.8 | 6.671 | 6.727 | 1.008 |
+| `sf_B26N_p66` | 6.6 | 6.608 | 6.513 | 0.986 |
+| `sf_B26N_p65` | 6.5 | 6.728 | 6.653 | 0.989 |
+| `sf_B26P_p64` | 6.4 | 7.201 | 7.131 | 0.990 |
+
+The open Liberty gives 0.986 to 1.008 times the Spectre period (mean 0.993 for B2.6, 0.997 for stock). On the same
+200 worst paths per view the data-path delay is 2 to 3 % shorter with the open Liberty, for both libraries. Before
+B2.6 the same comparison gave 1.06 to 1.34 (`lib/` then on SkyWater's scale, the open Liberty with ramp-window pin
+capacitance).
+
+<details><summary>Per trial, and power by component and corner</summary>
+
+#### Per trial
+
+| Library | Run (target) | Util | Achieved ns | Clean | Setup WNS ns: SS -40 / SS 150 / TT | Hold WNS ns | Cell area um2 | Core area um2 | Instances | Power TT mW: physical (own) | Energy/cycle pJ: physical (own) | Internal / switching / leakage mW, physical | Pegasus / LVS |
+|---|---|---:|---:|---|---|---:|---:|---:|---:|---:|---:|---|---|
+| Stock (Spectre) | `sf_STKsp26_p70` (7.0 ns) | 0.550 | 7.245 | no | -0.245 / +0.033 / +2.096 | +0.047 | 195,705 | 260,696 | 18,528 | 57.2 (57.2) | 400 (400) | 29.31 / 27.85 / 0.012 | 0 / MATCH |
+| Stock (Spectre) | `sf_STKsp26_p70_u549` (7.0 ns) | 0.549 | 7.118 | no | -0.118 / +0.073 / +2.176 | +0.051 | 199,181 | 261,185 | 18,966 | 57.3 (57.3) | 401 (401) | 29.58 / 27.74 / 0.012 | 0 / MATCH |
+| Stock (Spectre) | `sf_STKsp26_p70_u551` (7.0 ns) | 0.551 | 7.613 | no | -0.613 / -0.271 / +2.016 | -0.060 | 204,680 | 260,207 | 19,474 | 59.1 (59.1) | 413 (413) | 30.04 / 29.02 / 0.012 | 0 / MATCH |
+| Stock (Spectre) | `sf_STKsp26L_p70` (7.0 ns) | 0.550 | 6.941 | yes | +0.059 / +0.149 / +2.275 | +0.050 | 171,607 | 260,696 | 15,868 | 52.7 (52.7) | 369 (369) | 27.46 / 25.20 / 0.0099 | 0 / MATCH |
+| Stock (Spectre) | `sf_STKsp26L_p70_u549` (7.0 ns) | 0.549 | 6.898 | yes | +0.102 / +0.223 / +2.230 | +0.046 | 185,258 | 261,185 | 17,360 | 54.6 (54.6) | 382 (382) | 28.36 / 26.21 / 0.011 | 0 / MATCH |
+| Stock (Spectre) | `sf_STKsp26M_p68` (6.8 ns) | 0.550 | 6.794 | yes | +0.006 / +0.068 / +2.069 | +0.048 | 179,208 | 260,696 | 16,504 | 56.4 (56.4) | 383 (383) | 29.10 / 27.27 / 0.01 | 0 / MATCH |
+| Stock (Spectre) | `sf_STKsp26P_p67` (6.7 ns) | 0.550 | 10.008 | no | -3.308 / -2.020 / +1.294 | +0.041 | 177,514 | 260,696 | 16,570 | 56.7 (56.7) | 380 (380) | 28.98 / 27.70 / 0.01 | 0 / MATCH |
+| Stock (Spectre) | `sf_STKsp26P_p67b` (6.7 ns) | 0.550 | 10.008 | no | -3.308 / -2.020 / +1.294 | +0.041 | 177,514 | 260,696 | 16,570 | 56.7 (56.7) | 380 (380) | 28.98 / 27.70 / 0.01 | 0 / MATCH |
+| Stock (Spectre) | `sf_STKsp26N_p66` (6.6 ns) | 0.550 | 6.739 | no | -0.139 / -0.070 / +1.966 | +0.048 | 180,582 | 260,696 | 16,897 | 58.0 (58.0) | 383 (383) | 29.68 / 28.34 / 0.01 | 0 / MATCH |
+| Stock (Spectre) | `sf_STKsp26P_p66` (6.6 ns) | 0.550 | 6.603 | no | -0.003 / +0.089 / +2.044 | +0.050 | 182,660 | 260,696 | 17,054 | 57.5 (57.5) | 379 (379) | 29.61 / 27.84 / 0.011 | 0 / MATCH |
+| Stock (Spectre) | `sf_STKspL26_p66` (6.6 ns) | 0.550 | 6.709 | no | -0.109 / +0.005 / +1.987 | +0.050 | 174,293 | 241,074 | 16,440 | 52.1 (52.1) | 344 (344) | 26.14 / 25.97 / 0.0095 | 0 / MATCH |
+| sky130_faster B2.6 | `sf_B26_p70` (7.0 ns) | 0.550 | 6.703 | yes | +0.297 / +0.393 / +2.433 | +0.050 | 206,369 | 321,454 | 15,264 | 77.8 (77.8) | 544 (544) | 36.83 / 40.92 / 0.0098 | 0 / MATCH |
+| sky130_faster B2.6 | `sf_B26_p70_u549` (7.0 ns) | 0.549 | 6.880 | yes | +0.120 / +0.324 / +2.404 | +0.048 | 209,362 | 321,998 | 15,386 | 79.7 (79.7) | 558 (558) | 37.76 / 41.92 / 0.0098 | 0 / MATCH |
+| sky130_faster B2.6 | `sf_B26L_p70` (7.0 ns) | 0.550 | 6.463 | yes | +0.537 / +0.601 / +2.568 | +0.052 | 206,943 | 321,454 | 15,332 | 78.1 (78.1) | 547 (547) | 36.98 / 41.08 / 0.0098 | 0 / MATCH |
+| sky130_faster B2.6 | `sf_B26L_p70_u549` (7.0 ns) | 0.549 | 6.747 | yes | +0.253 / +0.386 / +2.409 | +0.051 | 209,860 | 321,998 | 15,426 | 79.9 (79.9) | 559 (559) | 37.85 / 42.04 / 0.0099 | 0 / MATCH |
+| sky130_faster B2.6 | `sf_B26M_p68` (6.8 ns) | 0.550 | 6.663 | yes | +0.137 / +0.207 / +2.222 | +0.052 | 216,419 | 321,454 | 16,360 | 82.3 (82.3) | 560 (560) | 39.12 / 43.17 / 0.01 | 0 / MATCH |
+| sky130_faster B2.6 | `sf_B26N_p66` (6.6 ns) | 0.550 | 6.596 | yes | +0.004 / +0.118 / +2.067 | +0.047 | 233,953 | 321,454 | 17,908 | 87.9 (87.9) | 580 (580) | 41.57 / 46.29 / 0.011 | 0 / MATCH |
+| sky130_faster B2.6 | `sf_B26N_p65` (6.5 ns) | 0.550 | 6.709 | no | -0.209 / +0.127 / +1.896 | +0.021 | 241,780 | 321,454 | 18,443 | 90.6 (90.6) | 589 (589) | 42.60 / 47.96 / 0.012 | 0 / MATCH |
+| sky130_faster B2.6 | `sf_B26P_p64` (6.4 ns) | 0.550 | 7.197 | no | -0.797 / -0.039 / +1.590 | +0.048 | 226,401 | 321,454 | 17,282 | 88.3 (88.3) | 565 (565) | 42.05 / 46.27 / 0.01 | 0 / MATCH |
+
+#### Power by component (means of the trials; the run's own clock, vectorless activity)
+
+| Library | View | Liberty | Internal mW | Switching mW | Leakage mW | Total mW |
+|---|---|---|---:|---:|---:|---:|
+| Stock (Spectre) | SS 1.60 V -40 C | physical | 21.49 | 21.08 | 7.6e-06 | 42.57 |
+| Stock (Spectre) | SS 1.60 V -40 C | own | 21.49 | 21.08 | 7.6e-06 | 42.57 |
+| Stock (Spectre) | SS 1.60 V 150 C | physical | 24.71 | 22.18 | 0.097 | 46.99 |
+| Stock (Spectre) | SS 1.60 V 150 C | own | 24.71 | 22.18 | 0.097 | 46.99 |
+| Stock (Spectre) | TT 1.80 V 25 C | physical | 28.84 | 27.35 | 0.011 | 56.20 |
+| Stock (Spectre) | TT 1.80 V 25 C | own | 28.84 | 27.35 | 0.011 | 56.20 |
+| Stock (Spectre) | FF 1.95 V -40 C | physical | 33.28 | 31.49 | 0.014 | 64.79 |
+| Stock (Spectre) | FF 1.95 V -40 C | own | 33.28 | 31.49 | 0.014 | 64.79 |
+| sky130_faster B2.6 | SS 1.60 V -40 C | physical | 29.97 | 33.62 | 1e-05 | 63.59 |
+| sky130_faster B2.6 | SS 1.60 V -40 C | own | 29.97 | 33.62 | 1e-05 | 63.59 |
+| sky130_faster B2.6 | SS 1.60 V 150 C | physical | 33.51 | 35.70 | 0.10 | 69.31 |
+| sky130_faster B2.6 | SS 1.60 V 150 C | own | 33.51 | 35.70 | 0.10 | 69.31 |
+| sky130_faster B2.6 | TT 1.80 V 25 C | physical | 39.35 | 43.71 | 0.01 | 83.06 |
+| sky130_faster B2.6 | TT 1.80 V 25 C | own | 39.35 | 43.71 | 0.01 | 83.06 |
+| sky130_faster B2.6 | FF 1.95 V -40 C | physical | 44.37 | 50.10 | 0.012 | 94.48 |
+| sky130_faster B2.6 | FF 1.95 V -40 C | own | 44.37 | 50.10 | 0.012 | 94.48 |
+
+</details>
+
+The run data are in [maf32/runs.json](maf32/runs.json); `python3 docs/maf32/make_tables.py` prints these
+tables and draws the figure (`--history B25` / `--history B24` / `--history B2`: the tables of the earlier trials
+below).
+
+**Flow.** Genus 25.15 with retiming, a minimum drive strength of 2 and per-view clock latencies as clock-tree
+synthesis reaches them after routing, so that synthesis sees the clock schedule of the routed design. Innovus 20.16:
+floorplan at utilization 0.549 to 0.551, power grid, well taps every 13 um, placement, clock-tree synthesis with an
+explicit two-stage clock schedule (LAT1 / LAT2 above), routing, post-route setup and hold optimization with Quantus
+extraction, fill. Then Pegasus DRC (127 checks) and full-chip LVS. Setup views SS 1.60 V -40 C, SS 1.60 V 150 C and
+TT 1.80 V 25 C; hold view FF 1.95 V -40 C.
+
+### B2.5's maf32 trials (history)
+
+Until B2.6 the README showed six trials of B2.5 against six stock trials. **Both sides used Liberty referenced to
+SkyWater's shipped tables** (B2.5: shipped x our cell / SkyWater's cell; stock: SkyWater's shipped Liberty), about
+30 % optimistic against Spectre of the drawn layouts: the relative comparison holds, the absolute periods do not.
+Each library was synthesized and placed and routed at its own best-effort maximum speed (stock 5.3 ns, B2.5 4.9 ns),
+six trials each, at CTS maximum transition 0.21 ns.
 
 | | Stock (SkyWater) | sky130_faster B2.5 |
 |---|---:|---:|
@@ -76,8 +220,6 @@ brackets.
 | Energy per cycle, TT, own Liberty | 411 (389 to 430) pJ | 508 (489 to 526) pJ |
 | Pegasus DRC / full-chip LVS | all 0 / all MATCH | all 0 / all MATCH |
 | Innovus verify_drc / process antenna | 2, 1, 2, 2, 2, 2 / 0, 0, 1, 0, 1, 0 | 2, 2, 2, 2, 2, 2 / 0, 1, 0, 0, 0, 0 |
-
-[![maf32: best achieved period, cell area, power and energy per cycle](maf32/maf32_summary.png)](maf32/maf32_summary_full.png)
 
 **What the numbers say.**
 - **Speed:** this library closes timing at 4.840 ns, 9.7 % below the best stock trial (5.361 ns, which did not close
@@ -128,9 +270,9 @@ sequential elements 0.1), at each run's own clock; energy per cycle = total powe
 - Switching power (net and pin capacitance x VDD^2 x activity) is the same under both Liberty files. Only internal
   and leakage power differ.
 
-<details><summary>Per trial, and power by component and corner</summary>
+<details><summary>B2.5: per trial, and power by component and corner</summary>
 
-#### Per trial
+#### Per trial (B2.5)
 
 | Library | Run | Util | Achieved ns | Clean | Setup WNS ns: SS -40 / SS 150 / TT | Hold WNS ns | Cell area um2 | Core area um2 | Instances | Power TT mW: physical (own) | Energy/cycle pJ: physical (own) | Internal / switching / leakage mW, physical | Pegasus / LVS |
 |---|---|---:|---:|---|---|---:|---:|---:|---:|---:|---:|---|---|
@@ -147,7 +289,7 @@ sequential elements 0.1), at each run's own clock; energy per cycle = total powe
 | sky130_faster B2.5 | `sf_B25sched_p49_u551` | 0.551 | 4.861 | yes | +0.066 / +0.039 / +1.189 | +0.042 | 217,416 | 367,135 | 16,103 | 106.6 (106.6) | 522 (522) | 54.44 / 52.17 / 0.0097 | 0 / MATCH |
 | sky130_faster B2.5 | `sf_B25sched_p49_u552` | 0.552 | 4.843 | yes | +0.078 / +0.057 / +1.214 | +0.046 | 209,985 | 366,556 | 15,651 | 101.2 (101.2) | 496 (496) | 51.71 / 49.48 / 0.0092 | 0 / MATCH |
 
-#### Power by component (means of the trials; the run's own clock, vectorless activity)
+#### Power by component (B2.5; means of the trials; the run's own clock, vectorless activity)
 
 | Library | View | Liberty | Internal mW | Switching mW | Leakage mW | Total mW |
 |---|---|---|---:|---:|---:|---:|
@@ -169,17 +311,6 @@ sequential elements 0.1), at each run's own clock; energy per cycle = total powe
 | sky130_faster B2.5 | FF 1.95 V -40 C | own | 59.04 | 57.98 | 0.011 | 117.03 |
 
 </details>
-
-The run data are in [maf32/runs.json](maf32/runs.json); `python3 docs/maf32/make_tables.py` prints these
-tables and draws the figure (`--history B24` / `--history B2`: the tables of the B2.4 and B2.3 trials below).
-
-**Flow.** Genus 25.15 with retiming, a minimum drive strength of 2 and per-view clock latencies as clock-tree
-synthesis reaches them after routing, so that synthesis sees the clock schedule of the routed design. Innovus 20.16:
-floorplan at utilization 0.547 to 0.552 (one per trial), power grid, well taps every 13 um, placement, clock-tree
-synthesis with an explicit two-stage clock schedule, routing, post-route setup and hold optimization with Quantus
-extraction, fill. Then Pegasus DRC (127 checks) and full-chip LVS. Setup views SS 1.60 V -40 C, SS 1.60 V 150 C and
-TT 1.80 V 25 C; hold view FF 1.95 V -40 C. One synthesis per library; the trials differ only in floorplan
-utilization, which near the limit moves the result by tens of picoseconds, hence six trials.
 
 ### B2.4's maf32 trials (history)
 

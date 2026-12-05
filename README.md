@@ -40,37 +40,65 @@ scripts in [`python/`](python/README.md) and [SolfEDA](python/README.md#install-
 ## Results: a 32-bit floating-point multiply-add, stock cells against this library
 
 `maf32`, a two-stage binary32 fused multiply-add (about 16,000 cell instances), synthesized with Genus and placed
-and routed with Innovus at each library's own best-effort maximum speed, six trials each, signed off with Pegasus
-DRC and full-chip LVS. "Clean" means setup and hold slack >= 0 in every view, DRC 0 and LVS MATCH. Values are the
-mean of the six trials with the range in brackets.
+and routed with Innovus, signed off with Pegasus DRC and full-chip LVS. **Both libraries carry Spectre values**: this
+library's `lib/` against SkyWater's cells measured the same way (`lib/stock_spectre/`). Each was synthesized once at
+7.0 ns with the same recipe, placed and routed at 7.0 ns, then at tighter targets until one no longer closed. "Clean"
+means setup and hold slack >= 0 in every view, DRC 0 and LVS MATCH. Values are the mean of the trials with the range
+in brackets.
 
-| | Stock (SkyWater) | sky130_faster B2.5 |
+**At the common 7.0 ns target:**
+
+| | Stock (Spectre) | sky130_faster B2.6 |
 |---|---:|---:|
-| Target clock period (synthesis and place and route) | 5.3 ns | 4.9 ns |
-| Trials / clean | 6 / 0 | 6 / 5 |
-| **Achieved period**, best clean trial | - | **4.840 ns** |
-| **Achieved period**, best trial | **5.361 ns** | **4.840 ns** |
-| Achieved period, mean (min to max) | 5.476 (5.361 to 5.546) ns | 4.872 (4.840 to 4.920) ns |
-| Worst setup slack, SS 1.60 V -40 C | -0.175 (-0.246 to -0.061) ns | +0.047 (+0.012 to +0.078) ns |
-| Worst setup slack, SS 1.60 V 150 C | -0.079 (-0.189 to +0.004) ns | +0.034 (-0.020 to +0.060) ns |
-| Worst setup slack, TT 1.80 V 25 C | +1.279 (+1.216 to +1.341) ns | +1.201 (+1.174 to +1.224) ns |
-| Worst hold slack, FF 1.95 V -40 C (the hold view) | +0.038 (+0.019 to +0.051) ns | +0.036 (+0.020 to +0.049) ns |
-| Cell area (standard cells without fill and taps) | 171,218 (165,514 to 176,713) um2 | 212,704 (206,280 to 217,702) um2 |
-| Core area | 292,603 (291,308 to 293,898) um2 | 368,197 (366,556 to 369,745) um2 |
-| Cell instances (without fill and taps) | 15,756 (15,183 to 16,276) | 15,849 (15,512 to 16,137) |
-| **Total power, TT, physical Liberty** | **72.9** (69.1 to 76.1) mW | **103.7** (99.9 to 107.4) mW |
-| **Energy per cycle, TT, physical Liberty** | **387** (366 to 404) pJ | **508** (489 to 526) pJ |
-| Total power, TT, each run's own Liberty | 77.5 (73.3 to 81.2) mW | 103.7 (99.9 to 107.4) mW |
-| Energy per cycle, TT, own Liberty | 411 (389 to 430) pJ | 508 (489 to 526) pJ |
+| Target clock period (synthesis and place and route) | 7.0 ns | 7.0 ns |
+| Trials / clean | 5 / 2 | 4 / 4 |
+| **Achieved period**, best clean trial | **6.898 ns** | **6.463 ns** |
+| **Achieved period**, best trial | **6.898 ns** | **6.463 ns** |
+| Achieved period, mean (min to max) | 7.163 (6.898 to 7.613) ns | 6.698 (6.463 to 6.880) ns |
+| Worst setup slack, SS 1.60 V -40 C | -0.163 (-0.613 to +0.102) ns | +0.302 (+0.120 to +0.537) ns |
+| Worst setup slack, SS 1.60 V 150 C | +0.041 (-0.271 to +0.223) ns | +0.426 (+0.324 to +0.601) ns |
+| Worst setup slack, TT 1.80 V 25 C | +2.159 (+2.016 to +2.275) ns | +2.454 (+2.404 to +2.568) ns |
+| Worst hold slack, FF 1.95 V -40 C (the hold view) | +0.027 (-0.060 to +0.051) ns | +0.050 (+0.048 to +0.052) ns |
+| Cell area (standard cells without fill and taps) | 191,286 (171,607 to 204,680) um2 | 208,134 (206,369 to 209,860) um2 |
+| Core area | 260,794 (260,207 to 261,185) um2 | 321,726 (321,454 to 321,998) um2 |
+| Cell instances (without fill and taps) | 18,039 (15,868 to 19,474) | 15,352 (15,264 to 15,426) |
+| **Total power, TT, physical Liberty** | **56.2** (52.7 to 59.1) mW | **78.9** (77.8 to 79.9) mW |
+| **Energy per cycle, TT, physical Liberty** | **393** (369 to 413) pJ | **552** (544 to 559) pJ |
 | Pegasus DRC / full-chip LVS | all 0 / all MATCH | all 0 / all MATCH |
-| Innovus verify_drc / process antenna | 2, 1, 2, 2, 2, 2 / 0, 0, 1, 0, 1, 0 | 2, 2, 2, 2, 2, 2 / 0, 1, 0, 0, 0, 0 |
+| Innovus verify_drc / process antenna | 2, 2, 3, 2, 2 / 0, 1, 1, 0, 0 | 2, 1, 2, 1 / 0, 0, 0, 0 |
+
+**Minimum period:**
+
+| | Stock (Spectre) | sky130_faster B2.6 |
+|---|---:|---:|
+| Target 7.0 ns: trials / clean; best achieved | 5 / 2 clean; best 6.898 ns | 4 / 4 clean; best 6.463 ns |
+| Target 6.8 ns: trials / clean; best achieved | 1 / 1 clean; best 6.794 ns | 1 / 1 clean; best 6.663 ns |
+| Target 6.7 ns: trials / clean; best achieved | 2 / 0 clean; best 10.008 ns | - |
+| Target 6.6 ns: trials / clean; best achieved | 3 / 0 clean; best 6.603 ns | 1 / 1 clean; best 6.596 ns |
+| Target 6.5 ns: trials / clean; best achieved | - | 1 / 0 clean; best 6.709 ns |
+| Target 6.4 ns: trials / clean; best achieved | - | 1 / 0 clean; best 7.197 ns |
+| **Tightest clean target** | **6.8 ns** | **6.6 ns** |
+| **Best clean achieved period** | **6.794 ns** (`sf_STKsp26M_p68`) | **6.463 ns** (`sf_B26L_p70`) |
 
 [![maf32: best achieved period, cell area, power and energy per cycle](docs/maf32/maf32_summary.png)](docs/maf32/maf32_summary_full.png)
 
-This library closes timing at 4.840 ns, 9.7 % below the best stock trial (5.361 ns, which did not close its 5.3 ns
-target), and 11.0 % below on the mean of the six trials; five of the six trials are clean. At the tighter target the
-tools size the logic up (cell area +24 %, power +42 %); most of that is the price of the 4.9 ns target, not of the
-cells. Per-trial data, power by component, the flow and the earlier B2.4 and B2.3 trials:
+At the same 7.0 ns target every trial of this library is clean and its best trial reaches 6.463 ns, 6.3 % below the
+best stock trial (6.898 ns; 2 of 5 stock trials clean); the mean of the trials is 6.5 % lower. The tightest target that
+closes is 6.6 ns for this library and 6.8 ns for stock. The price is cell area +8.8 %, power at TT +40 % and energy per
+cycle +40 % at the same clock, from the larger, faster cells.
+
+**These periods are 29 to 34 % longer than those quoted up to B2.5** (4.84 ns for B2.5, 5.36 ns for stock), because
+B2.6 is Spectre-referenced: the earlier Liberty files carried SkyWater's shipped tables, which are faster than
+simulation of the drawn layouts. On two routed B2.5 paths simulated at transistor level with Spectre, Innovus with the
+B2.5 Liberty was 29 to 32 % fast, the open Liberty with settle-window pin capacitance within 1 %
+([what changed](docs/details.md#what-changed-in-the-timing-reference-b26)). The earlier stock comparisons carried the
+same reference on both sides, so their relative result (about 10 % faster) remains a like-for-like comparison; it was
+made at each library's own target, B2.6's (3 to 6 % depending on the measure) at a common target with the same clock
+schedules.
+
+**Open Liberty:** the same routed databases re-timed with the open Liberty ([`lib/open/`](lib/open/README.md)) give
+0.986 to 1.008 times the period with `lib/` (mean 0.993); the open and Spectre libraries agree within about 2 %.
+Per-trial data, power by component, the flow and the earlier trials:
 [docs/details.md](docs/details.md#maf32-results-in-full).
 
 ## The 34 cells
